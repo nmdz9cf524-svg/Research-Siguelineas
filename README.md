@@ -1,1 +1,26 @@
 # Research-Siguelineas
+
+Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia de robots seguidores de línea (velocistas) de nivel medio-alto en CUCEI. No es todavía el repositorio público para alumnos: aquí se junta la investigación y el material que se usará para crearlo.
+
+## Contenido
+
+| Archivo | Qué contiene |
+|---|---|
+| [`reports/Competencia siguelíneas de velocidad.md`](reports/Competencia%20siguel%C3%ADneas%20de%20velocidad.md) | **Reporte principal.** Reglamentos comparados, escena en México y LatAm, hardware y costos por nivel, software y control, licencias de repos, recursos, organización del evento, propuesta concreta para CUCEI y la lista de datos a verificar. |
+| [`research_notes/…/reglamentos_internacionales.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/reglamentos_internacionales.md) | RobotChallenge, Robochallenge (Rumania), Robotex, RoboGames, OSHWDem, Robotrace NTF, RoboCore, Robotic Day, MEB Turquía, LatAm. |
+| [`research_notes/…/mexico_latam.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/mexico_latam.md) | MECAMEX, TMR, Robomatrix, Talent Land, UPY, IPN, IEEE RAS CUCEI, Perú, Colombia, Ecuador, Brasil, Chile; proveedores en México. |
+| [`research_notes/…/hardware.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/hardware.md) | Sensores, MCU, motores, drivers, baterías, llantas, chasis, turbinas/succión, robots de referencia y presupuestos por nivel. |
+| [`research_notes/…/software_control.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/software_control.md) | Estimación de línea, PID/PD, control en cascada, mapeo tipo Robotrace, control de turbina, telemetría, simuladores y catálogo de repos open source con su licencia. |
+| [`research_notes/…/recursos_comunidad.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/recursos_comunidad.md) | Videos, bitácoras de construcción, foros, tutoriales y estrategias para atraer principiantes. |
+| [`research_notes/…/organizacion_evento.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/organizacion_evento.md) | Pistas, cronometraje, formatos, homologación, categorías, calendario, presupuesto, seguridad LiPo y plantillas de reglamento reutilizables. |
+
+## Advertencia sobre las fuentes
+
+La red de la sesión de investigación bloqueó varios sitios oficiales (robotchallenge, robotex, ntf.or.jp, oshwdem.org, pololu.com, sitios de competencias mexicanas, etc.). Muchas cifras vienen de fragmentos de buscador y están marcadas así. **Antes de publicar un reglamento, revisar la sección "Datos a verificar" del reporte.**
+
+## Siguientes pasos sugeridos
+
+1. Validar los datos marcados como "a verificar", sobre todo el reglamento de MECAMEX y el de Robochallenge Rumania.
+2. Redactar el borrador del reglamento CUCEI, partiendo de Open RoboSports (CC BY-SA) y OSHWDem (CC BY 4.0).
+3. Diseñar y probar el robot base de Iniciación y el de Velocista sin turbina (la PCB debe dejar previsto el módulo de turbina).
+4. Crear el repositorio público para alumnos con la estructura propuesta en el reporte (hardware / firmware / sim / docs / track / timing).
