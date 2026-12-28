@@ -1,7 +1,8 @@
 /* Siguelíneas veloz CUCEI para STM32F411 Black Pill (núcleo Arduino "STM32duino").
  * SIN PROBAR EN HARDWARE: primero con las ruedas al aire y la turbina apagada.
  *
- * Copiar aquí ../core/siguelineas.h y .c, y parametros.h (lo genera sim/exportar.py). En el IDE,
+ * Copiar aquí ../core/siguelineas.h y .c, y el parametros.h DE ESTE ROBOT: ../robot_a o ../robot_b.
+ * No mezclarlos: cambian la batería, el límite de la turbina y los motores. En el IDE,
  * parametros.h trae también las medidas del robot: el núcleo lo incluye solo.
  * Sin memoria de pista ni encoders. Usa un giroscopio MPU-6050.
  *
@@ -11,7 +12,7 @@
  * cualquier otra letra, todo se detiene. Sin esa señal no arranca.
  *
  * También se detiene si: se levanta o pierde la línea, se inclina más de 25 grados, la batería
- * baja de 6.4 V, no responde el giroscopio o el programa se traba.
+ * baja de V_MINIMO, no responde el giroscopio o el programa se traba.
  * El rotor tarda en parar: esto no sustituye sacar la llave roja antes de tocar el robot.
  *
  * Antes de usar este programa, probar motores y turbina con ../prueba/prueba.ino.
@@ -27,10 +28,12 @@ extern "C" {
 const int SENSOR[8] = {PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7}; /* izquierda a derecha */
 const int PWM_DER = PB6, PWM_IZQ = PB7, DER1 = PB12, DER2 = PB13, IZQ1 = PB14, IZQ2 = PB15;
 const int STBY = PA8, BOTON = PB10, ESC = PB0;
-const int BATERIA = PB1;         /* divisor 20 k / 10 k: 8.4 V -> 2.8 V */
+const int BATERIA = PB1;         /* divisor. Robot A: 20 k / 10 k. Robot B: 33 k / 10 k (12.6 V -> 2.9 V) */
 const int IMU = 0x68;            /* MPU-6050 en PB8 (SCL) y PB9 (SDA), eje Z hacia arriba */
-const float V_MINIMO = 6.4f;
-const float TURBINA_MAX = 0.3f; /* subir solo tras medir empuje, corriente y temperatura */
+#ifndef TURBINA_PRUEBA
+#define TURBINA_PRUEBA 0.3f
+#endif
+const float TURBINA_MAX = TURBINA_PRUEBA; /* subir solo tras medir empuje, corriente y temperatura */
 
 const bool PARO_REMOTO = true;  /* false solo si el reglamento prohíbe Bluetooth */
 
@@ -38,7 +41,7 @@ Servo esc;
 sl_robot robot;
 sl_param par = SL_PARAMETROS;
 float sMin[8], sMax[8];
-float sesgo = 0, bat = 8.0f, tBaja = 0, tInclinado = 0;
+float sesgo = 0, bat = V_ARRANQUE, tBaja = 0, tInclinado = 0;
 int fallas = 0;
 bool calibrado = false, corriendo = false;
 uint32_t antes, latido = 0;
@@ -46,7 +49,7 @@ uint32_t antes, latido = 0;
 void motor(int pwm, int a, int b, float v) {
   digitalWrite(a, v > 0);
   digitalWrite(b, v < 0);
-  float d = fabsf(v) / (bat > 6.0f ? bat : 6.0f);   /* compensa la batería */
+  float d = fabsf(v) / (bat > V_MINIMO ? bat : V_MINIMO);   /* compensa la batería */
   analogWrite(pwm, (int)(1023.0f * (d > 1 ? 1 : d)));
 }
 
@@ -69,7 +72,16 @@ bool imuDatos(float &giro, float &az) {
   return true;
 }
 
-void leerBateria() { bat += 0.02f * (analogRead(BATERIA) * 3.3f / 4095 * 3 - bat); }
+void leerBateria() { bat += 0.02f * (analogRead(BATERIA) * 3.3f / 4095 * DIVISOR - bat); }
+
+/* La turbina es de V_TURBINA volts: con más batería se le da menos acelerador.
+ * Supone un ESC calibrado de 1000 a 2000 us y que su salida es proporcional: comprobarlo midiendo rpm. */
+int pulsoTurbina(float u) {
+  float tope = V_TURBINA / (bat > V_TURBINA ? bat : V_TURBINA);
+  if (tope > TURBINA_MAX) tope = TURBINA_MAX;
+  if (!(u > 0)) u = 0;
+  return 1000 + (int)(1000 * (u < tope ? u : tope));
+}
 
 void detener() {
   corriendo = false;
@@ -161,7 +173,6 @@ void setup() {
   imuEscribe(0x1B, 0x18);   /* 2000 grados/s */
   imuEscribe(0x1C, 0x08);   /* 4 g */
   for (int i = 0; i < 300; i++) leerBateria();
-  if (par.turbina > TURBINA_MAX) par.turbina = TURBINA_MAX;
   IWatchdog.begin(200000); /* si el programa se traba 0.2 s, reinicia y todo queda apagado */
 }
 
@@ -174,7 +185,8 @@ void loop() {
     if (!pulsado()) return;
     if (!calibrado) { calibrar(); return; }
     if (!sigue || !esperar(1000)) { Serial1.println("sin enlace"); return; }
-    if (bat < 7.2f) { Serial1.println("cargar bateria"); return; }
+    if (bat < V_ARRANQUE) { Serial1.println("cargar bateria"); return; }
+    if (bat > V_LLENA + 0.4f) { Serial1.println("bateria equivocada para este robot"); return; }
     if (!cero()) { Serial1.println("giroscopio: dejarlo quieto y plano"); return; }
     if (!enlace()) { Serial1.println("sin enlace"); return; }
     sl_iniciar(&robot, &par, SL_GIRO);
@@ -214,5 +226,5 @@ void loop() {
   if (robot.detenido) { detener(); return; }
   motor(PWM_IZQ, IZQ1, IZQ2, u.v_izq);
   motor(PWM_DER, DER1, DER2, u.v_der);
-  esc.writeMicroseconds(1000 + (int)(1000 * u.turbina));
+  esc.writeMicroseconds(pulsoTurbina(u.turbina));
 }

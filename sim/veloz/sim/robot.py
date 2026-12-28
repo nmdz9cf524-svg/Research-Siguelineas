@@ -81,6 +81,9 @@ CUERPOS = {
     # motores y 2S para la turbina. b_sb74: Silverback solo con la 2S.
     "b_n20": dict(masa=0.229, com=0.0214, altura=0.0123, inercia=0.00073, empuje=4.9, via=0.117, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     "b_sb": dict(masa=0.280, com=0.0175, altura=0.0125, inercia=0.00088, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
+    # Versiones ligeras, medidas en su modelo 3D con 5 g de cables: placa delgada, tornillos de aluminio, batería de 300 mAh
+    "a": dict(masa=0.1904, com=0.0231, altura=0.0115, inercia=0.00060, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "b": dict(masa=0.2429, com=0.0184, altura=0.0116, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
     "b_sb2b": dict(masa=0.309, com=0.0160, altura=0.0125, inercia=0.00094, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     "b_sb74": dict(masa=0.268, com=0.0185, altura=0.0125, inercia=0.00085, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
 }

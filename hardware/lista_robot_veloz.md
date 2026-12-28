@@ -1,4 +1,6 @@
-# Lista de compra: robot veloz
+# Lista de compra: robot A (220 g de succión)
+
+El otro robot, con 500 g de succión, tiene su propia lista: [`lista_robot_b.md`](lista_robot_b.md).
 
 Consulta: 28 de diciembre de 2026. Todo se consigue en línea. Los precios salen de **resúmenes de buscador**; no pude abrir las tiendas. **Confirmar precio, existencia y envío antes de comprar.** Dólares convertidos a $20 MXN, cerca del [FIX de Banxico](https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html?fecha=18-12-2026) del 18 de diciembre ($20.09).
 
@@ -16,28 +18,29 @@ Modelo 3D y pendientes: [`modelo_3d_veloz/`](modelo_3d_veloz/). **Leer los pendi
 | Driver TB6612FNG (un módulo mueve los dos motores) | 1 | [Sandorobotics](https://sandorobotics.com.mx/producto/hr0214-126a/), [Geek Factory](https://www.geekfactory.mx/producto/tb6612fng-puente-h-doble-controlador-de-motor/) | $50–63 |
 | Giroscopio MPU-6050 (módulo GY-521) | 1 | [Mercado Libre](https://listado.mercadolibre.com.mx/mpu-6050) | unos $95 |
 | ESC 30 A BLHeli_S, 2–4S | 1 | [Lumenier](https://www.lumenier.com/products/lumenier-30a-blheli-s-esc-opto-2-4s), US$19.49, o [paquete de 4 en Mercado Libre](https://listado.mercadolibre.com.mx/esc-30a-blheli) | $390–603 |
-| LiPo Tattu 2S 450 mAh | 1 | [Flydonkeydrone](https://www.flydonkeydrone.com/collections/2s) | $259 |
+| LiPo Lumenier **2S 300 mAh** 75C, 18 g (antes 450 mAh, 30 g) | 1 | [GetFPV](https://www.getfpv.com/lumenier-300mah-2s-75c-lipo-battery-xt-30.html), envío internacional | por confirmar |
+| Tornillos y tuercas M3 de **aluminio 7075** (ahorran unos 8 g) | 1 juego | [Fastener Express](https://www.fastener-express.com/M3x.5x8mmBUTTONHeadCapScrews-BlackAluminumQty.aspx), US$14.95 por 25 | unos $300 |
 | Conector XT60 (par), para cambiar el XT30 | 1 | [Sandorobotics](https://sandorobotics.com.mx/producto/hr0464/) | $35 |
 | Cinta americana de 48 mm | 1 | [Mercado Libre](https://listado.mercadolibre.com.mx/duct-tape) | $52 |
 | Rueda loca mini de bola | 1 | [UNIT](https://uelectronics.com/producto/mini-rueda-universal-con-bola-de-acero/) | $20–50 |
-| **Subtotal, sin la PCB** | | | **$3,370–4,470** |
+| **Subtotal, sin la PCB ni la batería** | | | **$3,410–4,510** |
 
 ## Total por robot
 
 | Concepto | Costo |
 |---|---|
-| Piezas principales | $3,370–4,470 |
+| Piezas principales, sin batería | $3,410–4,510 |
 | [Piezas menores](lista_de_materiales.md#piezas-menores-por-robot) (Bluetooth, regulador, botón, llave, cables) | $241–315 |
-| **Total sin envíos ni PCB** | **$3,611–4,785** |
+| **Total sin envíos, PCB ni batería** | **$3,651–4,825** |
 | Versión anterior, con 16 sensores y Teensy | $5,183–6,671 |
 
-**PCB que sirve de chasis:** FR4 de 1.2 mm, 104 × 139 mm. No encontré un precio confirmado para ese tamaño; muchos fabricantes venden mínimo 5 piezas. Pedir cotización con `placa.dxf`. **Todavía no tiene las pistas de cobre dibujadas:** eso se hace antes de pedirla.
+**PCB que sirve de chasis:** FR4 de **0.8 mm** (antes 1.2, para bajar peso), 104 × 139 mm. No encontré un precio confirmado para ese tamaño; muchos fabricantes venden mínimo 5 piezas. Pedir cotización con `placa.dxf`. **Todavía no tiene las pistas de cobre dibujadas:** eso se hace antes de pedirla.
 
 **Sin encoders ni memoria de pista.** JSumo y Lumenier envían desde el extranjero: sumar envío e importación. Cargador, bolsa para LiPo, PETG y lentes son [compras compartidas](lista_de_materiales.md#compras-que-se-comparten-entre-varios-robots).
 
 ## También hace falta, sin precio confirmado
 
-- **Fusible principal de unos 30 A** con portafusible en línea y cable, junto al positivo de la batería: [Mercado Libre](https://listado.mercadolibre.com.mx/porta-fusibles). Revisar que el portafusible aguante 30 A.
+- **Fusible principal de unos 20 A** (la batería de 300 mAh anuncia 22 A como máximo) con portafusible en línea y cable, junto al positivo de la batería: [Mercado Libre](https://listado.mercadolibre.com.mx/porta-fusibles). Si la turbina pide más de 20 A al medirla, volver a la batería de 450 mAh.
 - **Fusible de 5 A** para drivers y regulador.
 - **Alarma de voltaje LiPo:** [UNIT](https://uelectronics.com/producto/medidor-de-voltaje-lipo-li-ion-fe-rc-1s-8s/).
 - **Cable de silicón calibre 14** para batería, llave y ESC.

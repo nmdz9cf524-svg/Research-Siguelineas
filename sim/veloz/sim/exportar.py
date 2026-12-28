@@ -1,14 +1,18 @@
-"""Pasa los ajustes y medidas a C. Uso: python3 exportar.py ../resultados/ajustes_veloz.json  ->  ../firmware/blackpill/parametros.h"""
+"""Pasa los ajustes y medidas de un robot a C.
+Uso: python3 exportar.py a|b   ->  ../firmware/robot_a|b/parametros.h (desde ../resultados/ajustes_robot_a|b.json)"""
 import json
 import os
 import sys
 import robot as R
+from robots import ROBOTS
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-p = json.load(open(sys.argv[1]))
-MEDIDAS = dict(SL_SENSORES="8", VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.2f", T_MOTOR="0.215f")
-os.makedirs(f"{AQUI}/../firmware/blackpill", exist_ok=True)
-with open(f"{AQUI}/../firmware/blackpill/parametros.h", "w") as f:
-    f.write(f"/* Generado por sim/exportar.py desde {os.path.basename(sys.argv[1])}. No editar a mano. */\n#ifndef PARAMETROS_H\n#define PARAMETROS_H\n")
-    f.write("".join(f"#define {k} {v}\n" for k, v in MEDIDAS.items()) + "#define SL_PARAMETROS { \\\n")
+k = sys.argv[1]
+p = json.load(open(f"{AQUI}/../resultados/ajustes_robot_{k}.json"))
+D = f"{AQUI}/../firmware/robot_{k}"
+os.makedirs(D, exist_ok=True)
+with open(f"{D}/parametros.h", "w") as f:
+    f.write(f"/* ROBOT {k.upper()}. No usar en el otro robot: cambian la batería y los motores.\n"
+            f" * Generado por sim/exportar.py. No editar a mano. */\n#ifndef PARAMETROS_H\n#define PARAMETROS_H\n#define ROBOT \"{k.upper()}\"\n#define SL_SENSORES 8\n")
+    f.write("".join(f"#define {n} {v}\n" for g in ("c", "placa") for n, v in ROBOTS[k][g].items()) + "#define SL_PARAMETROS { \\\n")
     f.write("".join(f"  {p.get(c, 0):.6f}f, /* {c} */ \\\n" for c in R.CAMPOS) + "}\n#endif\n")

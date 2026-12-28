@@ -25,7 +25,8 @@ int main() {
   M.mover = true; toca(); M.mover = false;
   revisa("calibra", calibrado);
   M.latir = false; M.rx.clear(); correr(0.6f); toca(); revisa("sin Bluetooth no arranca", !corriendo && apagado()); M.latir = true; correr(0.5f);
-  M.volt = 6.9f; correr(0.5f); toca(); revisa("con batería baja no arranca", !corriendo && apagado()); M.volt = 8; correr(0.5f);
+  M.volt = V_ARRANQUE - 0.3f; correr(0.5f); toca(); revisa("con batería baja no arranca", !corriendo && apagado()); M.volt = V_NORMAL; correr(0.5f);
+  M.volt = V_LLENA > 9 ? 8.0f : 12.0f; correr(1.0f); toca(); revisa("con la batería del otro robot no arranca", !corriendo && apagado()); M.volt = V_NORMAL; correr(1.0f);
   M.az = 0.5f; toca(); revisa("inclinado no arranca", !corriendo && apagado()); M.az = 1;
   M.imu = false; toca(); revisa("sin giroscopio no arranca", !corriendo && apagado()); M.imu = true;
   struct { const char *n; int k; float max; } T[] = {{"para si se pierde el Bluetooth", 0, 0.75f}, {"para con el botón", 1, 0.20f}, {"para si lo levantan (todo negro)", 2, 0.15f},
@@ -40,13 +41,13 @@ int main() {
     if (t.k == 3) for (float &x : M.negro) x = 0;
     if (t.k == 4) M.az = 0.7f;
     if (t.k == 5) M.imu = false;
-    if (t.k == 6) M.volt = 6.0f;
+    if (t.k == 6) M.volt = V_MINIMO - 0.4f;
     if (t.k == 7) M.rx.push_back('x');
     while (corriendo && M.us - a < 2000000) loop();
     float s = (M.us - a) * 1e-6f;
     char b[120]; snprintf(b, sizeof b, "%s: %.2f s", t.n, s);
     revisa(b, iba && apagado() && s <= t.max);
-    M.latir = true; M.boton = false; M.az = 1; M.imu = true; M.volt = 8; linea(3.5f); correr(0.6f);
+    M.latir = true; M.boton = false; M.az = 1; M.imu = true; M.volt = V_NORMAL; linea(3.5f); correr(0.6f);
   }
   toca(); correr(0.5f); blanca(3.5f); correr(0.8f);
   revisa("tramo de línea blanca con bordes negros: sigue", corriendo && robot.invertido);

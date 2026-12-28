@@ -5,12 +5,14 @@
 #include <cstdio>
 #include <cstring>
 #include <deque>
+#include "parametros.h"
+#define V_NORMAL (V_LLENA - 0.4f)
 enum { PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA8, PA9, PA10, PB0, PB1, PB6, PB7, PB8, PB9, PB10, PB12, PB13, PB14, PB15, N_PINES };
 enum { LOW, HIGH, OUTPUT, INPUT_PULLUP };
 struct Mundo {
   uint64_t us = 0, us_k = 0, us_perro = 0, suelta = 0;
   int pwm[N_PINES] = {0}, dig[N_PINES] = {0}, esc = 0;
-  float volt = 8.0f, az = 1.0f, gz = 0.5f, negro[8] = {0};
+  float volt = V_NORMAL, az = 1.0f, gz = 0.5f, negro[8] = {0};
   bool boton = false, imu = true, latir = true, mover = false;
   std::deque<int> rx;
   void avanza(uint64_t d);
@@ -28,7 +30,7 @@ inline void analogWriteFrequency(int) {}
 inline void analogWriteResolution(int) {}
 inline int analogRead(int p) {
   M.avanza(4);
-  if (p == PB1) return (int)(M.volt / 3 / 3.3f * 4095);
+  if (p == PB1) { int x = (int)(M.volt / DIVISOR / 3.3f * 4095); return x > 4095 ? 4095 : x; }  /* el pin se satura en 3.3 V */
   float x = M.mover ? (float)((M.us / 100000 + p) % 2) : M.negro[p];
   return 600 + (int)(2800 * x);
 }
