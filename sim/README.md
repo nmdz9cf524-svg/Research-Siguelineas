@@ -39,7 +39,9 @@ El control está en `../firmware/core/` y es el mismo archivo en el simulador y 
 
 `../firmware/blackpill/` es para la Black Pill con el núcleo Arduino STM32duino. Copiar ahí los dos archivos de `../firmware/core/`. Revisé su sintaxis, pero **no está compilado para la tarjeta ni probado en hardware**.
 
-1. Primero con las ruedas al aire y la turbina desconectada.
-2. Confirmar que PA0 es el sensor del extremo izquierdo y PA7 el derecho. Si están al revés, el robot se aleja de la línea.
-3. La turbina está limitada al 50 % para no pasar la corriente del conector XT30.
-4. Tener a la mano la llave roja y el paro por Bluetooth.
+1. Ruedas al aire y cable de señal del ESC (PB0) desconectado. Cargar `../firmware/prueba/prueba.ino` y probar un motor a la vez por Bluetooth.
+2. Conectar la señal del ESC, robot en el piso y lentes puestos: probar la turbina en escalones de 10 a 50 %.
+3. Cargar `blackpill.ino`. El celular debe mandar `k` cada 0.2 s; si la señal se corta 0.5 s, el robot se detiene.
+4. Confirmar que PA0 es el sensor del extremo izquierdo y PA7 el derecho. Si están al revés, el robot se aleja de la línea.
+5. Con la turbina desconectada, arrancar y **levantar el robot: debe detenerse**. También se detiene si pierde la línea. `../firmware/core/prueba_paro.c` revisa ambos casos en la computadora.
+6. La turbina está limitada al 50 % para no pasar la corriente del conector XT30. Tener siempre a la mano la llave roja.

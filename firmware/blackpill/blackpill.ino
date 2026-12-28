@@ -6,7 +6,10 @@
  *
  * Botón: primera pulsación calibra (mover el robot a mano sobre la línea 4 s),
  *        segunda arranca 1 s después, otra detiene.
- * Bluetooth a 9600: cualquier byte detiene todo.
+ * Bluetooth a 9600: el celular debe mandar 'k' cada 0.2 s. Si deja de llegar 0.5 s, o llega
+ * cualquier otra letra, todo se detiene. Sin esa señal no arranca.
+ *
+ * Antes de usar este programa, probar motores y turbina con ../prueba/prueba.ino.
  */
 #include <Servo.h>
 #include <IWatchdog.h>
@@ -21,12 +24,14 @@ const int STBY = PA8, BOTON = PB10, ESC = PB0;
 const float V_BATERIA = 8.4f;   /* peor caso: así nunca se pasan de 6 V los motores */
 const float TURBINA_MAX = 0.5f; /* no subir sin medir temperatura del XT30 y del ESC */
 
+const bool PARO_REMOTO = true;  /* false solo si el reglamento prohíbe Bluetooth */
+
 Servo esc;
 sl_robot robot;
 sl_param par = SL_PARAMETROS;
 float sMin[8], sMax[8];
 bool calibrado = false, corriendo = false;
-uint32_t antes;
+uint32_t antes, latido = 0;
 
 void motor(int pwm, int a, int b, float v) {
   digitalWrite(a, v > 0);
@@ -43,11 +48,22 @@ void detener() {
   digitalWrite(STBY, LOW);
 }
 
+/* false si se pidió parar o se perdió el enlace */
+bool enlace() {
+  while (Serial1.available()) {
+    int c = Serial1.read();
+    if (c == '\r' || c == '\n') continue;
+    if (c != 'k') { latido = 0; return false; }
+    latido = millis();
+  }
+  return !PARO_REMOTO || (latido && millis() - latido < 500);
+}
+
 /* Pausa que alimenta al perro guardián y obedece el paro por Bluetooth */
 bool esperar(uint32_t ms) {
   for (uint32_t t = millis(); millis() - t < ms;) {
     IWatchdog.reload();
-    if (Serial1.available()) return false;
+    if (!enlace()) return false;
   }
   return true;
 }
@@ -94,14 +110,12 @@ void setup() {
 
 void loop() {
   IWatchdog.reload();
-  if (Serial1.available()) {
-    while (Serial1.available()) Serial1.read();
-    detener();
-  }
+  bool sigue = enlace();
+  if (!sigue && corriendo) detener();
   if (!corriendo) {
     if (!pulsado()) return;
     if (!calibrado) { calibrar(); return; }
-    if (!esperar(1000)) return;
+    if (!sigue || !esperar(1000)) { Serial1.println("sin enlace"); return; }
     sl_iniciar(&robot, &par, SL_REACTIVO);
     digitalWrite(STBY, HIGH);
     corriendo = true;

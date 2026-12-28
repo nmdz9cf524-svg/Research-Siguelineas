@@ -10,6 +10,7 @@
 #define V_POR_MS 1.194f      /* V por m/s: 6 V a 3000 rpm con llanta de 32 mm */
 #define K_MAX 12.0f          /* 1/m: un poco más que la curva mínima de 10 cm */
 #define T_SUAVE 0.25f        /* s de rampa al arrancar */
+#define T_NEGRO 0.10f        /* s con todo negro antes de detenerse */
 #define T_PERDIDA 0.15f      /* s sin línea antes de detenerse */
 
 static float lim(float x, float a, float b) { return x < a ? a : (x > b ? b : x); }
@@ -21,7 +22,7 @@ void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
     }
     r->p = *p;
     r->modo = modo;
-    r->e = r->e_ant = r->de = r->t = r->t_perdida = r->s = r->s_curva = r->k_med = r->d_acum = r->g_acum = 0;
+    r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->k_med = r->d_acum = r->g_acum = 0;
     r->base = p->v_curva;
     r->lado = r->detenido = r->en_curva = 0;
 }
@@ -109,6 +110,10 @@ sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, floa
         r->t_perdida += dt;
         if (r->t_perdida > T_PERDIDA) r->detenido = 1;
     }
+    /* Levantado o fuera de la pista, el QTR-8A lee todo negro. Una línea cruzada a 0.5 m/s
+     * o más dura menos de 60 ms, así que no dispara este paro. */
+    r->t_negro = suma > 6.0f ? r->t_negro + dt : 0;
+    if (r->t_negro > T_NEGRO) r->detenido = 1;
     if (r->detenido) return u;
 
     r->de += (dt / (p->filtro + dt)) * ((r->e - r->e_ant) / dt - r->de);

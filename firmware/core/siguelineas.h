@@ -38,7 +38,7 @@ typedef struct {
 typedef struct {
     sl_param p;
     sl_modo modo;
-    float e, e_ant, de, base, t, t_perdida, s, s_curva, d_acum, g_acum;
+    float e, e_ant, de, base, t, t_perdida, t_negro, s, s_curva, d_acum, g_acum;
     int lado, detenido, casillas;
     float k_med;              /* curvatura medida, filtrada (1/m) */
     int en_curva;
