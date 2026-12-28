@@ -14,7 +14,28 @@ Consulta: 28 de diciembre de 2026. Los precios salen de **resúmenes de buscador
 | 6 | LiPo Tattu 2S 450 mAh (XT30) | 1 | [Flydonkeydrone](https://www.flydonkeydrone.com/collections/2s) | $259 (la de 550 mAh, $279) | $259–279 |
 | 7 | Rueda loca mini de bola | 1 | [UNIT](https://uelectronics.com/producto/mini-rueda-universal-con-bola-de-acero/) | $20–50 | $20–50 |
 | 8 | Soporte para motor N20 (opcional si el chasis lo integra) | 2 | [UNIT](https://uelectronics.com/producto/soporte-para-motorreductor-n20-n30/) | $5 | $10 |
-| | **Subtotal con precio encontrado** | | | | **$1,265–2,271** |
+| | **Subtotal sin turbina** | | | | **$1,265–2,271** |
+| 9 | Turbina EDF QX-Motor de 30 mm, QF1611 **14000 KV** (versión 2S) | 1 | [E-Robots, México](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-14000kv/), en línea | $1,300 | $1,300 |
+| 10 | ESC mini BLHeli_S 20 A, 2–4S | 1 | [Mercado Libre](https://articulo.mercadolibre.com.mx/MLM-746244738-esc-20a-blheli-s-mini-micro-racer-mini-robots-avion-_JM) | $297 | $297 |
+| | **Subtotal con turbina** | | | | **$2,862–3,868** |
+
+Los subtotales no incluyen envíos ni lo que aparece en "Falta cotizar".
+
+## Turbina elegida
+
+| Dato | Valor publicado por vendedores |
+|---|---|
+| Carcasa / labio de entrada / largo | Ø35 / Ø38 / 22 mm |
+| Rotor | 30 mm, 6 palas |
+| Peso | 21.8 g (otras fichas dicen de 19.5 a 34 g) |
+| A 7.4 V (2S) | unos 215 g de empuje y 19.3 A |
+
+- **Por qué 14000 KV:** el fabricante la especifica para 2S, la misma batería del robot. La de [7000 KV](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-7000kv/) cuesta $1,200, pero está especificada para 3S.
+- **Consumo:** a tope pide casi todo lo que da el ESC de 20 A y vaciaría la batería de 450 mAh en menos de minuto y medio. Limitarla por firmware, encenderla con rampa y usarla solo en la vuelta.
+- **Medir antes de imprimir:** las medidas salen de resúmenes de buscador.
+- **Seguridad:** gira a decenas de miles de rpm. Usar rejilla y lentes, y no probarla en la mano.
+- **Categoría:** con la turbina instalada, el robot compite en "Pro con turbina". Sin ella, en "Sin turbina".
+- **Alternativa en línea:** [BLS30 de 30 mm con ESC de 6.5 A](https://www.aliexpress.us/item/3256809222059087.html), US$19 en AliExpress, sin envío incluido. Anuncia 130 g a 3S, así que pide otra batería.
 
 ## Falta cotizar
 
@@ -30,7 +51,6 @@ Consulta: 28 de diciembre de 2026. Los precios salen de **resúmenes de buscador
 
 - **Encoder magnético:** [Geek Factory](https://www.geekfactory.mx/producto/encoder-para-micro-motorreductor-metalico-n20/), desde $195. Exige un motor con eje trasero extendido; confirmarlo con la tienda.
 - **Llantas de velocista de 20 mm:** [Sandorobotics](https://sandorobotics.com.mx/producto/sd-vel20/), $310 el par, sin existencias al consultar.
-- **Turbina EDF de 27–30 mm:** no encontré ninguna tienda mexicana con precio.
 
 ## Tiendas físicas en Guadalajara
 
