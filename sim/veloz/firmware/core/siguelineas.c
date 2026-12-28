@@ -1,3 +1,8 @@
+#if defined(__has_include)
+#if __has_include("parametros.h")
+#include "parametros.h"      /* en la tarjeta: medidas del robot */
+#endif
+#endif
 #include "siguelineas.h"
 #include <math.h>
 #include <stdlib.h>
@@ -11,7 +16,9 @@
 #endif
 #define CENTRO ((SL_SENSORES - 1) * 0.5f)
 #define UMBRAL 0.15f         /* menos que esto es ruido */
+#ifndef V_MOTOR
 #define V_MOTOR 6.0f         /* tope de los micromotores */
+#endif
 #ifndef VIA
 #define VIA 0.080f           /* m entre llantas */
 #endif
@@ -26,6 +33,10 @@
 #define E_HUECO 30.0f        /* mm: si la línea se pierde estando centrada, es un hueco */
 #define ANCHO_CRUCE 36.0f    /* mm: una franja más ancha que esto es otra línea que cruza */
 
+#ifndef T_MOTOR
+#define T_MOTOR 0.23f        /* s: constante de tiempo del robot con los motores (m R^2 w0 / 2 par) */
+#endif
+
 static float lim(float x, float a, float b) { return x < a ? a : (x > b ? b : x); }
 
 void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
@@ -37,6 +48,7 @@ void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
     r->modo = modo;
     r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->hueco = r->k_med = r->d_acum = r->g_acum = 0;
     r->base = p->v_curva;
+    r->giro = r->v = r->w_ref = r->k_freno = r->k_guia = r->v_meta = r->t_ciego = 0;
     r->lado = r->detenido = r->en_curva = 0;
 }
 
@@ -164,12 +176,35 @@ sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, floa
         base = r->base * lim(r->t / T_SUAVE, 0, 1);
         if (r->modo == SL_APRENDER) aprender(r, d, d_izq - d_der);
     }
-    dif = p->kp * r->e + p->kd * r->de + previo;
+    if (r->modo == SL_GIRO) {
+        /* La velocidad se estima con el voltaje aplicado (o con encoders, si los hay). */
+        float w, v, k, sube, ciego = r->hueco > 0 || ancha;
+        if (d != 0) r->v += lim(dt / 0.004f, 0, 1) * (d / dt - r->v);
+        v = r->v > 0.3f ? r->v : 0.3f;
+        k = r->giro / v;
+        if (ciego) r->k_guia *= 1 - lim(dt / p->t_h, 0, 1);         /* hueco: soltar la curva poco a poco */
+        else r->k_guia += dt / (0.02f + dt) * (k - r->k_guia);
+        w = ciego ? v * r->k_guia : v * p->ke * r->e + p->kde * r->de;
+        r->w_ref = w;
+        /* Curva supuesta: la que ya se siente o la que anuncia el error. Sube al instante, baja lento. */
+        k = fmaxf(fabsf(r->k_guia), p->ce * fabsf(r->e) + p->cd * fabsf(r->de));
+        r->k_freno = k > r->k_freno ? k : r->k_freno + dt / (p->t_k + dt) * (k - r->k_freno);
+        v = sqrtf(p->a_lat / fmaxf(r->k_freno, 0.01f));
+        if (v > p->v_max) v = p->v_max;
+        /* En un punteado no se ve venir la curva: ir a v_h hasta 0.15 s después del último hueco */
+        r->t_ciego = r->hueco > 0 ? 0.15f : r->t_ciego - dt;
+        if (r->t_ciego > 0 && v > p->v_h) v = p->v_h;
+        sube = p->a_acel * dt;
+        r->v_meta = v > r->v_meta + sube ? r->v_meta + sube : fmaxf(v, r->v_meta - p->a_freno * dt);
+        base = r->v_meta * V_POR_MS + p->kv * (r->v_meta - r->v);
+        dif = V_POR_MS * VIA / 2 * w + p->kw * (w - r->giro);
+    } else dif = p->kp * r->e + p->kd * r->de + previo;
     /* Si se satura, primero se conserva el giro y se sacrifica velocidad */
     dif = lim(dif, -V_MOTOR, V_MOTOR);
     base = lim(base, -V_MOTOR + fabsf(dif), V_MOTOR - fabsf(dif));
     u.v_izq = base + dif;
     u.v_der = base - dif;
+    if (r->modo == SL_GIRO && d == 0) r->v += dt / T_MOTOR * (base / V_POR_MS - r->v);
     u.turbina = p->turbina * lim(r->t / T_SUAVE, 0, 1);
     return u;
 }

@@ -13,7 +13,7 @@
 #endif
 typedef struct {
     double masa, inercia, com, loca, sensor, mu, mu_loca, empuje, com_turbina, altura;
-    double par, ruido, desajuste, volt, radio, ancho, via; /* par de arranque por rueda a 6 V */
+    double par, ruido, desajuste, volt, radio, ancho, via, encoder; /* par de arranque por rueda a 6 V */
 } sim_robot;
 typedef struct { double tiempo, e_max, avance, v_max; int completo, patina, levanta; } sim_res; /* levanta: ms seguidos con la nariz sin apoyo */
 
@@ -62,6 +62,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
     double av = 0, dl = 0, dr = 0; float adc[SL_SENSORES], ant[SL_SENSORES]; sl_salida z = {0, 0, 0};
     double gl = 1 + m->desajuste * azar(&s), gr = 1 + m->desajuste * azar(&s), gan[SL_SENSORES];
     sim_res q = {0, 0, 0, 0, 0, 0, 0}; int pat = 0; double aire = 0;
+    double gir = 0, gesc = 1 + 0.02 * azar(&s), gsesgo = 0.02 * azar(&s); int ENCODER = c->modo != SL_GIRO || m->encoder > 0.5;
     for (i = 0; i < SL_SENSORES; i++) { gan[i] = 1 + 0.1 * azar(&s); ant[i] = 0; }
     for (paso = 0; paso * DT < limite; paso++) {
         if (paso % 5 == 0) {
@@ -80,6 +81,8 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             }
             if (ci >= NP) { q.completo = 1; break; }
             if (mej > SALIDA || c->detenido) break; /* se salió */
+            { static const double RET = 0.003; gir += 0.001 / (RET + 0.001) * (-w * gesc + gsesgo + 0.03 * azar(&s) - gir); }
+            c->giro = (float)gir; if (!ENCODER) dl = dr = 0;
             z = sl_paso(c, paso ? ant : adc, (float)dl, (float)dr, 0.001f); /* 1 ms de retraso */
             memcpy(ant, adc, sizeof adc); dl = dr = 0;
         }
@@ -135,6 +138,6 @@ sim_res sim_correr(const sl_param *p, const sl_param *lento, int modo, const sim
         sl_planear(&c, p); sl_iniciar(&c, p, SL_MEMORIA);
         return vuelta(&c, m, semilla + 100003, 60, traza, filas, usadas);
     }
-    sl_iniciar(&c, p, SL_REACTIVO);
+    sl_iniciar(&c, p, modo == 3 ? SL_GIRO : SL_REACTIVO);
     return vuelta(&c, m, semilla, 60, traza, filas, usadas);
 }

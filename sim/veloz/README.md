@@ -1,5 +1,22 @@
 # Simulación del robot veloz
 
+## En proceso: 8 sensores y giroscopio
+
+**Sin terminar.** La lista de compra y el modelo 3D todavía muestran la barra de 16 sensores y la Teensy.
+
+El robot pasa a una sola fila de 8 sensores, Black Pill y giroscopio MPU-6050, sin memoria ni encoders. "Mal día" es llanta sucia, batería baja, turbina floja y más ruido.
+
+| Robot | Pista de la foto | Terminan | En mal día |
+|---|---|---|---|
+| 16 sensores, control anterior | 18.4 s | 100 de 100 | **70 de 100** |
+| 8 sensores a 100 mm del eje, giroscopio | 18.4 s | 100 de 100 | 89 de 100 |
+| 8 sensores a 116 mm | 17.2 s | 100 de 100 | 94 de 100 |
+| 8 sensores a 130 mm | 16.6 s | 100 de 100 | 97 de 100 |
+
+- Son 100 vueltas por caso; falta repetir con 1000 y con pistas al azar. Siguen en prueba 150, 170 y 190 mm.
+- Los de 8 sensores suponen 221 g y motores a 7.2 V (son de 6 V, así que se gastan más rápido). El de 16 iba a 6 V y 247 g: la mejora no viene solo del control.
+- `firmware/blackpill/` no se ha compilado ni probado, y falta generar su `parametros.h`.
+
 ## Versión actual: sin memoria ni encoders
 
 El robot solo reacciona a sus sensores, así que sirve para pistas que nunca ha visto.

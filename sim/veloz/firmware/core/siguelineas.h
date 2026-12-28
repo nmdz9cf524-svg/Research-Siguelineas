@@ -10,7 +10,7 @@
 #define SL_MAPA 3000      /* casillas del mapa */
 #define SL_CASILLA 0.01f  /* metros por casilla: hasta 30 m de pista */
 
-typedef enum { SL_REACTIVO = 0, SL_APRENDER = 1, SL_MEMORIA = 2 } sl_modo;
+typedef enum { SL_REACTIVO = 0, SL_APRENDER = 1, SL_MEMORIA = 2, SL_GIRO = 3 } sl_modo;
 
 typedef struct {
     float kp;        /* V por mm de error */
@@ -30,6 +30,15 @@ typedef struct {
     float adelanto;  /* m: cuánto antes se aplica el perfil */
     float giro;      /* 0..1.5: cuánto del giro se toma del mapa */
     float ad_giro;   /* m: adelanto del giro */
+    /* Solo modo GIRO (sin memoria, con giroscopio). También usa filtro, a_lat, a_acel, a_freno, v_max y kv */
+    float ke;        /* 1/m de curva pedida por mm de error */
+    float kde;       /* rad/s por mm/s de error */
+    float kw;        /* V por rad/s de error de giro */
+    float ce;        /* 1/m de curva supuesta por mm de error, para frenar a tiempo */
+    float t_k;       /* s que se recuerda la curva recién pasada antes de acelerar */
+    float t_h;       /* s en que un hueco pasa de seguir la curva a ir derecho */
+    float cd;        /* igual que ce, por mm/s: la línea que se mueve rápido anuncia curva */
+    float v_h;       /* m/s en tramos punteados */
 } sl_param;
 
 typedef struct {
@@ -44,6 +53,8 @@ typedef struct {
     int lado, detenido, casillas;
     float k_med;              /* curvatura medida, filtrada (1/m) */
     int en_curva;
+    float giro;               /* rad/s, positivo a la derecha: escribirlo antes de cada sl_paso */
+    float v, w_ref, k_freno, k_guia, v_meta, t_ciego;
     float curva[SL_MAPA];     /* curvatura de la vuelta aprendida (1/m) */
     float veloc[SL_MAPA];     /* velocidad planeada (m/s) */
 } sl_robot;

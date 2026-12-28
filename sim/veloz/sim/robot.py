@@ -22,7 +22,7 @@ ALTURA = float((_m[:, 0] * _m[:, 2]).sum() / _m[:, 0].sum() / 1000)
 # Inercia: masas puntuales más el chasis como placa de 193 x 100 mm
 INERCIA = float((_m[:, 0] * (_m[:, 1] / 1000 - COM) ** 2).sum() / 1000 + 0.1045 * (0.193**2 + 0.1**2) / 12 + 0.02 * 0.026**2)
 
-CAMPOS = "kp kd filtro v_recta v_curva e_freno t_acel turbina a_lat a_acel a_freno v_max kv adelanto giro ad_giro".split()
+CAMPOS = "kp kd filtro v_recta v_curva e_freno t_acel turbina a_lat a_acel a_freno v_max kv adelanto giro ad_giro ke kde kw ce t_k t_h cd v_h".split()
 
 
 class Param(C.Structure):
@@ -30,7 +30,7 @@ class Param(C.Structure):
 
 
 class Robot(C.Structure):
-    _fields_ = [(c, C.c_double) for c in "masa inercia com loca sensor mu mu_loca empuje com_turbina altura par ruido desajuste volt radio ancho via".split()]
+    _fields_ = [(c, C.c_double) for c in "masa inercia com loca sensor mu mu_loca empuje com_turbina altura par ruido desajuste volt radio ancho via encoder".split()]
 
 
 class Res(C.Structure):
@@ -39,7 +39,7 @@ class Res(C.Structure):
 
 def nominal(**cambios):
     d = dict(masa=MASA, inercia=INERCIA, com=COM, loca=0.103, sensor=0.1265, mu=0.9, mu_loca=0.05, empuje=2.1,
-             com_turbina=0.038, altura=ALTURA, par=0.022, ruido=0.03, desajuste=0.05, volt=6.0, radio=0.016, ancho=0.007, via=0.080)
+             com_turbina=0.038, altura=ALTURA, par=0.022, ruido=0.03, desajuste=0.05, volt=6.0, radio=0.016, ancho=0.007, via=0.080, encoder=0)
     d.update(cambios)
     return Robot(**d)
 
@@ -54,6 +54,22 @@ CUERPOS = {
     "r40": dict(masa=0.247, com=0.0225, altura=0.0121, inercia=0.00074, com_turbina=0.038, loca=0.098, sensor=0.116, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
     "r40mu": dict(masa=0.247, com=0.0225, altura=0.0121, inercia=0.00074, com_turbina=0.038, loca=0.098, sensor=0.116, mu=1.3, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
     "r40suc": dict(masa=0.247, com=0.0225, altura=0.0121, inercia=0.00074, com_turbina=0.038, loca=0.098, sensor=0.116, mu=0.9, radio=0.010, empuje=6, ancho=0.04, via=0.117),
+    # e: una fila de 8 sensores, Black Pill, motores sin encoder y placa de 1.2 mm.
+    # Primer número: largo de la llanta en mm. Segundo: mm del eje a los sensores.
+    "e40_85": dict(masa=0.221, com=0.0175, altura=0.0118, inercia=0.000525, com_turbina=0.038, loca=0.067, sensor=0.085, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "e40_100": dict(masa=0.221, com=0.0182, altura=0.0118, inercia=0.000559, com_turbina=0.038, loca=0.082, sensor=0.1, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "e40_116": dict(masa=0.221, com=0.0190, altura=0.0118, inercia=0.000600, com_turbina=0.038, loca=0.098, sensor=0.116, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "e40_130": dict(masa=0.221, com=0.0197, altura=0.0118, inercia=0.000641, com_turbina=0.038, loca=0.112, sensor=0.13, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "e20_85": dict(masa=0.207, com=0.0175, altura=0.0118, inercia=0.000455, com_turbina=0.038, loca=0.067, sensor=0.085, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
+    "e20_100": dict(masa=0.207, com=0.0182, altura=0.0118, inercia=0.000489, com_turbina=0.038, loca=0.082, sensor=0.1, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
+    "e20_116": dict(masa=0.207, com=0.0190, altura=0.0118, inercia=0.000530, com_turbina=0.038, loca=0.098, sensor=0.116, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
+    "e20_130": dict(masa=0.207, com=0.0197, altura=0.0118, inercia=0.000571, com_turbina=0.038, loca=0.112, sensor=0.13, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
+    "e40_150": dict(masa=0.221, com=0.0207, altura=0.0118, inercia=0.000709, com_turbina=0.038, loca=0.132, sensor=0.15, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "e40_170": dict(masa=0.221, com=0.0217, altura=0.0118, inercia=0.000785, com_turbina=0.038, loca=0.14, sensor=0.17, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "e40_190": dict(masa=0.221, com=0.0227, altura=0.0118, inercia=0.000872, com_turbina=0.038, loca=0.14, sensor=0.19, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "e20_150": dict(masa=0.207, com=0.0207, altura=0.0118, inercia=0.000639, com_turbina=0.038, loca=0.132, sensor=0.15, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
+    "e20_170": dict(masa=0.207, com=0.0217, altura=0.0118, inercia=0.000715, com_turbina=0.038, loca=0.14, sensor=0.17, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
+    "e20_190": dict(masa=0.207, com=0.0227, altura=0.0118, inercia=0.000802, com_turbina=0.038, loca=0.14, sensor=0.19, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
 }
 PAR_ENCODER = 0.0167  # N·m: el HPCB con eje extendido se anuncia con 0.17 kg·cm
 
@@ -63,8 +79,20 @@ def variado(semilla, par=0.022, cuerpo=None):
     g = np.random.default_rng(semilla)
     d = dict(CUERPOS[cuerpo]) if cuerpo else dict(masa=MASA)
     mu, k, m, f = g.uniform(0.9, 1.1), g.uniform(0.9, 1.1), g.uniform(0.95, 1.05), g.uniform(0.9, 1.0)
+    d.setdefault('volt', float(os.environ.get('VOLT', 6)))
     d.update(mu=d.get("mu", 0.9) * mu, par=par * k, masa=d["masa"] * m, empuje=d.get("empuje", 2.1) * f)
     return nominal(**d)
+
+
+def duro(semilla, par=0.022, cuerpo=None):
+    """Mal día: llanta sucia, batería baja, turbina floja, más ruido y motores disparejos."""
+    g = np.random.default_rng(semilla)
+    r = variado(semilla, par, cuerpo)
+    r.mu *= g.uniform(0.75, 1.0)
+    r.empuje *= g.uniform(0.6, 1.0)
+    r.volt *= g.uniform(0.85, 1.0)
+    r.ruido, r.desajuste = g.uniform(0.03, 0.08), g.uniform(0.05, 0.10)
+    return r
 
 
 def cargar(cual="dificil"):
