@@ -1,8 +1,13 @@
-con_trampa mal_dia: 306 de 320, promedio 1.21 m/s, fallas: 518 518 518 518 518 518 518 518 521 521 534 534 546 555
-con_trampa normal: 301 de 320, promedio 1.27 m/s, fallas: 518 518 518 518 518 518 518 518 521 534 534 534 534 534 534 546 546 555 568
-de_reglamento mal_dia: 320 de 320, promedio 1.22 m/s, fallas:
-de_reglamento normal: 320 de 320, promedio 1.27 m/s, fallas:
+# resultados/ajustes_veloz.json, simulado
 dificil mal_dia: 500 de 500, promedio 19.94 s, fallas:
 dificil normal: 500 de 500, promedio 18.88 s, fallas:
-foto mal_dia: 499 de 500, promedio 18.43 s, fallas: 127
-foto normal: 1000 de 1000, promedio 17.26 s, fallas:
+foto mal_dia: 499 de 500, promedio 18.42 s, fallas: 432
+foto normal: 1000 de 1000, promedio 17.24 s, fallas:
+con_trampa mal_dia: 152 de 160, promedio 1.21 m/s, fallas: 934 934 934 934 934 934 934 934
+con_trampa normal: 149 de 160, promedio 1.27 m/s, fallas: 918 918 918 934 934 934 934 934 934 934 934
+de_reglamento mal_dia: 160 de 160, promedio 1.21 m/s, fallas:
+de_reglamento normal: 160 de 160, promedio 1.27 m/s, fallas:
+foto_blancos_en_cualquier_curva mal_dia: 127 de 200, promedio 18.56 s, fallas: 102 102 102 102 102 103 103 103 103 103 106 106 106 107 107 107 108 109 109 109 109 109 110 110 110 110 110 111 111 111 114 114 114 115 115 118 118 119 119 119 119 122 122 123 123 123 123 123 126 126 126 126 128 131 131 131 131 131 133 133 133 133 133 135 135 135 135 135 139 139 139 139 139
+foto_blancos_en_cualquier_curva normal: 113 de 200, promedio 17.33 s, fallas: 100 100 102 102 102 102 102 103 103 103 103 103 104 104 106 106 107 108 109 109 109 109 109 110 110 110 110 110 111 111 111 111 111 112 114 114 114 114 115 115 115 115 118 118 118 118 118 119 119 119 119 119 121 121 122 123 123 123 123 123 124 126 126 126 126 126 128 131 131 131 131 131 133 133 133 133 133 135 135 135 135 135 139 139 139 139 139
+foto_blancos_en_recta mal_dia: 397 de 400, promedio 18.41 s, fallas: 1262 1262 1262
+foto_blancos_en_recta normal: 397 de 400, promedio 17.26 s, fallas: 1262 1262 1262

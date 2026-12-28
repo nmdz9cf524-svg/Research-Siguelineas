@@ -16,6 +16,7 @@ static int der() { return M.dig[PB12] ? M.pwm[PB6] : -M.pwm[PB6]; }
 static int malas = 0;
 static void revisa(const char *n, bool ok) { printf("%s  %s\n", ok ? "bien " : "FALLA", n); malas += !ok; }
 static void linea(float c) { for (int i = 0; i < 8; i++) { float d = 1.5f - fabsf(i - c); M.negro[i] = d < 0 ? 0 : d > 1 ? 1 : d; } }
+static void blanca(float c) { linea(c); for (float &x : M.negro) x = 1 - x; }   /* tramo invertido */
 static void aprieta() { M.boton = true; M.suelta = M.us + 60000; }
 static void toca() { aprieta(); loop(); }
 int main() {
@@ -47,7 +48,19 @@ int main() {
     revisa(b, iba && apagado() && s <= t.max);
     M.latir = true; M.boton = false; M.az = 1; M.imu = true; M.volt = 8; linea(3.5f); correr(0.6f);
   }
-  toca(); correr(0.5f); linea(5.5f); correr(0.05f);
+  toca(); correr(0.5f); blanca(3.5f); correr(0.8f);
+  revisa("tramo de línea blanca con bordes negros: sigue", corriendo && robot.invertido);
+  for (float c = 3.5f; c < 4.8f; c += 0.1f) { blanca(c); correr(0.004f); }   /* la línea no brinca */
+  correr(0.03f); revisa("línea blanca a la derecha: la llanta izquierda empuja más", izq() > der());
+  linea(4.8f); correr(0.1f); revisa("regresa a la línea negra", corriendo && !robot.invertido);
+  linea(3.5f); correr(0.1f); blanca(3.5f); correr(0.2f);
+  uint64_t a = M.us; for (float &x : M.negro) x = 1;
+  while (corriendo && M.us - a < 2000000) loop();
+  char b[120]; snprintf(b, sizeof b, "para si lo levantan en un tramo blanco: %.2f s", (M.us - a) * 1e-6f); revisa(b, apagado() && M.us - a < 150000);
+  linea(3.5f); correr(0.6f); toca(); correr(0.7f); a = M.us; for (int i = 0; i < 8; i++) M.negro[i] = i < 5;
+  while (corriendo && M.us - a < 2000000) loop();
+  snprintf(b, sizeof b, "para si ve algo raro (media barra negra): %.2f s", (M.us - a) * 1e-6f); revisa(b, apagado() && M.us - a < 1300000);
+  linea(3.5f); correr(0.6f); toca(); correr(0.5f); linea(5.5f); correr(0.05f);
   revisa("línea a la derecha: la llanta izquierda empuja más", izq() > der());
   linea(3.5f); correr(0.1f); M.gz = -60; correr(0.05f);
   revisa("si gira solo a la derecha, corrige a la izquierda", der() > izq());

@@ -99,7 +99,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             c->giro = (float)gir; if (!ENCODER) dl = dr = 0;
             z = sl_paso(c, paso ? ant : adc, (float)dl, (float)dr, 0.001f); /* 1 ms de retraso */
 #ifdef DEPURA
-            { fprintf(stderr, "%6.2fm %5d ind%d dud%.3f inv%d e%6.1f real%5.1f hue%.3f per%.3f neg%.3f v%.2f |", av, paso / 5, c->t_indicio > 0, c->t_duda, c->invertido, c->e, mej * 1000, c->hueco, c->t_perdida, c->t_negro, u); for (i = 0; i < SL_SENSORES; i++) fprintf(stderr, " %.1f", ant[i]); fprintf(stderr, "\n"); }
+            { fprintf(stderr, "%6.2fm %5d ind%d dud%.3f inv%d e%6.1f real%5.1f hue%.3f per%.3f neg%.3f v%.2f |", av, paso / 5, c->d_indicio > 0, c->d_duda, c->invertido, c->e, mej * 1000, c->hueco, c->t_perdida, c->t_negro, u); for (i = 0; i < SL_SENSORES; i++) fprintf(stderr, " %.1f", ant[i]); fprintf(stderr, "\n"); }
 #endif
             memcpy(ant, adc, sizeof adc); dl = dr = 0;
         }

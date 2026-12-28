@@ -89,13 +89,17 @@ def borde(cual):
     return [0.010, 0.019, 0.030, 0.050][int(c) % 4] if c.isdigit() else 0.019
 
 
-def invertir(pts, ok, L, b, semilla, cuantos=2):
-    """Marca con 2 tramos de 10 a 40 cm, en recta o curva, lejos de huecos y de otras líneas."""
+def invertir(pts, ok, L, b, semilla, cuantos=2, rectas=False):
+    """Marca con 2 tramos de 10 a 40 cm, en recta o curva, lejos de huecos y de otras líneas.
+    Con rectas=True empieza y termina en recta (en medio puede haber curva)."""
+    t = np.roll(pts, -1, 0) - pts; th = np.unwrap(np.arctan2(t[:, 1], t[:, 0]))
     g = np.random.default_rng(semilla + 77); ok = ok.copy(); n = len(pts); paso = L / n; hechos = 0
     for _ in range(3000):
         m = int(g.uniform(0.10, 0.40) / paso); a = int(g.integers(int(0.3 / paso), n - m - int(0.2 / paso)))
         k = int(0.06 / paso)
         if (ok[a - k:a + m + k] != 1).any():
+            continue
+        if rectas and any(abs(th[j + 15] - th[j - 15]) > 0.01 for j in (a, a + m)):
             continue
         z = np.arange(a, a + m, 5); q = np.arange(0, n, 5)
         d = np.hypot(pts[z, None, 0] - pts[None, q, 0], pts[z, None, 1] - pts[None, q, 1])
@@ -110,12 +114,13 @@ def invertir(pts, ok, L, b, semilla, cuantos=2):
 
 def preparar(cual):
     """'dificil', 'foto' o un número (semilla al azar) -> puntos, pintado, largo.
-    Con "inv:" adelante agrega dos tramos invertidos (línea blanca con bordes negros, valor 2)."""
+    Con "inv:" adelante agrega dos tramos invertidos (línea blanca con bordes negros, valor 2).
+    Un número de 1000 en adelante hace que esos tramos empiecen y terminen en recta."""
     if str(cual).startswith("inv:"):
         c, _, k = cual[4:].partition(":")               # "inv:300", "inv:foto:7"
         pts, ok, L = preparar(int(c) if c.isdigit() else c)
         k = int(k or (c if c.isdigit() else 1))
-        return pts, invertir(pts, ok, L, borde(cual), k, 2 if c.isdigit() else 3), L
+        return pts, invertir(pts, ok, L, borde(cual), k, 2 if c.isdigit() else 3, k >= 1000), L
     if cual == "dificil":
         pts, _, L = trazar(VERTICES); return pts, np.ones(len(pts), np.int32), L
     if cual == "foto":
