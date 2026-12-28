@@ -85,7 +85,10 @@ def separacion(pts, L):
 
 def borde(cual):
     """Ancho en metros de cada borde negro: de 1 a 5 cm según la pista."""
-    c = str(cual).split(":")[-1] if str(cual).startswith("inv:") else ""
+    cual = str(cual)
+    if cual.startswith("fig:"):
+        cual = cual[4:].rsplit(":", 1)[0]
+    c = cual.split(":")[-1] if cual.startswith("inv:") else ""
     return [0.010, 0.019, 0.030, 0.050][int(c) % 4] if c.isdigit() else 0.019
 
 
@@ -112,10 +115,114 @@ def invertir(pts, ok, L, b, semilla, cuantos=2, rectas=False):
     return ok
 
 
+FORMAS = {"triangulo": 3, "cuadrado": 4, "hexagono": 6}
+
+
+def distancia(q, v):
+    """Distancia con signo (negativa adentro) de los puntos q al polígono v."""
+    d = np.full(len(q), 1e9); dentro = np.zeros(len(q), bool)
+    for a, b in zip(v, np.roll(v, -1, 0)):
+        t = b - a; u = np.clip((q - a) @ t / (t @ t), 0, 1)
+        d = np.minimum(d, np.hypot(*(q - a - u[:, None] * t).T))
+        c = (a[1] > q[:, 1]) != (b[1] > q[:, 1])
+        with np.errstate(divide="ignore", invalid="ignore"):
+            dentro ^= c & (q[:, 0] < (b[0] - a[0]) * (q[:, 1] - a[1]) / (b[1] - a[1]) + a[0])
+    return np.where(dentro, -d, d)
+
+
+def figuras(pts, ok, L, semilla, cuantas=5, clase=None, evitar=()):
+    """Figuras grandes (triángulos, cuadrados, hexágonos de 15 a 35 cm por lado) con un lado sobre la ruta: en cada
+    esquina sale un ramal que no hay que seguir. "contorno": de línea de 19 mm. "rellena": toda negra, solo queda
+    limpia una orilla de la línea. "chica": señuelo de 4 a 9 cm encima o junto a la línea."""
+    g = np.random.default_rng(semilla + 555); n = len(pts); paso = L / n; hechas = []; usado = np.zeros(n, bool)
+    t = np.roll(pts, -1, 0) - pts; ang = np.arctan2(t[:, 1], t[:, 0]); th = np.unwrap(ang); q = np.arange(0, n, 4)
+    for v in range(12000):
+        if len(hechas) == cuantas:
+            break
+        cl = clase or ["contorno", "contorno", "rellena", "chica"][int(g.integers(4))]
+        chica = cl == "chica"
+        forma = list(FORMAS)[int(g.integers(3))]; k = FORMAS[forma]
+        lado = g.uniform(.04, .09) if chica else g.uniform(.15, .35) * (.6 if k == 6 else 1)
+        m = int(lado / paso); a = int(g.integers(int(.35 / paso), n - m - int(.30 / paso))); b = a + m
+        z = slice(a - int(.07 / paso), b + int(.07 / paso))
+        if (ok[z] != 1).any() or usado[z].any() or np.ptp(th[z]) > .01:
+            continue
+        s = int(g.choice([-1, 1])); hueca = cl == "contorno" or (chica and g.random() < .5)
+        r = ang[a] + s * 2 * np.pi * np.arange(k) / k; d = lado * np.c_[np.cos(r), np.sin(r)]
+        w = pts[a] + np.r_[[[0, 0]], np.cumsum(d, 0)[:-1]]; nrm = s * np.array([-np.sin(ang[a]), np.cos(ang[a])])
+        if chica:                                          # encima, tocando o a un lado
+            w = w + nrm * (g.choice([-lado / 2, 0, LINEA, g.uniform(LINEA, .05)]))
+        o = np.concatenate([w[i] + np.linspace(0, 1, 24)[:, None] * (w[(i + 1) % k] - w[i]) for i in range(k)])
+        if (o < .02).any() or (o[:, 0] > ANCHO - .02).any() or (o[:, 1] > ALTO - .02).any():
+            continue
+        lejos = q[(q < a - int(.12 / paso)) | (q > b + int(.12 / paso))]
+        if np.hypot(o[:, None, 0] - pts[None, lejos, 0], o[:, None, 1] - pts[None, lejos, 1]).min() < .055:
+            continue
+        if not hueca and (distancia(pts[lejos], w) < .055).any():
+            continue
+        if any(np.hypot(o[:, None, 0] - f["o"][None, :, 0], o[:, None, 1] - f["o"][None, :, 1]).min() < .05 for f in [dict(o=e) for e in evitar] + hechas):
+            continue
+        usado[z] = True
+        hechas.append(dict(clase=cl, forma=forma, hueca=bool(hueca), grosor=LINEA, v=w, o=o, lado=lado, s=(a + m / 2) * paso, lad=s))
+    return hechas
+
+
+def rodear(pts, ok, L, otras, semilla, cuantas=3, forma=None):
+    """Figuras de 14 a 30 cm puestas SOBRE la ruta: la línea llega, se abre en dos y la figura se rodea por
+    cualquiera de sus lados hasta salir enfrente. Adentro no hay línea. Esquinas sin redondear.
+    Devuelve los datos de cada una y los dos caminos (derecha e izquierda, del mismo largo)."""
+    g = np.random.default_rng(semilla + 999); n = len(pts); paso = L / n; hechas = []
+    t = np.roll(pts, -1, 0) - pts; ang = np.arctan2(t[:, 1], t[:, 0]); th = np.unwrap(ang); q = np.arange(0, n, 4)
+    c60, s60 = .5, np.sqrt(.75)
+    MEDIAS = {"rombo": [(0, 0), (.5, .5), (1, 0)], "cuadrado": [(0, 0), (0, .5), (1, .5), (1, 0)],
+              "triangulo": [(0, 0), (s60, .5), (s60, 0)], "triangulo_al_reves": [(0, 0), (0, .5), (s60, 0)],
+              "hexagono": [(0, 0), (.25, .5 * s60), (.75, .5 * s60), (1, 0)],
+              "circulo": [(.5 - .5 * np.cos(a), .5 * np.sin(a)) for a in np.linspace(0, np.pi, 40)]}
+    for _ in range(12000):
+        if len(hechas) == cuantas:
+            break
+        f = forma or list(MEDIAS)[int(g.integers(6))]; tam = g.uniform(.14, .30)
+        me = np.array(MEDIAS[f]) * tam; largo = me[-1, 0]
+        m = int(round(largo / paso)); a = int(g.integers(int(.5 / paso), n - m - int(.35 / paso))); b = a + m
+        z = slice(a - int(.16 / paso), b + int(.16 / paso))
+        if (ok[z] != 1).any() or np.ptp(th[z]) > .01:
+            continue
+        T = np.array([np.cos(ang[a]), np.sin(ang[a])]); N = np.array([-T[1], T[0]])
+        me[:, 0] *= m * paso / largo
+        der, izq = pts[a] + me @ np.array([T, -N]), pts[a] + me @ np.array([T, N])
+        o = np.concatenate([w[i] + np.linspace(0, 1, 16)[:, None] * (w[i + 1] - w[i]) for w in (der, izq) for i in range(len(w) - 1)])
+        if (o < .04).any() or (o[:, 0] > ANCHO - .04).any() or (o[:, 1] > ALTO - .04).any():
+            continue
+        lejos = q[(q < a - int(.14 / paso)) | (q > b + int(.14 / paso))]
+        if np.hypot(o[:, None, 0] - pts[None, lejos, 0], o[:, None, 1] - pts[None, lejos, 1]).min() < .075:
+            continue
+        if any(np.hypot(o[:, None, 0] - h["o"][None, :, 0], o[:, None, 1] - h["o"][None, :, 1]).min() < .07 for h in otras + hechas):
+            continue
+        hechas.append(dict(clase="rodeo", forma=f, hueca=True, grosor=LINEA, a=a, b=b, der=der, izq=izq, o=o, lado=tam))
+    return sorted(hechas, key=lambda h: h["a"])
+
+
+def desviar(pts, ok, L, rod):
+    """Cambia cada tramo recto por el contorno de su figura. Da los dos caminos, lo pintado y el largo."""
+    paso = L / len(pts); A, B, K = [], [], []; j = 0
+    def muestra(w):
+        s = np.r_[0, np.cumsum(np.hypot(*np.diff(w, axis=0).T))]; m = int(round(s[-1] / paso)); u = np.arange(m) * s[-1] / m
+        return np.c_[np.interp(u, s, w[:, 0]), np.interp(u, s, w[:, 1])]
+    for f in rod:
+        d, i = muestra(f["der"]), muestra(f["izq"])
+        A += [pts[j:f["a"]], d]; B += [pts[j:f["a"]], i]; K += [ok[j:f["a"]], np.ones(len(d), ok.dtype)]
+        f["s"] = sum(map(len, A)) * paso - len(d) * paso / 2; j = f["b"]
+    A.append(pts[j:]); B.append(pts[j:]); K.append(ok[j:])
+    A, B, K = np.concatenate(A), np.concatenate(B), np.concatenate(K)
+    return A, B, K, len(A) * paso
+
+
 def preparar(cual):
     """'dificil', 'foto' o un número (semilla al azar) -> puntos, pintado, largo.
     Con "inv:" adelante agrega dos tramos invertidos (línea blanca con bordes negros, valor 2).
     Un número de 1000 en adelante hace que esos tramos empiecen y terminen en recta."""
+    if str(cual).startswith("fig:"):
+        return preparar_figuras(cual)[:3]
     if str(cual).startswith("inv:"):
         c, _, k = cual[4:].partition(":")               # "inv:300", "inv:foto:7"
         pts, ok, L = preparar(int(c) if c.isdigit() else c)
@@ -135,6 +242,24 @@ def preparar(cual):
             h = l / 2 - 0.33 + 0.19 * k
             ok[(lado < 0.002) & (s > h - LINEA / 2) & (s < h + 0.09 + LINEA / 2)] = 0
     return pts, ok, L
+
+
+def preparar_figuras(cual):
+    """"fig:foto:7", "fig:inv:foto:1005:7", "fig:300:7": la pista con figuras. Al final va la semilla y, si se quiere,
+    una sola clase ("fig:foto:7,rellena", "fig:foto:7,rodeo", "fig:foto:7,rombo").
+    Devuelve camino, pintado, largo, figuras y el camino por el otro lado."""
+    c, k = str(cual)[4:].rsplit(":", 1); k, _, clase = k.partition(",")
+    pts, ok, L = preparar(int(c) if c.isdigit() else c)
+    solo = clase in ("contorno", "rellena", "chica")
+    rod = [] if solo else rodear(pts, ok, L, [], int(k), 3, None if clase in ("", "rodeo") else clase)
+    ok2 = ok.copy(); paso = L / len(pts)
+    for f in rod:
+        ok2[f["a"] - int(.16 / paso):f["b"] + int(.16 / paso)] = 3
+    fig = [] if clase and not solo else figuras(pts, ok2, L, int(k), 4, clase or None, [f["o"] for f in rod])
+    A, B, K, L2 = desviar(pts, ok, L, rod)
+    for f in fig:                                 # su lugar en el camino nuevo
+        f["s"] += sum((np.hypot(*np.diff(h["der"], axis=0).T).sum() - (h["b"] - h["a"]) * paso) for h in rod if h["a"] * paso < f["s"])
+    return A, K, L2, fig + rod, B
 
 
 def pintado(pts, huecos):

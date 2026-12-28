@@ -2,6 +2,8 @@
 
 **Todo esto es simulación. El robot no se ha construido.**
 
+> **En proceso: figuras sobre la pista y más velocidad.** El programa actual rodea círculos y rombos casi siempre, el cuadrado en 31 de 48 vueltas, y todavía falla con triángulos y hexágonos. **5 pruebas de `firmware/prueba_pc` fallan: no cargarlo en la tarjeta.** La última versión completa es el commit `ba5016b`; la tabla de abajo es de esa versión.
+
 ## Versión actual: 8 sensores y giroscopio
 
 Una fila de 8 sensores, Black Pill y giroscopio MPU-6050. Sin memoria de pista ni encoders: solo reacciona a lo que ve. "Mal día" es llanta sucia, batería baja, turbina floja y más ruido.

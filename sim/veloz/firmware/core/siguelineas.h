@@ -39,6 +39,14 @@ typedef struct {
     float t_h;       /* s: en un hueco, qué tan rápido se endereza */
     float cd;        /* igual que ce, por mm/s: la línea que se mueve rápido anuncia curva */
     float v_h;       /* m/s en tramos punteados */
+    float kg;        /* 0..1: parte de la curva que ya se siente y se sigue pidiendo sin esperar error */
+    float kq;        /* cuánto crece ke hacia la orilla de la barra (0 = nada) */
+    float ka;        /* V por rad/s2: empuje extra al empezar a girar */
+    float t_g;       /* s, filtro de la curva que se siente */
+    float wg;        /* rad/s al girar en seco en una esquina */
+    float vg;        /* m/s al girar en seco */
+    float vb;        /* m/s: hasta aquí frena derecho antes de girar en seco */
+    float vf;        /* m/s máximos mientras se rodea una figura */
 } sl_param;
 
 typedef struct {
@@ -54,7 +62,9 @@ typedef struct {
     float k_med;              /* curvatura medida, filtrada (1/m) */
     int en_curva;
     float giro;               /* rad/s, positivo a la derecha: escribirlo antes de cada sl_paso */
-    float v, w_ref, k_freno, k_guia, v_meta, t_ciego, tras_cruce, d_cambio, d_duda, d_indicio, d_raro;
+    float v, w_ref, k_freno, k_guia, v_meta, t_ciego, tras_cruce, d_cambio, d_duda, d_indicio, d_raro, w_est, d_sin;
+    float th, th0, th_f, y, d_izq, d_der, d_alin, d_fig, t_forz; /* rumbo, y rumbo que se llevaba al llegar a la figura */
+    int fig, forz, vio_blanco;
     int invertido;            /* 1: la línea es blanca entre bordes negros */
     float curva[SL_MAPA];     /* curvatura de la vuelta aprendida (1/m) */
     float veloc[SL_MAPA];     /* velocidad planeada (m/s) */

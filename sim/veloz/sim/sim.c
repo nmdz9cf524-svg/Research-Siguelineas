@@ -12,24 +12,28 @@
 #ifndef SALIDA
 #define SALIDA 0.045
 #endif
+#ifndef SALIDA_FIG
+#define SALIDA_FIG 0.14   /* sobre una figura el sensor se asoma adentro mientras el robot frena y gira */
+#endif
 typedef struct {
     double masa, inercia, com, loca, sensor, mu, mu_loca, empuje, com_turbina, altura;
     double par, ruido, desajuste, volt, radio, ancho, via, encoder; /* par de arranque por rueda a 6 V */
 } sim_robot;
-typedef struct { double tiempo, e_max, avance, v_max; int completo, patina, levanta; double amp; } sim_res; /* levanta: ms seguidos con la nariz sin apoyo */
+typedef struct { double tiempo, e_max, avance, v_max; int completo, patina, levanta; double amp; int motivo; } sim_res; /* levanta: ms seguidos con la nariz sin apoyo */
 
 static float *DIST, *INV; static double BORDE = 0.03; /* INV: mm al eje en tramos invertidos */
 void sim_borde(double b) { BORDE = b; }
 static int NX, NY; static double X0, Y0; static const double G = 0.001;
-static double *PX, *PY; static int NP; static double LARGO;
+static double *PX, *PY, *QX, *QY; /* Q: el mismo camino por el otro lado de las figuras */
+static int NP; static double LARGO;
 
 void sim_pista(const double *x, const double *y, const int *pinta, int n, double largo) {
     int i, a, b, r = 16; double x1 = -1e9, y1 = -1e9; X0 = Y0 = 1e9;
-    free(DIST); free(INV); free(PX); free(PY);
+    free(DIST); free(INV); free(PX); free(PY); free(QX); free(QY); QX = QY = 0;
     PX = malloc(n * sizeof(double)); PY = malloc(n * sizeof(double));
     memcpy(PX, x, n * sizeof(double)); memcpy(PY, y, n * sizeof(double)); NP = n; LARGO = largo;
     for (i = 0; i < n; i++) { X0 = fmin(X0, x[i]); Y0 = fmin(Y0, y[i]); x1 = fmax(x1, x[i]); y1 = fmax(y1, y[i]); }
-    X0 -= 0.05; Y0 -= 0.05; NX = (int)((x1 - X0 + 0.05) / G); NY = (int)((y1 - Y0 + 0.05) / G);
+    X0 -= 0.3; Y0 -= 0.3; NX = (int)((x1 - X0 + 0.3) / G); NY = (int)((y1 - Y0 + 0.3) / G);  /* margen para las figuras */
     DIST = malloc(sizeof(float) * NX * NY);
     INV = malloc(sizeof(float) * NX * NY);
     for (i = 0; i < NX * NY; i++) DIST[i] = INV[i] = 1;
@@ -48,7 +52,20 @@ void sim_pista(const double *x, const double *y, const int *pinta, int n, double
         }
     }
 }
-static double negro(double x, double y) { /* mancha de ~6 mm sobre línea de 19 mm */
+void sim_camino_b(const double *x, const double *y) {
+    int i, a, b, r = 16; QX = malloc(NP * sizeof(double)); QY = malloc(NP * sizeof(double));
+    memcpy(QX, x, NP * sizeof(double)); memcpy(QY, y, NP * sizeof(double));
+    for (i = 0; i < NP; i++) if (hypot(QX[i] - PX[i], QY[i] - PY[i]) > 1e-6) {
+        int cx = (int)((x[i] - X0) / G), cy = (int)((y[i] - Y0) / G);
+        for (b = -r; b <= r; b++) for (a = -r; a <= r; a++) {
+            int ix = cx + a, iy = cy + b; float d;
+            if (ix < 0 || iy < 0 || ix >= NX || iy >= NY) continue;
+            d = (float)hypot(X0 + ix * G - x[i], Y0 + iy * G - y[i]);
+            if (d < DIST[iy * NX + ix]) DIST[iy * NX + ix] = d;
+        }
+    }
+}
+static double linea_(double x, double y) { /* mancha de ~6 mm sobre línea de 19 mm */
     int ix = (int)((x - X0) / G + 0.5), iy = (int)((y - Y0) / G + 0.5);
     double d = (ix < 0 || iy < 0 || ix >= NX || iy >= NY) ? 1 : DIST[iy * NX + ix];
     if (d < 1 || ix >= 0) {
@@ -57,6 +74,14 @@ static double negro(double x, double y) { /* mancha de ~6 mm sobre línea de 19 
     }
     d = 0.5 - (d - 0.0095) / 0.006;
     return d < 0 ? 0 : d > 1 ? 1 : d;
+}
+/* Figuras pintadas (triángulos, cuadrados...): negrura de 0 a 1 por cada mm, encima de la línea */
+static float *FIG;
+void sim_medidas(double *m) { m[0] = X0; m[1] = Y0; m[2] = NX; m[3] = NY; }
+void sim_figuras(const float *f) { free(FIG); FIG = malloc(sizeof(float) * NX * NY); memcpy(FIG, f, sizeof(float) * NX * NY); }
+static double negro(double x, double y) {
+    double v = linea_(x, y); int ix = (int)((x - X0) / G + 0.5), iy = (int)((y - Y0) / G + 0.5);
+    return FIG && ix >= 0 && iy >= 0 && ix < NX && iy < NY ? fmax(v, FIG[iy * NX + ix]) : v;
 }
 double sim_ver(double x, double y) { return negro(x, y); }   /* para dibujar la pista */
 static double azar(unsigned long long *s) { /* -1..1, tipo triangular */
@@ -85,7 +110,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
                 double o = (i - (SL_SENSORES - 1) * 0.5) * PASO_S;
                 adc[i] = (float)fmin(1, fmax(0, gan[i] * negro(sx + o * sin(th), sy - o * cos(th)) + m->ruido * azar(&s)));
             }
-            for (k = -10; k <= 25; k++) { int j = ((ci + k) % NP + NP) % NP; double d = hypot(sx - PX[j], sy - PY[j]); if (d < mej) { mej = d; bi = ci + k; } }
+            for (k = -10; k <= 25; k++) { int j = ((ci + k) % NP + NP) % NP; double d = hypot(sx - PX[j], sy - PY[j]); if (QX) d = fmin(d, hypot(sx - QX[j], sy - QY[j])); if (d < mej) { mej = d; bi = ci + k; } }
             ci = bi; av = ci * LARGO / NP;
             if (mej > q.e_max) q.e_max = mej;
             q.v_max = fmax(q.v_max, u);
@@ -94,12 +119,12 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
                 t[0] = x - m->com * cos(th); t[1] = y - m->com * sin(th); t[2] = th; t[3] = u; t[4] = mej; t[5] = z.turbina;
             }
             if (ci >= NP) { q.completo = 1; break; }
-            if (mej > SALIDA || c->detenido) break; /* se salió */
+            if (mej > (QX && hypot(PX[((ci % NP) + NP) % NP] - QX[((ci % NP) + NP) % NP], PY[((ci % NP) + NP) % NP] - QY[((ci % NP) + NP) % NP]) > 1e-3 ? SALIDA_FIG : SALIDA) || c->detenido) { q.motivo = c->detenido ? 2 : 1; break; } /* se salió */
             { static const double RET = 0.003; gir += 0.001 / (RET + 0.001) * (-w * gesc + gsesgo + 0.03 * azar(&s) - gir); }
             c->giro = (float)gir; if (!ENCODER) dl = dr = 0;
             z = sl_paso(c, paso ? ant : adc, (float)dl, (float)dr, 0.001f); /* 1 ms de retraso */
 #ifdef DEPURA
-            { fprintf(stderr, "%6.2fm %5d ind%d dud%.3f inv%d e%6.1f real%5.1f hue%.3f per%.3f neg%.3f v%.2f |", av, paso / 5, c->d_indicio > 0, c->d_duda, c->invertido, c->e, mej * 1000, c->hueco, c->t_perdida, c->t_negro, u); for (i = 0; i < SL_SENSORES; i++) fprintf(stderr, " %.1f", ant[i]); fprintf(stderr, "\n"); }
+            { fprintf(stderr, "%6.2fm %5d e%6.1f real%5.1f hue%.3f per%.3f v%.2f/%.2f g%6.1f fig%d fz%2d th%6.2f th0%6.2f y%.2f dI%.2f dD%.2f inv%d |", av, paso / 5, c->e, mej * 1000, c->hueco, c->t_perdida, u, c->v, w, c->fig, c->forz, c->th, c->th0, c->y, c->d_izq, c->d_der, c->invertido); for (i = 0; i < SL_SENSORES; i++) fprintf(stderr, " %.1f", ant[i]); fprintf(stderr, "\n"); }
 #endif
             memcpy(ant, adc, sizeof adc); dl = dr = 0;
         }

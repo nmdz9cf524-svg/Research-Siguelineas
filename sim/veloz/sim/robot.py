@@ -22,7 +22,7 @@ ALTURA = float((_m[:, 0] * _m[:, 2]).sum() / _m[:, 0].sum() / 1000)
 # Inercia: masas puntuales más el chasis como placa de 193 x 100 mm
 INERCIA = float((_m[:, 0] * (_m[:, 1] / 1000 - COM) ** 2).sum() / 1000 + 0.1045 * (0.193**2 + 0.1**2) / 12 + 0.02 * 0.026**2)
 
-CAMPOS = "kp kd filtro v_recta v_curva e_freno t_acel turbina a_lat a_acel a_freno v_max kv adelanto giro ad_giro ke kde kw ce t_k t_h cd v_h".split()
+CAMPOS = "kp kd filtro v_recta v_curva e_freno t_acel turbina a_lat a_acel a_freno v_max kv adelanto giro ad_giro ke kde kw ce t_k t_h cd v_h kg kq ka t_g wg vg vb vf".split()
 
 
 class Param(C.Structure):
@@ -34,7 +34,7 @@ class Robot(C.Structure):
 
 
 class Res(C.Structure):
-    _fields_ = [(c, C.c_double) for c in "tiempo e_max avance v_max".split()] + [("completo", C.c_int), ("patina", C.c_int), ("levanta", C.c_int), ("amp", C.c_double)]
+    _fields_ = [(c, C.c_double) for c in "tiempo e_max avance v_max".split()] + [("completo", C.c_int), ("patina", C.c_int), ("levanta", C.c_int), ("amp", C.c_double), ("motivo", C.c_int)]
 
 
 def nominal(**cambios):
@@ -113,6 +113,22 @@ def cargar(cual="dificil"):
     x, y = pts[:, 0].copy(), pts[:, 1].copy()
     pts, pinta = np.ascontiguousarray(pts), np.ascontiguousarray(pinta)
     lib.sim_pista(x.ctypes.data_as(dp), y.ctypes.data_as(dp), pinta.ctypes.data_as(C.POINTER(C.c_int)), len(x), largo)
+    if str(cual).startswith("fig:"):
+        otro = pista.preparar_figuras(cual)[4]; ox, oy = otro[:, 0].copy(), otro[:, 1].copy()
+        lib.sim_camino_b.argtypes = [dp, dp]; lib.sim_camino_b(ox.ctypes.data_as(dp), oy.ctypes.data_as(dp))
+        z = (C.c_double * 4)(); lib.sim_medidas(z); nx, ny = int(z[2]), int(z[3])
+        neg = np.zeros((ny, nx), np.float32)
+        for f in pista.preparar_figuras(cual)[3]:
+            if "v" not in f:
+                continue                            # las que se rodean ya van dibujadas en el camino
+            a, b = f["v"].min(0) - .02, f["v"].max(0) + .02
+            i0, i1 = [int(np.clip((q - z[0]) * 1000, 0, nx)) for q in (a[0], b[0])]
+            j0, j1 = [int(np.clip((q - z[1]) * 1000, 0, ny)) for q in (a[1], b[1])]
+            Y, X = np.mgrid[j0:j1, i0:i1]
+            d = pista.distancia(np.c_[X.ravel() * .001 + z[0], Y.ravel() * .001 + z[1]], f["v"])
+            d = (np.abs(d) - f["grosor"] / 2) if f["hueca"] else d - f["grosor"] / 2   # la orilla de afuera coincide con la de la línea
+            neg[j0:j1, i0:i1] = np.maximum(neg[j0:j1, i0:i1], np.clip(.5 - d / .006, 0, 1).reshape(X.shape))
+        lib.sim_figuras.argtypes = [C.POINTER(C.c_float)]; lib.sim_figuras(neg.ctypes.data_as(C.POINTER(C.c_float)))
     return lib, largo
 
 
