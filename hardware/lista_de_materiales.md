@@ -19,7 +19,7 @@ Consulta: 28 de diciembre de 2026. Los precios salen de **resúmenes de buscador
 | 10 | ESC mini BLHeli_S 20 A, 2–4S | 1 | [Mercado Libre](https://articulo.mercadolibre.com.mx/MLM-746244738-esc-20a-blheli-s-mini-micro-racer-mini-robots-avion-_JM) | $297 | $297 |
 | | **Subtotal con turbina** | | | | **$2,862–3,868** |
 
-Los subtotales no incluyen envíos ni lo que aparece en "Falta cotizar".
+No incluyen envíos. El total completo está más abajo, en "Total por robot".
 
 ## Turbina elegida
 
@@ -37,15 +37,43 @@ Los subtotales no incluyen envíos ni lo que aparece en "Falta cotizar".
 - **Categoría:** con la turbina instalada, el robot compite en "Pro con turbina". Sin ella, en "Sin turbina".
 - **Alternativa en línea:** [BLS30 de 30 mm con ESC de 6.5 A](https://www.aliexpress.us/item/3256809222059087.html), US$19 en AliExpress, sin envío incluido. Anuncia 130 g a 3S, así que pide otra batería.
 
-## Falta cotizar
+## Piezas menores por robot
 
-| Componente | Nota |
-|---|---|
-| Bluetooth HC-05 | [UNIT](https://uelectronics.com/producto/bluetooth-hc-05-maestro-esclavo-6-pines/) lo tiene en catálogo, sin precio visible. En [Mercado Libre](https://listado.mercadolibre.com.mx/hc06) vi uno en $111.25 con envío desde China. |
-| Regulador buck mini de 5 V | Solo vi importados caros (más de $300). Preguntar en mostrador. |
-| Interruptor, botón, cable, conector XT30, tornillos M2/M3 | Tienda local. |
-| Filamento PETG | Depende de la impresora del club. |
-| Cargador balanceador 2S y bolsa ignífuga | Conviene que sean del club, compartidos. |
+| Componente | Cant. | Dónde | Subtotal |
+|---|---|---|---|
+| Bluetooth HC-05 | 1 | [UNIT](https://uelectronics.com/categoria-producto/modulos/inalambricos/), [Geek Factory](https://www.geekfactory.mx/tienda/radiofrecuencia/hc-05-modulo-bluetooth-maestro-esclavo/), [MV Electrónica](https://mvelectronica.com/producto/modulo-bluetooth-hc-05-hc05-maestro-esclavo), [HeTPro](https://hetpro-store.com/hc-05/) | $83–120 |
+| Regulador MP1584 3 A (ajustarlo a 5 V **antes** de conectarlo) | 1 | [Sandorobotics](https://sandorobotics.com.mx/producto/hr0041/), [UNIT](https://uelectronics.com/producto/mp1584en-modulo-step-down-3a-dc-dc/), [Geek Factory](https://www.geekfactory.mx/producto/regulador-de-voltaje-step-down-mp1584-3a/) | $18–29 |
+| Botón de arranque | 1 | [MV Electrónica](https://mvelectronica.com/producto/push-button-o-boton-circular-abierto-de-12mm-de-diametro-y-3a-rojo), [UNIT](https://uelectronics.com/producto/pbs-33b-mini-push-button-contra-agua-12mm/). El precio es de uno de 12 mm; el modelo usa rosca de 7 mm | $10–14 |
+| Llave de corte: conector XT60 para panel y su pareja | 1 | [Amazon MX](https://www.amazon.com.mx/XT60E-F-conector-enchufe-bater%C3%ADa-cuadric%C3%B3ptero/dp/B0BC5TK8FT), 5 pares por $199.60. Es la versión XT60E-**F**; el modelo usa XT60E-**M**, confirmar | $40 |
+| Conector XT30 (par) | 1 | [UNIT](https://uelectronics.com/producto/conector-xt30-par-macho-hembra/), [Sandorobotics](https://sandorobotics.com.mx/producto/hs1510/) | $15 |
+| Cable de silicón 16 AWG, rojo y negro | 2 m | [UNIT](https://uelectronics.com/producto/cables-de-silicona-flexibles-color-negro-1-metro/), $17 por metro | $34 |
+| Cable 22 AWG | 4 m | [Sandorobotics](https://sandorobotics.com.mx/categoria-producto/componentes/cables/rollos-de-cable/awg-22/), [AG Electrónica](https://agelectronica.com/detalle?busca=CABLE-22-BLANCO) | $18–24 |
+| Cables Dupont hembra para señales | 2 juegos | [UNIT](https://uelectronics.com/categoria-producto/componentes/pasivos/cables/) | $18–34 |
+| Tira de pines y 2 capacitores de 0.1 µF | 1 | [UNIT](https://uelectronics.com/producto/capacitor-ceramico-100nf-0-1uf-104/) | $5 |
+| **Subtotal** | | | **$241–315** |
+
+## Total por robot
+
+| Versión | Piezas principales | Piezas menores | **Total** |
+|---|---|---|---|
+| Sin turbina | $1,265–2,271 | $241–315 | **$1,506–2,586** |
+| Con turbina | $2,862–3,868 | $241–315 | **$3,103–4,183** |
+
+## Compras que se comparten entre varios robots
+
+| Componente | Dónde | Costo |
+|---|---|---|
+| Surtido de tornillos y tuercas M2/M3 | [Mercado Libre](https://listado.mercadolibre.com.mx/kit-tornillos-m3); revisar que traiga M2 × 8 y 12, M3 × 10 y 16 | $150–222 |
+| PETG, 1 kg | [Impresiones Captis](https://impresionescaptis.com/products/filamento-petg-1-75mm), [Creality MX](https://store.creality.com/mx/products/hyper-petg-filamento-1-75mm-1kg) | $320–360 |
+| TPU, 1 kg (se usa muy poco: mejor pedirlo prestado) | [Creality MX](https://store.creality.com/mx/products/hp-tpu-filamento-fdm-de-1-75-mm-1kg), [Mercado Libre](https://listado.mercadolibre.com.mx/filamento-tpu) | $498–604 |
+| Cargador balanceador 2S | iMAX B3 en [Mercado Libre](https://listado.mercadolibre.com.mx/cargador-imax); iMAX B6 en [A Electronics](https://aelectronics.com.mx/home/3478-cargador-de-baterias-lipo-imax-b6.html), revisar si incluye fuente | $268–990 |
+| Bolsa ignífuga para LiPo | [Amazon MX](https://www.amazon.com.mx/Ign%C3%ADfuga-Bater%C3%ADa-Prueba-Explosiones-Bater%C3%ADas/dp/B0DT7DQVS7) | $118–187 |
+| Lentes de seguridad (por persona) | [Incom](https://incom.mx/products/lentes-de-seguridad-transparentes-marca-truper-lenlt), [Walmart](https://www.walmart.com.mx/ip/lentes-de-seguridad-mica-transparente-vision-truper-truper-lede-st/00750120662828) | $34–100 |
+| **Total** | | **$1,388–2,463** |
+
+## Sin precio todavía
+
+Cinchos de 2.5 mm, velcro de 12 mm, termofit, cinta doble cara y soldadura: no encontré precio confiable de esas medidas. Son consumibles de ferretería o de taller. Los envíos tampoco están incluidos.
 
 ## Opcionales
 
