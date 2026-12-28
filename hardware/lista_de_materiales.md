@@ -58,6 +58,24 @@ No incluyen envíos. El total completo está más abajo, en "Total por robot".
 |---|---|---|---|
 | Sin turbina | $1,265–2,271 | $241–315 | **$1,506–2,586** |
 | Con turbina | $2,862–3,868 | $241–315 | **$3,103–4,183** |
+| Sin turbina, con encoders | $2,060–2,781 | $241–315 | **$2,301–3,096** |
+| Con turbina y encoders | $3,657–4,378 | $241–315 | **$3,898–4,693** |
+
+## Encoders (para correr con memoria de pista)
+
+El robot da una vuelta lenta para aprender la pista y otra rápida, frenando antes de cada curva. Sin encoders no sabe en qué parte va.
+
+| Componente | Cant. | Dónde | Precio unitario | Subtotal |
+|---|---|---|---|---|
+| Micromotor 10:1 HPCB 6 V **con eje extendido** (sustituye a los dos de la lista) | 2 | [Sandorobotics](https://sandorobotics.com.mx/producto/3071/) | $600 | $1,200 |
+| Encoder magnético para micromotor N20 | 2 | [Geek Factory](https://www.geekfactory.mx/producto/encoder-para-micro-motorreductor-metalico-n20/) | desde $195 | $195–390 |
+| **Subtotal** | | | | **$1,395–1,590** |
+
+- **$195 o $390:** no pude confirmar si el precio de $195 es por pieza o por par. Preguntar a la tienda.
+- **Costo extra real:** entre $510 y $795 por robot, porque ya no se compran los motores normales ($600–1,080).
+- **Si ya tienen los motores:** un micromotor sin eje trasero no acepta encoder.
+- **Par:** la tienda publica 0.17 kg·cm para este motor, menos que los 0.22 usados en la simulación.
+- **Espacio:** el modelo 3D todavía no incluye los encoders. Hay que revisar los topes detrás de los motores antes de imprimir.
 
 ## Compras que se comparten entre varios robots
 
@@ -83,7 +101,6 @@ No incluyen envíos. El total completo está más abajo, en "Total por robot".
 
 ## Opcionales
 
-- **Encoder magnético (2), para correr con memoria de pista:** [Geek Factory](https://www.geekfactory.mx/producto/encoder-para-micro-motorreductor-metalico-n20/), desde $195. Exige un motor con eje trasero extendido; confirmarlo con la tienda.
 - **Llantas de velocista de 20 mm:** [Sandorobotics](https://sandorobotics.com.mx/producto/sd-vel20/), $310 el par, sin existencias al consultar.
 
 ## Tiendas físicas en Guadalajara
