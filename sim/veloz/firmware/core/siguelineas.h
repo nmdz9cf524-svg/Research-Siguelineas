@@ -7,6 +7,15 @@
 #ifndef SL_SENSORES
 #define SL_SENSORES 8
 #endif
+#ifdef SL_REGLETA16       /* TRACE PRO: 16 sensores en arco. El control recibe 12 lecturas parejas, cada 9.525 mm */
+#undef SL_SENSORES
+#define SL_SENSORES 12
+#define SL_FISICOS 16
+#ifndef SL_PASO16
+#define SL_PASO16 7.5f    /* mm entre sensores, medido en la foto de la tienda */
+#endif
+void sl_regleta(const float leido[SL_FISICOS], float linea[SL_SENSORES]);
+#endif
 #define SL_MAPA 3000      /* casillas del mapa */
 #define SL_CASILLA 0.01f  /* metros por casilla: hasta 30 m de pista */
 

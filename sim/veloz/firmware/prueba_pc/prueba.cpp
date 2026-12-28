@@ -15,8 +15,12 @@ static int izq() { return M.dig[PB14] ? M.pwm[PB7] : -M.pwm[PB7]; }   /* con sen
 static int der() { return M.dig[PB12] ? M.pwm[PB6] : -M.pwm[PB6]; }
 static int malas = 0;
 static void revisa(const char *n, bool ok) { printf("%s  %s\n", ok ? "bien " : "FALLA", n); malas += !ok; }
-static void linea(float c) { for (int i = 0; i < 8; i++) { float d = 1.5f - fabsf(i - c); M.negro[i] = d < 0 ? 0 : d > 1 ? 1 : d; } }
-static void blanca(float c) { linea(c); for (float &x : M.negro) x = 1 - x; }   /* tramo invertido */
+/* c: lugar de la línea contado cada 9.525 mm; 3.5 es el centro */
+static float mm(int i) { return (i - 7.5f) * SL_PASO16; }
+static void linea(float c) { for (int i = 0; i < 16; i++) { float d = 0.5f - (fabsf(mm(i) - (c - 3.5f) * 9.525f) - 9.5f) / 6; M.negro[i] = d < 0 ? 0 : d > 1 ? 1 : d; } }
+static void blanca(float c) {   /* tramo invertido: línea blanca con bordes negros de 30 mm */
+  linea(c); for (int i = 0; i < 16; i++) M.negro[i] = fabsf(mm(i) - (c - 3.5f) * 9.525f) > 39.5f ? 0 : 1 - M.negro[i];
+}
 static void aprieta() { M.boton = true; M.suelta = M.us + 60000; }
 static void toca() { aprieta(); loop(); }
 int main() {
@@ -26,12 +30,10 @@ int main() {
   M.mover = true; toca(); M.mover = false;
   revisa("calibra", calibrado);
   M.latir = false; M.rx.clear(); correr(0.6f); toca(); revisa("sin Bluetooth no arranca", !corriendo && apagado()); M.latir = true; correr(0.5f);
-  M.volt = V_ARRANQUE - 0.3f; correr(0.5f); toca(); revisa("con batería baja no arranca", !corriendo && apagado()); M.volt = V_NORMAL; correr(0.5f);
-  M.volt = V_LLENA > 9 ? 8.0f : 12.0f; correr(1.0f); toca(); revisa("con la batería del otro robot no arranca", !corriendo && apagado()); M.volt = V_NORMAL; correr(1.0f);
   M.az = 0.5f; toca(); revisa("inclinado no arranca", !corriendo && apagado()); M.az = 1;
   M.imu = false; toca(); revisa("sin giroscopio no arranca", !corriendo && apagado()); M.imu = true;
   struct { const char *n; int k; float max; } T[] = {{"para si se pierde el Bluetooth", 0, 0.75f}, {"para con el botón", 1, 0.20f}, {"para si lo levantan (todo negro)", 2, 0.15f},
-    {"para sin línea (todo blanco)", 3, 0.30f}, {"para si se inclina", 4, 0.12f}, {"para si falla el giroscopio", 5, 0.05f}, {"para si el giroscopio se congela", 8, 0.05f}, {"para con batería baja", 6, 0.8f}, {"para con otra letra", 7, 0.01f}};
+    {"para sin línea (todo blanco)", 3, 0.30f}, {"para si se inclina", 4, 0.12f}, {"para si falla el giroscopio", 5, 0.05f}, {"para si el giroscopio se congela", 8, 0.05f}, {"para al acabarse el tiempo de batería", 6, 0.05f}, {"para con otra letra", 7, 0.01f}};
   for (auto &t : T) {
     toca(); correr(0.7f);
     bool iba = corriendo && M.pwm[PB6] > 0 && M.pwm[PB7] > 0 && M.esc > 1000 && M.esc <= 1300;
@@ -43,14 +45,15 @@ int main() {
     if (t.k == 4) M.az = 0.7f;
     if (t.k == 5) M.imu = false;
     if (t.k == 8) M.congelado = true;
-    if (t.k == 6) M.volt = V_MINIMO - 0.4f;
+    if (t.k == 6) usado = T_BATERIA;
     if (t.k == 7) M.rx.push_back('x');
     while (corriendo && M.us - a < 2000000) loop();
     float s = (M.us - a) * 1e-6f;
     char b[120]; snprintf(b, sizeof b, "%s: %.2f s", t.n, s);
     revisa(b, iba && apagado() && s <= t.max);
-    M.latir = true; M.boton = false; M.az = 1; M.imu = true; M.congelado = false; M.volt = V_NORMAL; linea(3.5f); correr(0.6f);
+    M.latir = true; M.boton = false; M.az = 1; M.imu = true; M.congelado = false; usado = 0; linea(3.5f); correr(0.6f);
   }
+  usado = T_ARRANQUE + 1; toca(); revisa("con la batería ya usada no arranca", !corriendo && apagado()); usado = 0; correr(0.3f);
   toca(); correr(0.5f); blanca(3.5f); correr(0.8f);
   revisa("tramo de línea blanca con bordes negros: sigue", corriendo && robot.invertido);
   for (float c = 3.5f; c < 4.8f; c += 0.1f) { blanca(c); correr(0.004f); }   /* la línea no brinca */
@@ -60,13 +63,16 @@ int main() {
   uint64_t a = M.us; for (float &x : M.negro) x = 1;
   while (corriendo && M.us - a < 2000000) loop();
   char b[120]; snprintf(b, sizeof b, "para si lo levantan en un tramo blanco: %.2f s", (M.us - a) * 1e-6f); revisa(b, apagado() && M.us - a < 150000);
-  linea(3.5f); correr(0.6f); toca(); correr(0.7f); a = M.us; for (int i = 0; i < 8; i++) M.negro[i] = i < 5;
+  linea(3.5f); correr(0.6f); toca(); correr(0.7f); a = M.us; for (int i = 0; i < 16; i++) M.negro[i] = i < 10;
   while (corriendo && M.us - a < 2000000) loop();
   snprintf(b, sizeof b, "para si ve algo raro (media barra negra): %.2f s", (M.us - a) * 1e-6f); revisa(b, apagado() && M.us - a < 1300000);
   linea(3.5f); correr(0.6f); toca(); correr(0.5f); linea(5.5f); correr(0.05f);
   revisa("línea a la derecha: la llanta izquierda empuja más", izq() > der());
   linea(3.5f); correr(0.1f); M.gz = -60; correr(0.05f);
   revisa("si gira solo a la derecha, corrige a la izquierda", der() > izq());
+  { float r[16], n[SL_SENSORES]; uint64_t a0 = M.us; linea(6.0f); leerRegleta(r); for (float &x : r) x = (x - 600) / 2800; sl_regleta(r, n);
+    float w = 0, m = 0; for (int i = 0; i < SL_SENSORES; i++) { w += n[i]; m += n[i] * (i - 5.5f) * 9.525f; }
+    printf("   lectura de la regleta: %.2f ms\n", (M.us - a0) * 1e-3f); revisa("la regleta ubica bien la línea", fabsf(m / w - 2.5f * 9.525f) < 1.5f); }
   revisa("el perro guardián nunca se quedó sin comer", !colgado);
   printf(malas ? "%d FALLAS\n" : "todo bien\n", malas);
   return malas;

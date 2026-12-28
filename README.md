@@ -13,14 +13,14 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`research_notes/…/software_control.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/software_control.md) | Estimación de línea, PID/PD, control en cascada, mapeo tipo Robotrace, control de turbina, telemetría, simuladores y catálogo de repos open source con su licencia. |
 | [`research_notes/…/recursos_comunidad.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/recursos_comunidad.md) | Videos, bitácoras de construcción, foros, tutoriales y estrategias para atraer principiantes. |
 | [`research_notes/…/organizacion_evento.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/organizacion_evento.md) | Pistas, cronometraje, formatos, homologación, categorías, calendario, presupuesto, seguridad LiPo y plantillas de reglamento reutilizables. |
-| [`hardware/lista_de_materiales.md`](hardware/lista_de_materiales.md) | Lista de compra del robot base de costo medio: precios en MXN, tiendas en México y en Guadalajara. Modelo 3D: <https://claude.ai/artifact/7EKM1aWkgjehCQt2ZTeNP1> (privado). |
-| [`hardware/modelo_3d/`](hardware/modelo_3d/) | Modelo exportado del robot base: STEP, STL y 3MF, con lo que falta medir y los riesgos. |
-| [`hardware/comparacion_turbina.md`](hardware/comparacion_turbina.md) | Turbina al centro contra turbina en la cola: resultados y recomendación. |
-| [`hardware/lista_robot_veloz.md`](hardware/lista_robot_veloz.md) | Lista de compra en línea del robot veloz, con costo y datos del silicón P-53. |
-| [`hardware/modelo_3d_veloz/`](hardware/modelo_3d_veloz/) | Modelo 3D del robot veloz y lo que falta corregir antes de armarlo. |
-| [`sim/`](sim/) | Pista difícil de 24 m, simulador, prueba con 1000 robots y resultados. |
-| [`sim/veloz/`](sim/veloz/) | Simulación del robot veloz: 8 sensores, cruces, punteadas y tramos blancos, sin memoria, programa del robot y carrera en 3D. |
-| [`firmware/`](firmware/) | Control del robot (C) y programa para la Black Pill, sin probar en hardware. |
+| [`hardware/modelo_3d_veloz/`](hardware/modelo_3d_veloz/) | **Robot A** (220 g de succión): modelo 3D, conexiones y pendientes. Compra: [`lista_robot_veloz.md`](hardware/lista_robot_veloz.md). |
+| [`hardware/modelo_3d_robot_b/`](hardware/modelo_3d_robot_b/) | **Robot B** (500 g de succión): modelo 3D y pendientes. Compra: [`lista_robot_b.md`](hardware/lista_robot_b.md). |
+| [`hardware/lista_comun.md`](hardware/lista_comun.md) | Piezas menores, herramientas que se comparten y tiendas en Guadalajara. |
+| [`hardware/esquematicos/`](hardware/esquematicos/) | Esquemático de la Black Pill y notas del módulo BMI270. |
+| [`hardware/convertidor_boost.md`](hardware/convertidor_boost.md) | Cómo funciona un boost y si conviene en estos robots. |
+| [`sim/veloz/`](sim/veloz/) | Simulación de los dos robots, su programa, las pruebas y la carrera en 3D. |
+
+Los primeros robots (base, turbina al centro y en la cola) se quitaron; siguen en el historial, hasta el commit `74b6ecc`.
 
 ## Advertencia sobre las fuentes
 
@@ -30,5 +30,5 @@ La red de la sesión de investigación bloqueó varios sitios oficiales (robotch
 
 1. Validar los datos marcados como "a verificar", sobre todo el reglamento de MECAMEX y el de Robochallenge Rumania.
 2. Redactar el borrador del reglamento CUCEI, partiendo de Open RoboSports (CC BY-SA) y OSHWDem (CC BY 4.0).
-3. Diseñar y probar el robot base de Iniciación y el de Velocista sin turbina (la PCB debe dejar previsto el módulo de turbina).
+3. Armar y medir el robot A; después decidir si se arma el B.
 4. Crear el repositorio público para alumnos con la estructura propuesta en el reporte (hardware / firmware / sim / docs / track / timing).

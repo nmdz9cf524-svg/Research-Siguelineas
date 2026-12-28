@@ -15,10 +15,10 @@ Modelo interactivo (privado): <https://claude.ai/artifact/E6qPq77Y7bXesKtJxq3b26
 | Batería | 2S 300 mAh, 18 g | 3S 300 mAh, 26 g |
 | Placa | FR4 de 0.8 mm | FR4 de 1.0 mm |
 | Ancho entre llantas | 117 mm | 135 mm |
-| Peso estimado, con cables | 190 g | 243 g |
+| Peso estimado, con cables | 193 g | 245 g |
 | Programa | `firmware/robot_a/parametros.h` | `firmware/robot_b/parametros.h` |
 
-**No intercambiar programas ni baterías.** El programa intenta detectar la batería del otro robot y no arrancar.
+**No intercambiar programas ni baterías: el programa no mide la batería y no puede detectar el error.** Con la 3S en el robot A, la turbina recibiría hasta 11 V y podría reventar. Marcar cada batería y cada robot con A o B, y medir con multímetro antes de conectar.
 
 ## Archivos
 
@@ -28,7 +28,7 @@ Modelo interactivo (privado): <https://claude.ai/artifact/E6qPq77Y7bXesKtJxq3b26
 
 ## Conexiones
 
-Las mismas del [robot A](../modelo_3d_veloz/README.md#conexiones), con un cambio: el divisor de la batería en PB1 es de **33 k y 10 k**. Con el del robot A, la tarjeta recibiría 4.2 V en un pin de 3.3 V.
+Las mismas del [robot A](../modelo_3d_veloz/README.md#conexiones).
 
 ## Falta antes de encender
 

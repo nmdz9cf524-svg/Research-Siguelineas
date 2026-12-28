@@ -1,0 +1,34 @@
+# Convertidor boost: qué es y si conviene
+
+**Recomendación: no ponerlo por ahora.** Solo tendría sentido en los motores del robot A, y nunca en la turbina.
+
+## Cómo funciona
+
+Sube el voltaje de la batería con una bobina, un interruptor, un diodo y un capacitor:
+
+1. **Interruptor cerrado:** la corriente llena la bobina de energía. El capacitor alimenta la carga.
+2. **Interruptor abierto:** la bobina suelta esa energía y su voltaje se suma al de la batería. Pasa por el diodo y carga el capacitor.
+
+Esto se repite miles de veces por segundo. Cuanto más tiempo pasa cerrado, más sube el voltaje. Si *D* es la parte del tiempo que está cerrado ([Texas Instruments, SLVA372](https://www.ti.com/lit/SLVA372)):
+
+`D = 1 − (Ventrada × eficiencia) / Vsalida`
+
+**No regala energía:** si sube el voltaje, pide más corriente. De 7.4 a 9 V con 90 % de eficiencia, cada amper de salida son 1.35 A de la batería.
+
+## Para qué serviría aquí
+
+La batería baja de voltaje al gastarse y el robot corre distinto al final. Con un boost, los motores reciben siempre lo mismo. El Pololu 3pi lo hace: sus motores van a [9.25 V fijos](https://www.pololu.com/docs/0J21/5.b).
+
+| Uso | ¿Conviene? | Por qué |
+|---|---|---|
+| Motores del robot A | Quizá, después de probar el robot | Voltaje fijo de unos 9 V. Los motores son de 6 V: se gastarían más rápido |
+| Motores del robot B | No | La 3S ya da hasta 12.6 V y el driver TB6612 aguanta 13.5 V |
+| Turbina | **No** | Pide cerca de 20 A, demasiado para estos módulos. Más voltaje del suyo puede reventarla |
+| Tarjeta y sensores | No | Necesitan bajar voltaje, no subirlo. Eso ya lo hace el MP1584 |
+
+## Si lo prueban en el robot A
+
+- **Salida arriba de 8.4 V:** un boost no puede dar menos que la batería llena.
+- **Módulos:** [XL6009](https://uelectronics.com/producto/xl6009-elevador-de-voltaje-boost-step-up-10w-3a/) (4 A de entrada anunciados) o [Pololu U3V70A](https://www.pololu.com/product/2890) (3.9 g). El [MT3608](https://uelectronics.com/producto/modulo-regulador-mt3608-step-up-5-28v-2a/), de 2 A, queda corto para dos motores.
+- **Al frenar, los motores devuelven corriente** y el boost no la deja pasar a la batería. Hace falta un capacitor grande y un diodo TVS en su salida.
+- **Ajustarlo con multímetro antes de conectar el driver.**

@@ -13,30 +13,30 @@ Modelo 3D y pendientes: [`modelo_3d_veloz/`](modelo_3d_veloz/). **Leer los pendi
 | Turbina QX-Motor QF1611 de 30 mm, **14000 KV** | 1 | [E-Robots](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-14000kv/) | $1,300 |
 | Llantas de silicón JSumo JS2042, 20 × 42 mm (par) | 1 | [JSumo](https://www.jsumo.com/js2042-silicone-wheel-set-20-x-42mm-pair), US$16.63 | $333 |
 | Micromotor 10:1 HP o HPCB de 6 V, **sin encoder** | 2 | [MV Electrónica](https://mvelectronica.com/producto/micromotorreductor-10-1-6v-hp-pololu-3000-rpm-n20), [Sandorobotics](https://sandorobotics.com.mx/producto/999/), $300–540 c/u | $600–1,080 |
-| Barra QTR-8A de 8 sensores analógicos | 1 | [UNIT](https://uelectronics.com/producto/qtr-8a-modulo-de-seguimiento-8-canales/) (compatible, $61) o [Sandorobotics](https://sandorobotics.com.mx/producto/960/) (Pololu, $360) | $61–360 |
+| Regleta **TRACE PRO de 16 sensores** (135 mm, multiplexada, 5 V) | 1 | [E-Robots](https://e-robots.com.mx/producto/regleta-trace-pro-de-16-sensores-para-robot-seguidor-de-linea/), había 26 | $785 |
+| Resistencias: 5 de 2.2 k, 1 de 10 k y 1 de 15 k (para la regleta) | 1 | Cualquier electrónica | unos $10 |
 | STM32F411 Black Pill | 1 | [UNIT](https://uelectronics.com/producto/tarjetas-de-desarrollo-stm32f401-y-stm32f411/), [Mercado Libre](https://listado.mercadolibre.com.mx/stm32f4) | $175–240 |
 | Driver TB6612FNG (un módulo mueve los dos motores) | 1 | [Sandorobotics](https://sandorobotics.com.mx/producto/hr0214-126a/), [Geek Factory](https://www.geekfactory.mx/producto/tb6612fng-puente-h-doble-controlador-de-motor/) | $50–63 |
-| Giroscopio MPU-6050 (módulo GY-521) | 1 | [Mercado Libre](https://listado.mercadolibre.com.mx/mpu-6050) | unos $95 |
+| Giroscopio **BMI270**, módulo UNIT DevLab UE0068 | 1 | [UNIT](https://uelectronics.com/producto/bmi270-sensor-inercial-imu-6dof-i2c-spi-unit-devlab/) | unos $90 |
 | ESC 30 A BLHeli_S, 2–4S | 1 | [Lumenier](https://www.lumenier.com/products/lumenier-30a-blheli-s-esc-opto-2-4s), US$19.49, o [paquete de 4 en Mercado Libre](https://listado.mercadolibre.com.mx/esc-30a-blheli) | $390–603 |
 | LiPo Lumenier **2S 300 mAh** 75C, 18 g (antes 450 mAh, 30 g) | 1 | [GetFPV](https://www.getfpv.com/lumenier-300mah-2s-75c-lipo-battery-xt-30.html), envío internacional | por confirmar |
 | Tornillos y tuercas M3 de **aluminio 7075** (ahorran unos 8 g) | 1 juego | [Fastener Express](https://www.fastener-express.com/M3x.5x8mmBUTTONHeadCapScrews-BlackAluminumQty.aspx), US$14.95 por 25 | unos $300 |
 | Conector XT60 (par), para cambiar el XT30 | 1 | [Sandorobotics](https://sandorobotics.com.mx/producto/hr0464/) | $35 |
 | Cinta americana de 48 mm | 1 | [Mercado Libre](https://listado.mercadolibre.com.mx/duct-tape) | $52 |
 | Rueda loca mini de bola | 1 | [UNIT](https://uelectronics.com/producto/mini-rueda-universal-con-bola-de-acero/) | $20–50 |
-| **Subtotal, sin la PCB ni la batería** | | | **$3,410–4,510** |
+| **Subtotal, sin la PCB ni la batería** | | | **$4,130–4,930** |
 
 ## Total por robot
 
 | Concepto | Costo |
 |---|---|
-| Piezas principales, sin batería | $3,410–4,510 |
-| [Piezas menores](lista_de_materiales.md#piezas-menores-por-robot) (Bluetooth, regulador, botón, llave, cables) | $241–315 |
-| **Total sin envíos, PCB ni batería** | **$3,651–4,825** |
-| Versión anterior, con 16 sensores y Teensy | $5,183–6,671 |
+| Piezas principales, sin batería | $4,130–4,930 |
+| [Piezas menores](lista_comun.md#piezas-menores-por-robot) (Bluetooth, regulador, botón, llave, cables) | $241–315 |
+| **Total sin envíos, PCB ni batería** | **$4,371–5,245** |
 
-**PCB que sirve de chasis:** FR4 de **0.8 mm** (antes 1.2, para bajar peso), 104 × 139 mm. No encontré un precio confirmado para ese tamaño; muchos fabricantes venden mínimo 5 piezas. Pedir cotización con `placa.dxf`. **Todavía no tiene las pistas de cobre dibujadas:** eso se hace antes de pedirla.
+**PCB que sirve de chasis:** FR4 de **0.8 mm** (antes 1.2, para bajar peso), 104 × 135 mm. No encontré un precio confirmado para ese tamaño; muchos fabricantes venden mínimo 5 piezas. Pedir cotización con `placa.dxf`. **Todavía no tiene las pistas de cobre dibujadas:** eso se hace antes de pedirla.
 
-**Sin encoders ni memoria de pista.** JSumo y Lumenier envían desde el extranjero: sumar envío e importación. Cargador, bolsa para LiPo, PETG y lentes son [compras compartidas](lista_de_materiales.md#compras-que-se-comparten-entre-varios-robots).
+**Sin encoders ni memoria de pista.** JSumo y Lumenier envían desde el extranjero: sumar envío e importación. Cargador, bolsa para LiPo, PETG y lentes son [compras compartidas](lista_comun.md#compras-que-se-comparten-entre-varios-robots).
 
 ## También hace falta, sin precio confirmado
 

@@ -11,3 +11,11 @@
 - **Pines y 5 V:** según la [hoja de datos](https://www.st.com/resource/en/datasheet/stm32f411ce.pdf), casi todos aguantan 5 V como entrada digital, pero **no en modo analógico**. PA0 y PB5 no los aguantan nunca.
 - **Memoria opcional U3:** usa PA4 a PA7. Dejarla sin soldar si esos pines se ocupan.
 - **PA11 y PA12** son del USB. **PC13** es el LED azul y **PA0** el botón KEY.
+
+# Módulo del giroscopio BMI270
+
+Es el [DevLab UE0068 de UNIT Electronics](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_bmi270_6_axis_imu_sensor). Ahí están su esquemático y su hoja de datos; no se copian aquí porque el esquemático prohíbe reproducirlo.
+
+- **VCC a 5 V.** Trae un regulador AP2112K de 3.3 V; la hoja de datos pide de 3.6 a 6 V. El README del repositorio dice 3.3 V y no coincide con el esquemático.
+- **Señales a 3.3 V.**
+- **SB1 abierto** para usarlo por SPI.

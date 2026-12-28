@@ -3,7 +3,7 @@
 #ifndef PARAMETROS_H
 #define PARAMETROS_H
 #define ROBOT "B"
-#define SL_SENSORES 8
+#define SL_REGLETA16
 #define VIA 0.135f
 #define V_POR_MS 2.292f
 #define V_MOTOR 11.1f
@@ -11,9 +11,9 @@
 #define A_AGARRE 23.0f
 #define X_ADEL -0.01f
 #define V_LLENA 12.6f
-#define V_ARRANQUE 11.1f
-#define V_MINIMO 10.2f
-#define DIVISOR 4.3f
+#define V_SUPUESTA 11.4f
+#define T_ARRANQUE 40
+#define T_BATERIA 65
 #define V_TURBINA 7.4f
 #define SL_PARAMETROS { \
   0.000000f, /* kp */ \

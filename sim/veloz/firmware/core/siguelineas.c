@@ -15,6 +15,9 @@
 #define E_LIBRE 14.0f        /* mm de error desde los que se suelta velocidad */
 #endif
 #define CENTRO ((SL_SENSORES - 1) * 0.5f)
+#ifndef EXTRA
+#define EXTRA ((SL_SENSORES - 8) * 0.5f * PASO_MM)   /* mm que la barra abarca de más, por lado, que la de 8 sensores */
+#endif
 #ifndef SEPARA
 #define SEPARA 4             /* sensores: los bordes de un tramo blanco quedan a 2 o 3; las ramas de una figura siguen abriéndose */
 #endif
@@ -46,7 +49,7 @@
 #define LENTO 0.5f           /* las reglas de rescate confirman más despacio */
 #endif
 #ifndef ORILLA
-#define ORILLA 20.0f
+#define ORILLA (20.0f + EXTRA)
 #endif
 #ifndef NEGRO
 #define NEGRO 4.4f
@@ -63,7 +66,9 @@
 #ifndef D_DUDA
 #define D_DUDA 0.037f        /* m que sigue como iba si la línea no se reconoce */
 #endif
-#define E_HUECO 30.0f        /* mm: si la línea se pierde estando centrada, es un hueco */
+#ifndef E_HUECO
+#define E_HUECO (30.0f + EXTRA)        /* mm: si la línea se pierde estando centrada, es un hueco */
+#endif
 #ifndef MEZCLA
 #define MEZCLA 25.0f         /* mm: desde aquí la franja puede ser la línea pegada a otra cosa */
 #endif
@@ -368,7 +373,7 @@ static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nu
         }
         if (r->sal == 1 && dif * (float)r->forz < FRENTE && (v[SL_SENSORES / 2] > UMBRAL || v[SL_SENSORES / 2 - 1] > UMBRAL)) { c = 0; goto tomar; }   /* ya apunta como al llegar y hay línea abajo: es la salida */
         if (g < (r->sal ? r->g_min : r->barra ? G_BARRA : r->vio_blanco ? GIRO_MIN : 0.6f)) return 1;
-        if (r->sal != 1 && g > G_ANCHA && suma < 6 && v[SL_SENSORES / 2 - 1] > UMBRAL && v[SL_SENSORES / 2] > UMBRAL) { c = 0; goto tomar; }   /* ya giró bastante: línea con algo pegado */
+        if (r->sal != 1 && g > G_ANCHA && suma < SL_SENSORES - 2 && v[SL_SENSORES / 2 - 1] > UMBRAL && v[SL_SENSORES / 2] > UMBRAL) { c = 0; goto tomar; }   /* ya giró bastante: línea con algo pegado */
         if (franja(v, orilla * (float)r->forz, &c, &a) > 60 || a > ANCHO_CRUCE + 10) return 1;
         if (r->sal && (c * (float)r->forz > S_CENTRO || c * (float)r->forz < (r->sal == 1 ? -S_OTRA : -25))) return 1;     /* tomarla cuando pasa por el centro */
     tomar:
@@ -381,7 +386,7 @@ static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nu
     if (r->invertido || r->t_ciego > 0 || r->hueco > 0) return 0;
     /* Dentro de una figura la línea se fue poco a poco por la orilla: no es esquina, es la misma línea.
      * Frenar y girar hacia ella hasta que pase por el centro, sin regresar. */
-    if (LATERAL && r->fig && (suma < 0.3f || r->t_perdida > 0) && fabsf(r->e) > 24
+    if (LATERAL && r->fig && (suma < 0.3f || r->t_perdida > 0) && fabsf(r->e) > 24 + EXTRA
         && ((r->d_izq > D_RAMA && r->d_der > D_RAMA) || (LATERAL > 1 && r->e * (float)lado > 0 && fabsf(dif) > 0.4f))) {
         r->forz = r->e > 0 ? 1 : -1; r->sal = 2; r->g_min = -9; r->vio_blanco = 1; r->esquina = 1; r->atras = 0; r->x_pasa = 0;
         r->th_f = r->th; r->t_forz = 0; r->d_izq = r->d_der = 1; r->lado = r->forz;
@@ -443,7 +448,7 @@ static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nu
     if (suma < 0.3f) {                                 /* la línea se acabó: ¿esquina, barra o hueco? */
         izq = r->d_izq < D_RAMA; der = r->d_der < D_RAMA;
         if (!r->fig && r->d_or0 < D_ORILLAS && r->d_or7 < D_ORILLAS) izq = der = 1;   /* lo negro tocó las dos orillas: barra inclinada */
-        if (!r->fig && fabsf(r->e) > 26 && !(izq && der)) { izq = r->e < 0; der = !izq; curva = 1; }   /* iba en la orilla: se fue por ahí */
+        if (!r->fig && fabsf(r->e) > 26 + EXTRA && !(izq && der)) { izq = r->e < 0; der = !izq; curva = 1; }   /* iba en la orilla: se fue por ahí */
         if (!izq && !der) {
             if (!r->fig) return 0;                     /* en un tramo normal es un hueco: seguir derecho */
             if (fabsf(dif) > 0.25f ? lado > 0 : r->e > 0) der = 1; else izq = 1;   /* en una figura es una esquina */
@@ -471,6 +476,19 @@ static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nu
     if (r->forz) { r->dos = 0; r->esquina = !curva; r->atras = !curva && !(r->sal && S_ATRAS); r->x_pasa = 0; r->th_f = r->th; r->t_forz = 0; r->d_izq = r->d_der = 1; r->lado = r->forz; }
     return r->forz != 0;
 }
+
+#ifdef SL_REGLETA16
+/* Reparte las 16 lecturas en lugares separados 9.525 mm, que es como piensa el resto del programa. */
+void sl_regleta(const float leido[SL_FISICOS], float linea[SL_SENSORES]) {
+    int i, j;
+    for (i = 0; i < SL_SENSORES; i++) {
+        float x = ((float)i - CENTRO) * PASO_MM / SL_PASO16 + (SL_FISICOS - 1) * 0.5f, f;
+        j = (int)x; if (j > SL_FISICOS - 2) j = SL_FISICOS - 2;
+        f = x - (float)j;
+        linea[i] = leido[j] * (1 - f) + leido[j + 1] * f;
+    }
+}
+#endif
 
 sl_salida sl_paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, float d_der, float dt) {
     const sl_param *p = &r->p;
@@ -501,11 +519,11 @@ sl_salida sl_paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, floa
             a = molde(leido, r->invertido, 0, r->e, tol, &c);
             b = molde(leido, !r->invertido, 1, r->e, tol, &z);
             /* Para creer que es blanca hay que verle los dos bordes */
-            if (!r->invertido && (r->fig || fabsf(z) > 22)) b = 9;   /* rodeando una figura no hay tramos blancos */
+            if (!r->invertido && (r->fig || fabsf(z) > 22 + EXTRA)) b = 9;   /* rodeando una figura no hay tramos blancos */
             /* Una sola línea negra a la vista mientras se sigue la blanca: solo puede ser su borde si
              * queda pegada a ella y el otro borde está fuera de la barra. Si no, es la línea normal. */
-            if (r->invertido && suma < 3 && molde(leido, 0, 1, 0, 30, &q) < 0.5f * ENCAJA
-                && !(fabsf(r->e) > 17 && fabsf(fabsf(q - r->e) - 19) < 5)) { b = 0; a = 1; z = q; r->d_cambio -= (1 - LENTO) * dx; }
+            if (r->invertido && suma < 3 && molde(leido, 0, 1, 0, 30 + EXTRA, &q) < 0.5f * ENCAJA
+                && !(fabsf(r->e) > 17 + EXTRA && fabsf(fabsf(q - r->e) - 19) < 5)) { b = 0; a = 1; z = q; r->d_cambio -= (1 - LENTO) * dx; }
             /* Al revés: se sigue algo negro en la orilla y en medio hay una línea blanca clarísima */
             if (!r->invertido && fabsf(r->e) > 17 && suma > 3.4f && molde(leido, 1, 1, 0, 20, &q) < 0.5f * ENCAJA) { b = 0; a = 1; z = q; r->d_cambio -= (1 - LENTO) * dx; }
             r->d_cambio = b < ENCAJA && b < a ? r->d_cambio + dx : 0;
@@ -517,7 +535,7 @@ sl_salida sl_paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, floa
                 duda = r->invertido || fabsf(r->e) < ORILLA || suma > 2.5f;
                 r->d_duda = duda ? r->d_duda + dx : 0;
                 if (r->d_duda > D_DUDA) {                             /* buscar en toda la barra */
-                    a = molde(leido, 0, 1, 0, 34, &c); b = molde(leido, 1, 1, 0, 22, &z);
+                    a = molde(leido, 0, 1, 0, 34 + EXTRA, &c); b = molde(leido, 1, 1, 0, 22 + EXTRA, &z);
                     if (a < ENCAJA || b < ENCAJA) { r->invertido = b < a; firme = 1; nuevo = b < a ? z : c; }
                     if (firme || !r->invertido) duda = 0;
                 }

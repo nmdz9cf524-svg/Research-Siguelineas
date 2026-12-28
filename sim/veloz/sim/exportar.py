@@ -13,6 +13,6 @@ D = f"{AQUI}/../firmware/robot_{k}"
 os.makedirs(D, exist_ok=True)
 with open(f"{D}/parametros.h", "w") as f:
     f.write(f"/* ROBOT {k.upper()}. No usar en el otro robot: cambian la batería y los motores.\n"
-            f" * Generado por sim/exportar.py. No editar a mano. */\n#ifndef PARAMETROS_H\n#define PARAMETROS_H\n#define ROBOT \"{k.upper()}\"\n#define SL_SENSORES 8\n")
+            f" * Generado por sim/exportar.py. No editar a mano. */\n#ifndef PARAMETROS_H\n#define PARAMETROS_H\n#define ROBOT \"{k.upper()}\"\n#define SL_REGLETA16\n")
     f.write("".join(f"#define {n} {v}\n" for g in ("c", "placa") for n, v in ROBOTS[k][g].items()) + "#define SL_PARAMETROS { \\\n")
     f.write("".join(f"  {p.get(c, 0):.6f}f, /* {c} */ \\\n" for c in R.CAMPOS) + "}\n#endif\n")

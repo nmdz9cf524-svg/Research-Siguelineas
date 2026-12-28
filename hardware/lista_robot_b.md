@@ -13,12 +13,11 @@ Modelo 3D y pendientes: [`modelo_3d_robot_b/`](modelo_3d_robot_b/). **Leer los p
 | Respaldo nacional: LiPo 3S 500 mAh 65C, 41 g (15 g más) | 1 | [E-Robots](https://e-robots.com.mx/producto/bateria-lipo-500mah-11-1v-65c/) | $390 |
 | ESC de 35 A | 1 | [E-Robots](https://e-robots.com.mx/producto/controlador-esc-35a-e-robots/) | $370 |
 | Placa FR4 de **1.0 mm** | 1 | Cotizar con `modelo_3d_robot_b/placa.dxf` | por confirmar |
-| Resistencias de 33 k y 10 k (medir batería) | 1 | Cualquier electrónica | unos $5 |
 | Alarma de voltaje LiPo | 1 | [E-Robots](https://e-robots.com.mx/producto/alarma-de-bajo-voltaje-lipo-2s-3s/) | por confirmar |
 
-**Igual que en el [robot A](lista_robot_veloz.md):** turbina de 14000 KV ($1,300), llantas JS2042 ($333), QTR-8A ($61–360), Black Pill ($175–240), TB6612 ($50–63), MPU-6050 ($95), XT60 ($35), cinta americana ($52), rueda loca ($20–50), tornillos de aluminio (unos $300) y piezas menores ($241–315).
+**Igual que en el [robot A](lista_robot_veloz.md):** turbina de 14000 KV ($1,300), llantas JS2042 ($333), regleta TRACE PRO ($785) con sus resistencias ($10), Black Pill ($175–240), TB6612 ($50–63), BMI270 (unos $90), XT60 ($35), cinta americana ($52), rueda loca ($20–50), tornillos de aluminio (unos $300) y piezas menores ($241–315).
 
-**Total aproximado, con la batería nacional y sin envíos ni PCB: $4,320–4,800.**
+**Total aproximado, con la batería nacional y sin envíos ni PCB: $5,040–5,230.**
 
 ## Antes de comprar
 

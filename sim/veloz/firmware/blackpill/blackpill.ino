@@ -11,8 +11,12 @@
  * Bluetooth a 9600: el celular debe mandar 'k' cada 0.2 s. Si deja de llegar 0.5 s, o llega
  * cualquier otra letra, todo se detiene. Sin esa señal no arranca.
  *
- * También se detiene si: se levanta o pierde la línea, se inclina más de 25 grados, la batería
- * baja de V_MINIMO, no responde el giroscopio o el programa se traba.
+ * También se detiene si: se levanta o pierde la línea, se inclina más de 25 grados,
+ * no responde el giroscopio o el programa se traba.
+ *
+ * NO MIDE LA BATERÍA. Revisarla con multímetro antes de conectarla: con la 3S en el robot A la turbina
+ * recibiría hasta 11 V y podría reventar. Para no vaciar la LiPo, después de T_ARRANQUE segundos de
+ * carrera ya no arranca, y a los T_BATERIA se detiene: cargarla y volver a encender.
  * El rotor tarda en parar: esto no sustituye sacar la llave roja antes de tocar el robot.
  *
  * Antes de usar este programa, probar motores y turbina con ../prueba/prueba.ino.
@@ -26,11 +30,15 @@ extern "C" {
 #include "siguelineas.h"
 }
 
-const int SENSOR[8] = {PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7}; /* izquierda a derecha */
+/* Regleta TRACE PRO a 5 V. S0..S3 y ON: salidas de drenaje abierto con resistencia de 2.2 k a 5 V.
+ * COM pasa por un divisor de 10 k y 15 k: los pines no aguantan 5 V en modo analógico. */
+const int SEL[4] = {PA1, PA2, PA3, PA4}, IR_ON = PA5, COM = PA0;
+const bool VOLTEADA = false;     /* true si el canal 0 queda a la derecha: comprobarlo tapando un sensor */
+const bool NEGRO_ALTO = true;    /* true si COM sube en negro: comprobarlo al calibrar */
 const int PWM_DER = PB6, PWM_IZQ = PB7, DER1 = PB12, DER2 = PB13, IZQ1 = PB14, IZQ2 = PB15;
 const int STBY = PA8, BOTON = PB10, ESC = PB0;
-const int BATERIA = PB1;         /* divisor. Robot A: 20 k / 10 k. Robot B: 33 k / 10 k (12.6 V -> 2.9 V) */
-const int IMU_CS = PA15, IMU_SCK = PB3, IMU_MISO = PB4, IMU_MOSI = PB5; /* BMI270 a 3.3 V, eje Z hacia arriba */
+/* Módulo BMI270 de UNIT: VCC a 5 V (trae su regulador), señales a 3.3 V, puente SB1 abierto, eje Z hacia arriba. */
+const int IMU_CS = PA15, IMU_SCK = PB3, IMU_MISO = PB4, IMU_MOSI = PB5;
 #ifndef TURBINA_PRUEBA
 #define TURBINA_PRUEBA 0.3f
 #endif
@@ -41,8 +49,8 @@ const bool PARO_REMOTO = true;  /* false solo si el reglamento prohíbe Bluetoot
 Servo esc;
 sl_robot robot;
 sl_param par = SL_PARAMETROS;
-float sMin[8], sMax[8];
-float sesgo = 0, bat = V_ARRANQUE, tBaja = 0, tInclinado = 0;
+float sMin[16], sMax[16];
+float sesgo = 0, usado = 0, tInclinado = 0;    /* usado: segundos de carrera desde que se encendió */
 int fallas = 0;
 bool calibrado = false, corriendo = false, imuListo = false;
 uint32_t antes, latido = 0;
@@ -50,8 +58,19 @@ uint32_t antes, latido = 0;
 void motor(int pwm, int a, int b, float v) {
   digitalWrite(a, v > 0);
   digitalWrite(b, v < 0);
-  float d = fabsf(v) / (bat > V_MINIMO ? bat : V_MINIMO);   /* compensa la batería */
+  float d = fabsf(v) / V_SUPUESTA;
   analogWrite(pwm, (int)(1023.0f * (d > 1 ? 1 : d)));
+}
+
+/* Lee los 16 sensores, de izquierda a derecha. Tarda unos 0.3 ms. */
+void leerRegleta(float *x) {
+  for (int i = 0; i < 16; i++) {
+    int c = VOLTEADA ? 15 - i : i;
+    for (int b = 0; b < 4; b++) digitalWrite(SEL[b], c >> b & 1);
+    delayMicroseconds(8);                      /* que se asiente la señal */
+    int a = analogRead(COM);
+    x[i] = NEGRO_ALTO ? a : 4095 - a;
+  }
 }
 
 /* BMI270 por SPI. Al leer, el primer byte después de la dirección no sirve. */
@@ -127,12 +146,10 @@ bool imuDatos(float &giro, float &az) {
   return true;
 }
 
-void leerBateria() { bat += 0.02f * (analogRead(BATERIA) * 3.3f / 4095 * DIVISOR - bat); }
-
 /* La turbina es de V_TURBINA volts: con más batería se le da menos acelerador.
  * Supone un ESC calibrado de 1000 a 2000 us y que su salida es proporcional: comprobarlo midiendo rpm. */
 int pulsoTurbina(float u) {
-  float tope = V_TURBINA / (bat > V_TURBINA ? bat : V_TURBINA);
+  float tope = V_TURBINA / V_LLENA;            /* como si la batería siempre estuviera llena */
   if (tope > TURBINA_MAX) tope = TURBINA_MAX;
   if (!(u > 0)) u = 0;
   return 1000 + (int)(1000 * (u < tope ? u : tope));
@@ -175,17 +192,18 @@ bool pulsado() {
 }
 
 void calibrar() {
-  for (int i = 0; i < 8; i++) sMin[i] = 4095, sMax[i] = 0;
+  float x[16];
+  for (int i = 0; i < 16; i++) sMin[i] = 4095, sMax[i] = 0;
   for (uint32_t t = millis(); millis() - t < 4000;) {
     IWatchdog.reload();
-    for (int i = 0; i < 8; i++) {
-      float x = analogRead(SENSOR[i]);
-      if (x < sMin[i]) sMin[i] = x;
-      if (x > sMax[i]) sMax[i] = x;
+    leerRegleta(x);
+    for (int i = 0; i < 16; i++) {
+      if (x[i] < sMin[i]) sMin[i] = x[i];
+      if (x[i] > sMax[i]) sMax[i] = x[i];
     }
   }
   calibrado = true;
-  for (int i = 0; i < 8; i++) if (sMax[i] - sMin[i] < 400) calibrado = false;
+  for (int i = 0; i < 16; i++) if (sMax[i] - sMin[i] < 400) calibrado = false;
   Serial1.println(calibrado ? "calibrado" : "sin contraste: repetir");
 }
 
@@ -210,6 +228,9 @@ void setup() {
   digitalWrite(STBY, LOW);
   for (int p : {DER1, DER2, IZQ1, IZQ2, PWM_DER, PWM_IZQ}) pinMode(p, OUTPUT);
   pinMode(BOTON, INPUT_PULLUP);
+  for (int p : SEL) pinMode(p, OUTPUT_OPEN_DRAIN);
+  pinMode(IR_ON, OUTPUT_OPEN_DRAIN);
+  digitalWrite(IR_ON, HIGH);
   analogReadResolution(12);
   analogWriteFrequency(20000);
   analogWriteResolution(10);
@@ -227,27 +248,24 @@ void setup() {
   delay(50);
   imuListo = imuInicia();
   if (!imuListo) Serial1.println("no responde el BMI270");
-  for (int i = 0; i < 300; i++) leerBateria();
   IWatchdog.begin(200000); /* si el programa se traba 0.2 s, reinicia y todo queda apagado */
 }
 
 void loop() {
   IWatchdog.reload();
-  leerBateria();
   bool sigue = enlace();
   if (!sigue && corriendo) detener();
   if (!corriendo) {
     if (!pulsado()) return;
     if (!calibrado) { calibrar(); return; }
     if (!sigue || !esperar(1000)) { Serial1.println("sin enlace"); return; }
-    if (bat < V_ARRANQUE) { Serial1.println("cargar bateria"); return; }
-    if (bat > V_LLENA + 0.4f) { Serial1.println("bateria equivocada para este robot"); return; }
+    if (usado > T_ARRANQUE) { Serial1.println("cargar bateria y reencender"); return; }
     if (!imuListo) imuListo = imuInicia();                          /* por si se conectó después */
     if (!imuListo) { Serial1.println("no responde el BMI270"); return; }
     if (!cero()) { Serial1.println("giroscopio: dejarlo quieto y plano"); return; }
     if (!enlace()) { Serial1.println("sin enlace"); return; }
     sl_iniciar(&robot, &par, SL_GIRO);
-    tBaja = tInclinado = 0;
+    tInclinado = 0;
     fallas = 0;
     digitalWrite(STBY, HIGH);
     corriendo = true;
@@ -263,23 +281,25 @@ void loop() {
   if (micros() - antes < 1000) return; /* 1 kHz */
   float dt = (micros() - antes) * 1e-6f;
   antes = micros();
-  float linea[8], giro, az;
+  usado += dt;
+  float crudo[16], linea[SL_SENSORES], giro, az;
   if (imuDatos(giro, az)) {
     fallas = 0;
     robot.giro = giro - sesgo;
     tInclinado = az < 0.9f ? tInclinado + dt : 0;                  /* cos 25 grados */
   } else fallas++;
-  tBaja = bat < V_MINIMO ? tBaja + dt : 0;
-  if (fallas > 5 || tInclinado > 0.08f || tBaja > 0.3f) {
+  if (fallas > 5 || tInclinado > 0.08f || usado > T_BATERIA) {
     detener();
     if (fallas > 5) imuListo = false;                              /* volver a configurarlo antes de arrancar */
-    Serial1.println(fallas > 5 ? "falla el giroscopio" : tBaja > 0.3f ? "bateria baja" : "inclinado");
+    Serial1.println(fallas > 5 ? "falla el giroscopio" : usado > T_BATERIA ? "cargar bateria" : "inclinado");
     return;
   }
-  for (int i = 0; i < 8; i++) { /* negro refleja menos: el QTR-8A da más voltaje */
-    float x = (analogRead(SENSOR[i]) - sMin[i]) / (sMax[i] - sMin[i]);
-    linea[i] = x < 0 ? 0 : (x > 1 ? 1 : x);
+  leerRegleta(crudo);
+  for (int i = 0; i < 16; i++) {
+    float x = (crudo[i] - sMin[i]) / (sMax[i] - sMin[i]);
+    crudo[i] = x < 0 ? 0 : (x > 1 ? 1 : x);
   }
+  sl_regleta(crudo, linea);
   sl_salida u = sl_paso(&robot, linea, 0, 0, dt);
   if (robot.detenido) { detener(); return; }
   motor(PWM_IZQ, IZQ1, IZQ2, u.v_izq);
