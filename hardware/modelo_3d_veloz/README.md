@@ -10,32 +10,52 @@ Modelo interactivo (privado): <https://claude.ai/artifact/SuxBkTbkjFGxoYL6F4GiuJ
 
 | Pedido | En el modelo |
 |---|---|
-| Llantas más largas, diámetro igual o menor | JSumo JS2042: 40 mm de largo de silicón y 20 mm de diámetro (antes 7 y 32 mm) |
-| Turbina de 14,000 rpm por volt a 7.4 V | QX-Motor QF1611 de 30 mm; en vacío, unas 103,600 rpm |
-| 220 g de succión | 2.16 N en la simulación. **Falta medirlo** con una báscula |
-| Orificio vacío | Ø33 mm, sin rejilla ni cinta en el hueco |
-| Faldón de cinta americana | Cuadro de 55 mm pegado a la base, con 20 mm flexibles por lado. Las esquinas traseras van recortadas para no rozar las llantas |
+| Una fila de 8 sensores | QTR-8A debajo de la punta |
+| PCB como chasis | FR4 de 1.2 mm; encima van Black Pill, driver, giroscopio y regulador |
+| Llantas más largas, diámetro igual o menor | JSumo JS2042: 40 mm de largo y 20 mm de diámetro |
+| Turbina de 14,000 rpm por volt a 7.4 V | QX-Motor QF1611 de 30 mm |
+| 220 g de succión | 2.16 N en la simulación. **Falta medirlo** |
+| Orificio vacío | Ø33 mm, sin rejilla |
+| Faldón de cinta americana | Cuadro pegado a la base, con 20 mm flexibles por lado. Las esquinas traseras van recortadas para no rozar las llantas |
 
-Mide unos 160 mm de ancho y pesa unos 247 g estimados, con 10 g de cables. La turbina queda al centro, que fue lo mejor en la [comparación](../comparacion_turbina.md).
+Mide unos 160 mm de ancho y 230 mm de largo con la llave puesta. El modelo estima 224 g en total; pesar el robot real.
 
 ## Archivos
 
 - `robot_veloz.step`: robot completo.
-- `placa.dxf`: contorno de la placa FR4 de 1.6 mm. **Cortar con CNC o pedirla a un fabricante de PCB. Nunca con láser:** el FR4 suelta humo tóxico y puede arder. Al lijar o cortar, usar respirador y extracción. La página del modelo todavía dice "láser" en esa pieza; es un error.
-- `stl/`: cuna, tapa de motores y jaula, en PETG.
+- `placa.dxf`: contorno y barrenos de la PCB, en mm. No incluye las pistas. **Que la corte el fabricante de PCB, nunca con láser:** el FR4 suelta humo tóxico y puede arder.
+- `stl/`: cuna, tapa de motores, jaula y `base_banco` (soporte con rejilla para probar la turbina), en PETG. La base de banco no está revisada junto con el robot: probar que asiente antes de encender nada.
 
-## Falta corregir antes de armar
+## Conexiones
 
-1. **Dedos en la turbina.** El orificio está abierto por debajo. Al levantar el robot, los dedos alcanzan las aspas. Quitar la llave roja y esperar a que el rotor pare antes de tocarlo. Lo más prudente es una rejilla delgada, aunque reste algo de succión.
-2. **No hay firmware para este robot.** El de la Black Pill no sirve para la Teensy, los 16 sensores ni estos drivers. Tampoco hay todavía paro al levantarlo ni paro por Bluetooth.
-3. **La tapa de banco no sirve.** No asienta ni se sujeta, por eso no se incluye el STL.
-4. **Batería.** El conector XT30 se queda corto para la turbina al 100 % (unos 20 A). Falta usar XT60, un fusible principal y un corte por bajo voltaje.
-5. **Cuna.** Tiene ventanas que dejan la batería expuesta por debajo, y las terminales de la llave quedan a unos 5 mm de ella.
-6. **La llave parece conector de batería.** Marcarla "NO BATERÍA".
-7. **Lentes para todos** los que estén cerca: la turbina puede lanzar polvo y arena hacia arriba.
+Son las del programa [`blackpill.ino`](../../sim/veloz/firmware/blackpill/blackpill.ino).
+
+| Black Pill | Va a |
+|---|---|
+| PA0 a PA7 | Sensores 1 a 8, de izquierda a derecha |
+| PB6 / PB7 | PWM motor derecho / izquierdo |
+| PB12, PB13 / PB14, PB15 | Dirección derecho / izquierdo |
+| PA8 | STBY del driver |
+| PB0 | Señal del ESC de la turbina |
+| PB1 | Batería, con divisor de 20 k y 10 k |
+| PB8 / PB9 | SCL / SDA del MPU-6050 |
+| PB10 | Botón |
+| PA9 / PA10 | TX / RX hacia el Bluetooth |
+
+**Alimentar el QTR-8A a 3.3 V.** A 5 V sus salidas pueden dañar las entradas de la tarjeta. La versión de Pololu lleva un puente "3.3V BYPASS" que hay que soldar para usarla así.
+
+## Falta antes de armar
+
+1. **Dibujar las pistas de la PCB.** La corriente de la turbina (unos 20 A) va por cable grueso, no por la placa.
+2. **Dedos en la turbina.** El orificio está abierto por debajo y los dedos alcanzan las aspas al levantar el robot. Quitar la llave roja y esperar a que el rotor pare antes de tocarlo. Una rejilla delgada sería lo más prudente, aunque reste succión.
+3. **Batería.** Cambiar el XT30 por XT60 y poner el fusible principal junto al positivo. Revisar que nada roce o pique la LiPo. No dejarla cargando sin vigilancia.
+4. **La llave parece conector de batería.** Marcarla "NO BATERÍA".
+5. **Lentes para todos** los que estén cerca: la turbina puede lanzar polvo y arena.
+6. **Programa sin probar en hardware.** Empezar con las ruedas al aire y la turbina apagada. La turbina sale limitada a 30 % (`TURBINA_MAX`); subirla solo después de medir succión, corriente y temperatura.
+7. **Motores.** Son de 6 V y la simulación los usa a 7.2 V: se gastan más rápido. El TB6612 da 1 A continuo y la simulación pide 0.77 A en promedio (RMS): vigilar su temperatura.
 
 Esta revisión puede haber pasado cosas por alto.
 
 ## Medir antes de fabricar
 
-Turbina, barra de sensores (barrenos), llantas y motores: sus medidas salen de fichas en línea, no de la pieza real.
+Turbina, barra de sensores (barrenos), rueda loca, llantas y motores: sus medidas salen de fichas o anuncios en línea, no de la pieza real.

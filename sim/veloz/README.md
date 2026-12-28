@@ -1,23 +1,44 @@
 # Simulación del robot veloz
 
-## En proceso: 8 sensores y giroscopio
+**Todo esto es simulación. El robot no se ha construido.**
 
-**Sin terminar.** La lista de compra y el modelo 3D todavía muestran la barra de 16 sensores y la Teensy.
+## Versión actual: 8 sensores y giroscopio
 
-El robot pasa a una sola fila de 8 sensores, Black Pill y giroscopio MPU-6050, sin memoria ni encoders. "Mal día" es llanta sucia, batería baja, turbina floja y más ruido.
+Una fila de 8 sensores, Black Pill y giroscopio MPU-6050. Sin memoria de pista ni encoders: solo reacciona a lo que ve. "Mal día" es llanta sucia, batería baja, turbina floja y más ruido.
 
-| Robot | Pista de la foto | Terminan | En mal día |
+| Prueba | Terminan | Tiempo | En mal día |
 |---|---|---|---|
-| 16 sensores, control anterior | 18.4 s | 100 de 100 | **70 de 100** |
-| 8 sensores a 100 mm del eje, giroscopio | 18.4 s | 100 de 100 | 89 de 100 |
-| 8 sensores a 116 mm | 17.2 s | 100 de 100 | 94 de 100 |
-| 8 sensores a 130 mm | 16.6 s | 100 de 100 | 97 de 100 |
+| Pista de la foto (3 cruces, 2 punteadas, 21.7 m) | 1000 de 1000 | 17.2 s | 499 de 500, 18.4 s |
+| Pista difícil (23.9 m) | 500 de 500 | 18.9 s | 500 de 500, 19.9 s |
+| Pistas al azar que nunca vio, huecos lejos de curvas | 160 de 160 | 1.27 m/s | 160 de 160 |
+| Pistas al azar, con huecos a menos de 10 cm de una curva o cruzados por otra línea | 149 de 160 | 1.27 m/s | 152 de 160 |
+| Foto con tramos blancos que empiezan y acaban en recta | 397 de 400 | 17.3 s | 397 de 400, 18.4 s |
+| Foto con tramos blancos en **cualquier** punto | **113 de 200** | 17.3 s | **127 de 200** |
 
-- Son 100 vueltas por caso; falta repetir con 1000 y con pistas al azar. Siguen en prueba 150, 170 y 190 mm.
-- Los de 8 sensores suponen 221 g y motores a 7.2 V (son de 6 V, así que se gastan más rápido). El de 16 iba a 6 V y 247 g: la mejora no viene solo del control.
-- `firmware/blackpill/` no se ha compilado ni probado, y falta generar su `parametros.h`.
+- **Tramos blancos:** borde negro a los lados y línea blanca en medio. El robot busca las dos orillas y sigue lo blanco; al volver la línea negra, cambia de nuevo. Se probaron bordes de 10 a 50 mm, en la misma pista con cruces y punteadas.
+- **Límite de los tramos blancos:** si el cambio de color cae dentro de una horquilla o del zigzag cerrado, falla cerca de 4 de cada 10 veces. Ir más lento no lo arregla.
+- **Cruces:** si aparece una franja más ancha que la línea, sigue como iba.
+- **Punteadas:** si pierde la línea estando centrado, sigue derecho.
+- **Se detiene** si pasa 25 cm sin reconocer una línea.
+- **Turbina floja:** con 30 % de la succión terminó 80 de 80, en unos 19 s. Sin succión, solo 33 de 80 a toda velocidad. Con 2.8 veces la succión prevista no terminó ninguna. Hay que medirla y reajustar.
+- **Supuestos sin medir:** agarre 0.9, succión de 220 g, par de los motores y ruido. Los motores son de 6 V y van a 7.2 V: se gastan más rápido.
+- **Carrera en 3D:** <https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6> (privada), o abrir `resultados/carrera.html` con internet. En esa pista el robot anterior tarda 23.4 s y el nuevo 17.2 s.
+- **Modelo 3D:** la pestaña "Pista con cruces" usa un control más sencillo, va a 0.8 m/s como máximo, se corta a los 30 s y no trae tramos blancos. No sirve para medir tiempos.
 
-## Versión actual: sin memoria ni encoders
+### Repetir las pruebas
+
+```
+PARTE=1 ./validar.sh resultados/ajustes_veloz.json   # foto y difícil
+PARTE=2 ./validar.sh resultados/ajustes_veloz.json   # pistas al azar
+PARTE=3 ./validar.sh resultados/ajustes_veloz.json   # tramos blancos
+firmware/prueba_pc/correr.sh                         # programa del robot, en la computadora
+```
+
+El resultado guardado está en `resultados/validacion_veloz.txt`. `ajustes_veloz_rapido.json` baja a 16.6 s, pero en mal día solo termina 331 de 400: no conviene.
+
+`firmware/blackpill/` es el programa para la tarjeta. Pasó pruebas en computadora con piezas simuladas; **no se ha probado en la tarjeta real**.
+
+## Versión anterior: 16 sensores, sin giroscopio
 
 El robot solo reacciona a sus sensores, así que sirve para pistas que nunca ha visto.
 
@@ -25,16 +46,14 @@ El robot solo reacciona a sus sensores, así que sirve para pistas que nunca ha 
 |---|---|---|---|---|
 | Anterior (llanta de 7 mm) | 23.2 s | 974 de 1000 | 24.4 s | 596 de 600 |
 | Veloz, llanta de 20 mm | 18.4 s | 1000 de 1000 | 19.6 s | 600 de 600 |
-| **Veloz, llanta de 40 mm** | **18.4 s** | 1000 de 1000 | 19.6 s | 600 de 600 |
+| Veloz, llanta de 40 mm | 18.4 s | 1000 de 1000 | 19.6 s | 600 de 600 |
 
 - **Pista de la foto:** tres cruces y dos tramos punteados con huecos de 9 y 11 cm. Se corrigió la perspectiva sobre una lona **supuesta** de 3.60 × 2.40 m.
 - **Cruces:** si aparece una franja más ancha que la línea, el robot sigue como iba.
 - **Punteadas:** si pierde la línea estando centrado, sigue derecho hasta 0.25 s. Por eso ahora tarda 0.25 s en parar si se queda sin línea (antes 0.15 s).
 - **Límite:** un hueco dentro de una curva cerrada no está probado.
-- **Ajuste:** `correr_azar.sh` usa la foto, la pista difícil y 4 al azar. Después se bajó 10 % la velocidad en rectas (`v_recta`), porque algunos se salían al entrar al punteado de abajo; ese paso no está en el programa.
-- **Carrera en 3D:** <https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6> (privada), o abrir `resultados/carrera.html` con internet.
-- **Modelo 3D:** la pestaña "Pista con cruces" usa un control más sencillo a 0.7 m/s y se corta a los 30 s. No sirve para medir tiempos.
-- **Supuestos sin medir:** agarre 0.9, succión de 220 g, par de los motores y ruido. No hay firmware para la tarjeta de este robot todavía.
+- **Ajuste:** `correr_azar.sh` (solo para esta versión) usa la foto, la pista difícil y 4 al azar. Después se bajó 10 % la velocidad en rectas (`v_recta`), porque algunos se salían al entrar al punteado de abajo; ese paso no está en el programa.
+- **Supuestos sin medir:** agarre 0.9, succión de 220 g, par de los motores y ruido.
 
 ## Referencia: con memoria de pista (necesita encoders)
 
