@@ -7,13 +7,13 @@
 #include <deque>
 #include "parametros.h"
 #define V_NORMAL (V_LLENA - 0.4f)
-enum { PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA8, PA9, PA10, PB0, PB1, PB6, PB7, PB8, PB9, PB10, PB12, PB13, PB14, PB15, N_PINES };
+enum { PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA8, PA9, PA10, PA15, PB0, PB1, PB3, PB4, PB5, PB6, PB7, PB8, PB9, PB10, PB12, PB13, PB14, PB15, N_PINES };
 enum { LOW, HIGH, OUTPUT, INPUT_PULLUP };
 struct Mundo {
   uint64_t us = 0, us_k = 0, us_perro = 0, suelta = 0;
   int pwm[N_PINES] = {0}, dig[N_PINES] = {0}, esc = 0;
   float volt = V_NORMAL, az = 1.0f, gz = 0.5f, negro[8] = {0};
-  bool boton = false, imu = true, latir = true, mover = false;
+  bool boton = false, imu = true, congelado = false, latir = true, mover = false;
   std::deque<int> rx;
   void avanza(uint64_t d);
 };
@@ -22,7 +22,9 @@ inline uint32_t micros() { M.avanza(20); return (uint32_t)M.us; }
 inline uint32_t millis() { M.avanza(20); return (uint32_t)(M.us / 1000); }
 inline void delay(int ms) { M.avanza(ms * 1000ull); }
 inline void pinMode(int, int) {}
-inline void digitalWrite(int p, int v) { M.dig[p] = v; }
+void imuCS(int v);
+inline void digitalWrite(int p, int v) { M.dig[p] = v; if (p == PA15) imuCS(v); }
+inline void delayMicroseconds(int us) { M.avanza(us); }
 inline int digitalRead(int p) { M.avanza(5); return p == PB10 ? !M.boton : M.dig[p]; }
 inline void analogWrite(int p, int v) { M.pwm[p] = v; }
 inline void analogReadResolution(int) {}

@@ -4,7 +4,7 @@
  * Copiar aquí ../core/siguelineas.h y .c, y el parametros.h DE ESTE ROBOT: ../robot_a o ../robot_b.
  * No mezclarlos: cambian la batería, el límite de la turbina y los motores. En el IDE,
  * parametros.h trae también las medidas del robot: el núcleo lo incluye solo.
- * Sin memoria de pista ni encoders. Usa un giroscopio MPU-6050.
+ * Sin memoria de pista ni encoders. Usa un giroscopio BMI270 por SPI (bmi270_config.h va en esta carpeta).
  *
  * Botón: primera pulsación calibra (mover el robot a mano sobre la línea 4 s),
  *        segunda arranca 1 s después, otra detiene.
@@ -18,9 +18,10 @@
  * Antes de usar este programa, probar motores y turbina con ../prueba/prueba.ino.
  */
 #include <Servo.h>
-#include <Wire.h>
+#include <SPI.h>
 #include <IWatchdog.h>
 #include "parametros.h"
+#include "bmi270_config.h"
 extern "C" {
 #include "siguelineas.h"
 }
@@ -29,7 +30,7 @@ const int SENSOR[8] = {PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7}; /* izquierda a d
 const int PWM_DER = PB6, PWM_IZQ = PB7, DER1 = PB12, DER2 = PB13, IZQ1 = PB14, IZQ2 = PB15;
 const int STBY = PA8, BOTON = PB10, ESC = PB0;
 const int BATERIA = PB1;         /* divisor. Robot A: 20 k / 10 k. Robot B: 33 k / 10 k (12.6 V -> 2.9 V) */
-const int IMU = 0x68;            /* MPU-6050 en PB8 (SCL) y PB9 (SDA), eje Z hacia arriba */
+const int IMU_CS = PA15, IMU_SCK = PB3, IMU_MISO = PB4, IMU_MOSI = PB5; /* BMI270 a 3.3 V, eje Z hacia arriba */
 #ifndef TURBINA_PRUEBA
 #define TURBINA_PRUEBA 0.3f
 #endif
@@ -43,7 +44,7 @@ sl_param par = SL_PARAMETROS;
 float sMin[8], sMax[8];
 float sesgo = 0, bat = V_ARRANQUE, tBaja = 0, tInclinado = 0;
 int fallas = 0;
-bool calibrado = false, corriendo = false;
+bool calibrado = false, corriendo = false, imuListo = false;
 uint32_t antes, latido = 0;
 
 void motor(int pwm, int a, int b, float v) {
@@ -53,22 +54,76 @@ void motor(int pwm, int a, int b, float v) {
   analogWrite(pwm, (int)(1023.0f * (d > 1 ? 1 : d)));
 }
 
-void imuEscribe(uint8_t r, uint8_t v) {
-  Wire.beginTransmission(IMU);
-  Wire.write(r);
-  Wire.write(v);
-  Wire.endTransmission();
+/* BMI270 por SPI. Al leer, el primer byte después de la dirección no sirve. */
+void imuEscribe(uint8_t r, const uint8_t *d, int n) {
+  SPI.beginTransaction(SPISettings(8000000, MSBFIRST, SPI_MODE0));
+  digitalWrite(IMU_CS, LOW);
+  SPI.transfer(r);
+  for (int i = 0; i < n; i++) SPI.transfer(d[i]);
+  digitalWrite(IMU_CS, HIGH);
+  SPI.endTransaction();
+  delayMicroseconds(2);
 }
 
-/* giro en rad/s (positivo a la derecha) y aceleración vertical en g. false si no responde. */
+void imuPone(uint8_t r, uint8_t v) { imuEscribe(r, &v, 1); }
+
+void imuLee(uint8_t r, uint8_t *d, int n) {
+  SPI.beginTransaction(SPISettings(8000000, MSBFIRST, SPI_MODE0));
+  digitalWrite(IMU_CS, LOW);
+  SPI.transfer(r | 0x80);
+  SPI.transfer(0);
+  for (int i = 0; i < n; i++) d[i] = SPI.transfer(0);
+  digitalWrite(IMU_CS, HIGH);
+  SPI.endTransaction();
+}
+
+/* Enciende el sensor y le carga su configuración. false si no está o no la aceptó. */
+bool imuInicia() {
+  uint8_t x;
+  imuLee(0x00, &x, 1);                         /* la primera lectura lo pasa a modo SPI */
+  delay(1);
+  imuPone(0x7E, 0xB6);                         /* reiniciar */
+  delay(3);
+  imuLee(0x00, &x, 1);
+  delay(1);
+  imuLee(0x00, &x, 1);
+  if (x != 0x24) return false;                 /* no es un BMI270 */
+  imuPone(0x7C, 0x00);                         /* sin ahorro de energía */
+  delay(1);
+  imuPone(0x59, 0x00);
+  for (int i = 0; i < 8192; i += 32) {
+    uint8_t dir[2] = {(uint8_t)(i / 2 & 0x0F), (uint8_t)(i / 2 >> 4)};
+    imuEscribe(0x5B, dir, 2);
+    imuEscribe(0x5E, BMI270_CONFIG + i, 32);
+  }
+  imuPone(0x59, 0x01);
+  delay(25);
+  imuLee(0x21, &x, 1);
+  if ((x & 0x0F) != 1) return false;           /* no aceptó la configuración */
+  imuPone(0x7D, 0x0E);                         /* giroscopio, acelerómetro y temperatura */
+  delay(1);
+  imuPone(0x40, 0xAC);                         /* acelerómetro: 1600 Hz */
+  imuPone(0x41, 0x01);                         /* 4 g */
+  imuPone(0x42, 0xDC);                         /* giroscopio: 1600 Hz, filtro OSR2, poco ruido */
+  imuPone(0x43, 0x00);                         /* 2000 grados/s */
+  delay(60);
+  uint8_t v[4];
+  imuLee(0x40, v, 4);
+  return v[0] == 0xAC && (v[1] & 3) == 1 && v[2] == 0xDC && (v[3] & 7) == 0;
+}
+
+/* giro en rad/s (positivo a la derecha) y aceleración vertical en g.
+ * false si el sensor se desconectó o si su reloj interno no avanza (se congeló o se reinició). */
 bool imuDatos(float &giro, float &az) {
-  uint8_t b[10];
-  Wire.beginTransmission(IMU);
-  Wire.write(0x3F);
-  if (Wire.endTransmission(false) != 0 || Wire.requestFrom(IMU, 10) != 10) return false;
-  for (int i = 0; i < 10; i++) b[i] = Wire.read();
-  az = (int16_t)(b[0] << 8 | b[1]) / 8192.0f;                      /* 4 g */
-  giro = -(int16_t)(b[8] << 8 | b[9]) / 16.4f * 0.0174533f;        /* 2000 grados/s */
+  static uint32_t reloj = 0;
+  uint8_t b[27];                               /* registros 0x00 a 0x1A, todos del mismo instante */
+  imuLee(0x00, b, 27);
+  uint32_t t = b[24] | b[25] << 8 | (uint32_t)b[26] << 16;
+  bool avanza = t != reloj;
+  reloj = t;
+  if (b[0] != 0x24 || !avanza) return false;
+  az = (int16_t)(b[0x11] << 8 | b[0x10]) / 8192.0f;                  /* 4 g */
+  giro = -(int16_t)(b[0x17] << 8 | b[0x16]) / 16.384f * 0.0174533f;  /* 2000 grados/s */
   return true;
 }
 
@@ -163,15 +218,15 @@ void setup() {
   Serial1.setRx(PA10);
   Serial1.begin(9600);
   detener();
-  Wire.setSCL(PB8);
-  Wire.setSDA(PB9);
-  Wire.begin();
-  Wire.setClock(400000);
+  pinMode(IMU_CS, OUTPUT);
+  digitalWrite(IMU_CS, HIGH);
+  SPI.setSCLK(IMU_SCK);
+  SPI.setMISO(IMU_MISO);
+  SPI.setMOSI(IMU_MOSI);
+  SPI.begin();
   delay(50);
-  imuEscribe(0x6B, 0x01);   /* despertar */
-  imuEscribe(0x1A, 0x01);   /* filtro de 188 Hz: 2 ms de retraso */
-  imuEscribe(0x1B, 0x18);   /* 2000 grados/s */
-  imuEscribe(0x1C, 0x08);   /* 4 g */
+  imuListo = imuInicia();
+  if (!imuListo) Serial1.println("no responde el BMI270");
   for (int i = 0; i < 300; i++) leerBateria();
   IWatchdog.begin(200000); /* si el programa se traba 0.2 s, reinicia y todo queda apagado */
 }
@@ -187,6 +242,8 @@ void loop() {
     if (!sigue || !esperar(1000)) { Serial1.println("sin enlace"); return; }
     if (bat < V_ARRANQUE) { Serial1.println("cargar bateria"); return; }
     if (bat > V_LLENA + 0.4f) { Serial1.println("bateria equivocada para este robot"); return; }
+    if (!imuListo) imuListo = imuInicia();                          /* por si se conectó después */
+    if (!imuListo) { Serial1.println("no responde el BMI270"); return; }
     if (!cero()) { Serial1.println("giroscopio: dejarlo quieto y plano"); return; }
     if (!enlace()) { Serial1.println("sin enlace"); return; }
     sl_iniciar(&robot, &par, SL_GIRO);
@@ -215,6 +272,7 @@ void loop() {
   tBaja = bat < V_MINIMO ? tBaja + dt : 0;
   if (fallas > 5 || tInclinado > 0.08f || tBaja > 0.3f) {
     detener();
+    if (fallas > 5) imuListo = false;                              /* volver a configurarlo antes de arrancar */
     Serial1.println(fallas > 5 ? "falla el giroscopio" : tBaja > 0.3f ? "bateria baja" : "inclinado");
     return;
   }

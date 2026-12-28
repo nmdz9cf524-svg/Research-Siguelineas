@@ -1,7 +1,7 @@
 /* Compila blackpill.ino en la PC y revisa el arranque y cada paro. Ver correr.sh. */
 #include "Arduino.h"
 #include "../blackpill/blackpill.ino"
-Mundo M; Serie Serial1; Perro IWatchdog; I2C Wire;
+Mundo M; Serie Serial1; Perro IWatchdog; Bus SPI; void imuCS(int v) { SPI.cs(v); }
 static bool colgado = false;
 void Mundo::avanza(uint64_t d) {
   us += d;
@@ -22,6 +22,7 @@ static void toca() { aprieta(); loop(); }
 int main() {
   linea(3.5f); setup();
   revisa("enciende apagado", apagado());
+  revisa("el BMI270 acepta su configuración", imuListo);
   M.mover = true; toca(); M.mover = false;
   revisa("calibra", calibrado);
   M.latir = false; M.rx.clear(); correr(0.6f); toca(); revisa("sin Bluetooth no arranca", !corriendo && apagado()); M.latir = true; correr(0.5f);
@@ -30,7 +31,7 @@ int main() {
   M.az = 0.5f; toca(); revisa("inclinado no arranca", !corriendo && apagado()); M.az = 1;
   M.imu = false; toca(); revisa("sin giroscopio no arranca", !corriendo && apagado()); M.imu = true;
   struct { const char *n; int k; float max; } T[] = {{"para si se pierde el Bluetooth", 0, 0.75f}, {"para con el botón", 1, 0.20f}, {"para si lo levantan (todo negro)", 2, 0.15f},
-    {"para sin línea (todo blanco)", 3, 0.30f}, {"para si se inclina", 4, 0.12f}, {"para si falla el giroscopio", 5, 0.05f}, {"para con batería baja", 6, 0.8f}, {"para con otra letra", 7, 0.01f}};
+    {"para sin línea (todo blanco)", 3, 0.30f}, {"para si se inclina", 4, 0.12f}, {"para si falla el giroscopio", 5, 0.05f}, {"para si el giroscopio se congela", 8, 0.05f}, {"para con batería baja", 6, 0.8f}, {"para con otra letra", 7, 0.01f}};
   for (auto &t : T) {
     toca(); correr(0.7f);
     bool iba = corriendo && M.pwm[PB6] > 0 && M.pwm[PB7] > 0 && M.esc > 1000 && M.esc <= 1300;
@@ -41,13 +42,14 @@ int main() {
     if (t.k == 3) for (float &x : M.negro) x = 0;
     if (t.k == 4) M.az = 0.7f;
     if (t.k == 5) M.imu = false;
+    if (t.k == 8) M.congelado = true;
     if (t.k == 6) M.volt = V_MINIMO - 0.4f;
     if (t.k == 7) M.rx.push_back('x');
     while (corriendo && M.us - a < 2000000) loop();
     float s = (M.us - a) * 1e-6f;
     char b[120]; snprintf(b, sizeof b, "%s: %.2f s", t.n, s);
     revisa(b, iba && apagado() && s <= t.max);
-    M.latir = true; M.boton = false; M.az = 1; M.imu = true; M.volt = V_NORMAL; linea(3.5f); correr(0.6f);
+    M.latir = true; M.boton = false; M.az = 1; M.imu = true; M.congelado = false; M.volt = V_NORMAL; linea(3.5f); correr(0.6f);
   }
   toca(); correr(0.5f); blanca(3.5f); correr(0.8f);
   revisa("tramo de línea blanca con bordes negros: sigue", corriendo && robot.invertido);

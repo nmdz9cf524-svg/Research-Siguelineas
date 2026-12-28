@@ -1,7 +1,7 @@
 /* Aun quitando el límite de 30 %, la turbina no debe recibir más volts que los suyos. Ver correr.sh. */
 #include "Arduino.h"
 #include "../blackpill/blackpill.ino"
-Mundo M; Serie Serial1; Perro IWatchdog; I2C Wire;
+Mundo M; Serie Serial1; Perro IWatchdog; Bus SPI; void imuCS(int v) { SPI.cs(v); }
 void Mundo::avanza(uint64_t d) { us += d; }
 int main() {
   bool ok = true; float mx = 0;
