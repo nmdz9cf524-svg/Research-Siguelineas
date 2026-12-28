@@ -44,8 +44,8 @@ No incluyen envíos. El total completo está más abajo, en "Total por robot".
 | Bluetooth HC-05 | 1 | [UNIT](https://uelectronics.com/categoria-producto/modulos/inalambricos/), [Geek Factory](https://www.geekfactory.mx/tienda/radiofrecuencia/hc-05-modulo-bluetooth-maestro-esclavo/), [MV Electrónica](https://mvelectronica.com/producto/modulo-bluetooth-hc-05-hc05-maestro-esclavo), [HeTPro](https://hetpro-store.com/hc-05/) | $83–120 |
 | Regulador MP1584 3 A (ajustarlo a 5 V **antes** de conectarlo) | 1 | [Sandorobotics](https://sandorobotics.com.mx/producto/hr0041/), [UNIT](https://uelectronics.com/producto/mp1584en-modulo-step-down-3a-dc-dc/), [Geek Factory](https://www.geekfactory.mx/producto/regulador-de-voltaje-step-down-mp1584-3a/) | $18–29 |
 | Botón de arranque | 1 | [MV Electrónica](https://mvelectronica.com/producto/push-button-o-boton-circular-abierto-de-12mm-de-diametro-y-3a-rojo), [UNIT](https://uelectronics.com/producto/pbs-33b-mini-push-button-contra-agua-12mm/). El precio es de uno de 12 mm; el modelo usa rosca de 7 mm | $10–14 |
-| Llave de corte: conector XT60 para panel y su pareja | 1 | [Amazon MX](https://www.amazon.com.mx/XT60E-F-conector-enchufe-bater%C3%ADa-cuadric%C3%B3ptero/dp/B0BC5TK8FT), 5 pares por $199.60. Es la versión XT60E-**F**; el modelo usa XT60E-**M**, confirmar | $40 |
-| Conector XT30 (par) | 1 | [UNIT](https://uelectronics.com/producto/conector-xt30-par-macho-hembra/), [Sandorobotics](https://sandorobotics.com.mx/producto/hs1510/) | $15 |
+| Llave de corte: base XT60E-**M** para panel y conector XT60 hembra | 1 | Referencia de precio: [Amazon MX](https://www.amazon.com.mx/XT60E-F-conector-enchufe-bater%C3%ADa-cuadric%C3%B3ptero/dp/B0BC5TK8FT), 5 pares por $199.60, pero es la versión **F** y **no sirve**: con ella, la llave pondría en corto cualquier batería XT60. Pedir la M | $40 (aprox.) |
+| Conector XT30 (par; usar la mitad que entra en la batería, normalmente la macho) | 1 | [UNIT](https://uelectronics.com/producto/conector-xt30-par-macho-hembra/), [Sandorobotics](https://sandorobotics.com.mx/producto/hs1510/) | $15 |
 | Cable de silicón 16 AWG, rojo y negro | 2 m | [UNIT](https://uelectronics.com/producto/cables-de-silicona-flexibles-color-negro-1-metro/), $17 por metro | $34 |
 | Cable 22 AWG | 4 m | [Sandorobotics](https://sandorobotics.com.mx/categoria-producto/componentes/cables/rollos-de-cable/awg-22/), [AG Electrónica](https://agelectronica.com/detalle?busca=CABLE-22-BLANCO) | $18–24 |
 | Cables Dupont hembra para señales | 2 juegos | [UNIT](https://uelectronics.com/categoria-producto/componentes/pasivos/cables/) | $18–34 |
@@ -73,11 +73,17 @@ No incluyen envíos. El total completo está más abajo, en "Total por robot".
 
 ## Sin precio todavía
 
-Cinchos de 2.5 mm, velcro de 12 mm, termofit, cinta doble cara y soldadura: no encontré precio confiable de esas medidas. Son consumibles de ferretería o de taller. Los envíos tampoco están incluidos.
+**Necesarias por seguridad:**
+
+- **Alarma de voltaje LiPo 1–8S** para el conector de balance, ajustada a 3.5 V por celda. Ni el ESC ni el regulador protegen la batería de descargarse de más. Preguntar en UNIT, que lista un medidor de voltaje 1–8S.
+- **Fusible de 5 A con portafusible en línea**, para el positivo que va al driver y al regulador.
+- **2 tornillos M2 × 8 y 2 tuercas M2** más, para la base de la llave (salen del surtido).
+
+**Consumibles:** cinchos de 2.5 mm, velcro de 12 mm, termofit, cinta doble cara y soldadura: no encontré precio confiable de esas medidas. Los envíos tampoco están incluidos.
 
 ## Opcionales
 
-- **Encoder magnético:** [Geek Factory](https://www.geekfactory.mx/producto/encoder-para-micro-motorreductor-metalico-n20/), desde $195. Exige un motor con eje trasero extendido; confirmarlo con la tienda.
+- **Encoder magnético (2), para correr con memoria de pista:** [Geek Factory](https://www.geekfactory.mx/producto/encoder-para-micro-motorreductor-metalico-n20/), desde $195. Exige un motor con eje trasero extendido; confirmarlo con la tienda.
 - **Llantas de velocista de 20 mm:** [Sandorobotics](https://sandorobotics.com.mx/producto/sd-vel20/), $310 el par, sin existencias al consultar.
 
 ## Tiendas físicas en Guadalajara

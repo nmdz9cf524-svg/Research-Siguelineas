@@ -14,6 +14,7 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`research_notes/…/recursos_comunidad.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/recursos_comunidad.md) | Videos, bitácoras de construcción, foros, tutoriales y estrategias para atraer principiantes. |
 | [`research_notes/…/organizacion_evento.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/organizacion_evento.md) | Pistas, cronometraje, formatos, homologación, categorías, calendario, presupuesto, seguridad LiPo y plantillas de reglamento reutilizables. |
 | [`hardware/lista_de_materiales.md`](hardware/lista_de_materiales.md) | Lista de compra del robot base de costo medio: precios en MXN, tiendas en México y en Guadalajara. Modelo 3D: <https://claude.ai/artifact/7EKM1aWkgjehCQt2ZTeNP1> (privado). |
+| [`hardware/modelo_3d/`](hardware/modelo_3d/) | Modelo exportado del robot base: STEP, STL y 3MF, con lo que falta medir y los riesgos. |
 
 ## Advertencia sobre las fuentes
 
