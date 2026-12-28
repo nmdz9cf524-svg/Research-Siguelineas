@@ -168,7 +168,7 @@ def figuras(pts, ok, L, semilla, cuantas=5, clase=None, evitar=()):
 
 
 def rodear(pts, ok, L, otras, semilla, cuantas=3, forma=None):
-    """Figuras de 14 a 30 cm puestas SOBRE la ruta: la línea llega, se abre en dos y la figura se rodea por
+    """Figuras de 20 a 34 cm puestas SOBRE la ruta: la línea llega, se abre en dos y la figura se rodea por
     cualquiera de sus lados hasta salir enfrente. Adentro no hay línea. Esquinas sin redondear.
     Devuelve los datos de cada una y los dos caminos (derecha e izquierda, del mismo largo)."""
     g = np.random.default_rng(semilla + 999); n = len(pts); paso = L / n; hechas = []
@@ -181,7 +181,7 @@ def rodear(pts, ok, L, otras, semilla, cuantas=3, forma=None):
     for _ in range(12000):
         if len(hechas) == cuantas:
             break
-        f = forma or list(MEDIAS)[int(g.integers(6))]; tam = g.uniform(.14, .30)
+        f = forma or list(MEDIAS)[int(g.integers(6))]; tam = g.uniform(.20, .34)
         me = np.array(MEDIAS[f]) * tam; largo = me[-1, 0]
         m = int(round(largo / paso)); a = int(g.integers(int(.5 / paso), n - m - int(.35 / paso))); b = a + m
         z = slice(a - int(.16 / paso), b + int(.16 / paso))

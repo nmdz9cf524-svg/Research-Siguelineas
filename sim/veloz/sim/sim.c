@@ -23,7 +23,7 @@
 #endif
 typedef struct {
     double masa, inercia, com, loca, sensor, mu, mu_loca, empuje, com_turbina, altura;
-    double par, ruido, desajuste, volt, radio, ancho, via, encoder; /* par de arranque por rueda a 6 V */
+    double par, ruido, desajuste, volt, radio, ancho, via, encoder, faldon, mu_faldon; /* par de arranque por rueda a 6 V */
 } sim_robot;
 typedef struct { double tiempo, e_max, avance, v_max; int completo, patina, levanta; double amp; int motivo; } sim_res; /* levanta: ms seguidos con la nariz sin apoyo */
 
@@ -127,7 +127,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             if (ci >= NP) { q.completo = 1; break; }
             /* Se salió: ninguna parte del cuerpo (de los sensores al eje) está sobre el camino, o el sensor se fue muy lejos */
             { double cu = mej; int l; for (l = 0; l < 2; l++) { double f = l ? m->com : 0.5 * (m->com - (m->sensor - m->com)), bx = x - f * cos(th), by = y - f * sin(th);
-                for (k = -60; k <= 60; k += 3) { int j = ((ci + k) % NP + NP) % NP; cu = fmin(cu, hypot(bx - PX[j], by - PY[j])); if (QX) cu = fmin(cu, hypot(bx - QX[j], by - QY[j])); } }
+                for (k = -(int)(0.5 * NP / LARGO); k <= 0.5 * NP / LARGO; k += 3) { int j = ((ci + k) % NP + NP) % NP; cu = fmin(cu, hypot(bx - PX[j], by - PY[j])); if (QX) cu = fmin(cu, hypot(bx - QX[j], by - QY[j])); } }
               if (cu > CUERPO_FUERA) c->detenido = 1; }
             if (mej > SALIDA || c->detenido) { q.motivo = c->detenido ? 2 : 1; break; } /* se salió */
             { static const double RET = 0.003; gir += 0.001 / (RET + 0.001) * (-w * gesc + gsesgo + 0.03 * azar(&s) - gir); }
@@ -140,6 +140,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
         }
         {
             double F = m->empuje * fan * fan, P = m->masa * 9.81;
+            double NF = m->faldon * F; F -= NF;   /* parte de la succión que carga el faldón: aplasta la cinta y no las llantas */
             double batalla = m->loca, nl, nr, nc, dn;
             fan += DT / 0.15 * (z.turbina - fan);
             nc = P * m->com / batalla + F * m->com_turbina / batalla - m->masa * ax * m->altura / batalla;
@@ -167,6 +168,10 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             double fc = -m->mu_loca * nc * tanh(hc / V0) / (hc + 1e-9);
             double X = XL + XR + fc * u, Y = YT + fc * lc;
             double M = MZ - YT * m->com + fc * lc * b;
+            { /* roce del faldón contra el piso, en el centro de la turbina */
+                double bf = m->com_turbina - m->com, lf = v + w * bf, hf = hypot(u, lf), fr = -m->mu_faldon * NF * tanh(hf / 0.05) / (hf + 1e-9);
+                X += fr * u; Y += fr * lf; M += fr * lf * bf - m->mu_faldon * NF * 0.035 * tanh(w * 0.035 / 0.05);
+            }
             if (hl > 0.1 || hr > 0.1) pat++;
             ol += DT * (tl - XL * R) / J; or_ += DT * (tr - XR * R) / J;
             ax += DT / 0.005 * (X / m->masa - ax);

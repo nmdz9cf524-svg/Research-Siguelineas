@@ -15,6 +15,12 @@
 #define E_LIBRE 14.0f        /* mm de error desde los que se suelta velocidad */
 #endif
 #define CENTRO ((SL_SENSORES - 1) * 0.5f)
+#ifndef SEPARA
+#define SEPARA 4             /* sensores: los bordes de un tramo blanco quedan a 2 o 3; las ramas de una figura siguen abriéndose */
+#endif
+#ifndef JUNTA
+#define JUNTA 0.06f          /* m que puede tardar en separarse una punta */
+#endif
 #define UMBRAL 0.15f         /* menos que esto es ruido */
 #ifndef V_MOTOR
 #define V_MOTOR 6.0f         /* tope de los micromotores */
@@ -108,11 +114,11 @@ void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
     r->modo = modo;
     r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->hueco = r->k_med = r->d_acum = r->g_acum = 0;
     r->base = p->v_curva;
-    r->giro = r->v = r->w_ref = r->k_freno = r->k_guia = r->v_meta = r->t_ciego = r->tras_cruce = r->d_cambio = r->d_duda = r->d_indicio = r->d_raro = r->d_sin = r->d_pegada = r->d_ancha = r->d_recta = 0;
+    r->giro = r->v = r->w_ref = r->k_freno = r->k_guia = r->v_meta = r->t_ciego = r->tras_cruce = r->d_cambio = r->d_duda = r->d_indicio = r->d_raro = r->d_sin = r->d_pegada = r->d_ancha = r->d_recta = r->x_pasa = r->e_ref = r->d_junta = 0; r->d_giro = 1;
     r->w_est = 19;
     r->th = r->th0 = r->th_f = r->y = r->d_alin = r->d_fig = r->t_forz = 0;
     r->d_izq = r->d_der = 1;
-    r->esquina = r->fig = r->forz = r->vio_blanco = 0;
+    r->sal = r->atras = r->esquina = r->fig = r->forz = r->vio_blanco = 0;
     r->lado = r->detenido = r->en_curva = r->invertido = 0;
 }
 
@@ -243,8 +249,14 @@ static float orillas(const float *v, float e, float ancho_linea, float *c, float
 /* Figuras puestas sobre la ruta. La línea se abre en dos o termina en una barra; se rodea por un lado
  * y se sale por donde el rumbo vuelve a ser el que se llevaba al llegar (th0, con el giroscopio).
  * Devuelve 1 si el robot debe girar en seco hacia r->forz. */
-static int rodear(sl_robot *r, const float *v, float suma, float *nuevo, int *firme, float dt) {
-    int blanco_en_e = 1, curva = 0;
+#ifndef S_CENTRO
+#define S_CENTRO 14.0f
+#endif
+#ifndef S_ATRAS
+#define S_ATRAS 1
+#endif
+static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nuevo, int *firme, float dt) {
+    int blanco_en_e = 1, curva = 0, abre = 0;
     float dx = (r->v > 0.2f ? r->v : 0.2f) * dt, dif, orilla = CENTRO * PASO_MM + 5, c = 0, a = 0;
     int i, j, izq = 0, der = 0, lado;
     r->th += r->giro * dt;
@@ -259,18 +271,36 @@ static int rodear(sl_robot *r, const float *v, float suma, float *nuevo, int *fi
     if (r->forz) {
         float g = (r->th - r->th_f) * (float)r->forz;
         r->t_forz += dt;
+        if (r->atras) {                                /* frenar y regresar derecho hasta volver a ver la esquina */
+            r->x_pasa += r->v * dt;
+            if (r->v < 0.1f && (suma > 2.6f || r->x_pasa - 0.5f * r->v * r->v / A_AGARRE < p_xg || r->t_forz > 0.4f)) { r->atras = 0; r->vio_blanco = 1; r->t_forz = 0; r->th_f = r->th; }
+            return 1;
+        }
         if (suma < 0.3f) r->vio_blanco = 1;
         if (g > 2.9f || r->t_forz > 0.6f) { r->detenido = 1; return 1; }
-        if (g < (r->vio_blanco ? GIRO_MIN : 0.6f)) return 1;
+        if (g < (r->sal ? r->g_min : r->vio_blanco ? GIRO_MIN : 0.6f)) return 1;
         if (franja(v, orilla * (float)r->forz, &c, &a) > 60 || a > ANCHO_CRUCE + 10) return 1;
-        r->forz = 0; r->e = r->e_ant = c; r->de = 0; *nuevo = c; *firme = 1; r->d_izq = r->d_der = 1; r->d_sin = 0;
+        if (r->sal && (c * (float)r->forz > S_CENTRO || c * (float)r->forz < -25)) return 1;     /* tomarla cuando pasa por el centro */
+        r->sal = 0; r->d_giro = 0; r->forz = 0; r->e = r->e_ant = c; r->de = 0; *nuevo = c; *firme = 1; r->d_izq = r->d_der = 1; r->d_sin = 0;
         r->t_perdida = r->hueco = 0;
         return 0;
     }
     if (r->invertido || r->t_ciego > 0 || r->hueco > 0) return 0;
     if (r->t_perdida > (r->fig ? 0 : T_SOLTAR)) {      /* se fue por un lado: girar en seco hacia allá */
-        r->forz = r->lado; r->vio_blanco = 1; r->esquina = 0; r->th_f = r->th; r->t_forz = 0; r->d_izq = r->d_der = 1;
+        r->forz = r->lado; r->vio_blanco = 1; r->esquina = r->atras = r->fig; r->x_pasa = 0; r->th_f = r->th; r->t_forz = 0; r->d_izq = r->d_der = 1;
         return 1;
+    }
+    /* Recién terminado un giro en seco, lo negro a los lados es la esquina que se deja atrás */
+#ifndef D_GIRO
+#define D_GIRO 0.035f
+#endif
+    r->d_giro += r->v * dt;
+    /* Dónde venía la línea antes de ensancharse: contra eso se mide si se abre en dos */
+    {
+        int f = 0, sola; for (i = 0; i < SL_SENSORES; i++) f += v[i] > UMBRAL && (i == 0 || v[i - 1] <= UMBRAL);
+        sola = f == 1 && suma < 2.4f;
+        r->d_junta = sola ? 0 : r->d_junta + dx;
+        if (sola || r->d_junta > JUNTA) r->e_ref = r->e;
     }
     /* Hasta dónde llega lo negro a cada lado de la línea */
     for (i = 0; i < SL_SENSORES; i = j + 1) {
@@ -286,6 +316,11 @@ static int rodear(sl_robot *r, const float *v, float suma, float *nuevo, int *fi
         if (p0 < r->e - RAMA) r->d_izq = 0;
         if (p1 > r->e + RAMA) r->d_der = 0;
     }
+    if (!r->fig && r->d_junta > 0.004f && r->d_junta < JUNTA) {   /* dos ramas que se separan de donde venía la línea */
+        float m = r->e_ref / PASO_MM + CENTRO; int k0 = (int)(m + 0.5f), a0 = -1, a1 = -1;
+        for (i = 0; i < SL_SENSORES; i++) if (v[i] > UMBRAL) { if (i < m - 0.6f) a0 = i; else if (i > m + 0.6f && a1 < 0) a1 = i; }
+        if (k0 > 0 && k0 < SL_SENSORES - 1 && v[k0] < UMBRAL && a0 >= 0 && a1 - a0 >= SEPARA && fabsf((float)(a0 + a1) / 2 - m) < 1.1f) abre = 1;
+    }
     if (suma < 0.3f) {                                 /* la línea se acabó: ¿esquina, barra o hueco? */
         izq = r->d_izq < D_RAMA; der = r->d_der < D_RAMA;
         if (!r->fig && fabsf(r->e) > 26) { izq = r->e < 0; der = !izq; curva = 1; }   /* iba en la orilla: se fue por ahí */
@@ -293,20 +328,25 @@ static int rodear(sl_robot *r, const float *v, float suma, float *nuevo, int *fi
             if (!r->fig) return 0;                     /* en un tramo normal es un hueco: seguir derecho */
             if (fabsf(dif) > 0.25f ? lado > 0 : r->e > 0) der = 1; else izq = 1;   /* en una figura es una esquina */
         }
+        /* Rodeando de lado, paralelo a la ruta: la figura siempre regresa hacia la ruta */
+        if (r->fig && fabsf(dif) < 0.45f && fabsf(r->y) > 0.05f) { der = r->y < 0; izq = !der; }
         if (izq && der) {
             if (r->fig && fabsf(dif) > 0.3f) r->forz = lado;
             else { r->forz = 1; if (!r->fig) { r->fig = 1; r->th0 = r->th; r->y = r->d_fig = r->d_alin = 0; } }
         } else r->forz = der ? 1 : -1;
         r->vio_blanco = 1;
-    } else if (r->fig && fabsf(dif) > 0.5f && (lado > 0 ? r->d_der : r->d_izq) < 0.001f && r->d_fig > 0.05f) {
+    } else if (r->fig && fabsf(dif) > 0.62f && (lado > 0 ? r->d_der : r->d_izq) < 0.001f && r->d_fig > 0.05f
+               && (r->d_giro >= D_GIRO || (r->y * (float)lado > 0.02f && fabsf(r->giro) < 3))) {
+        r->sal = 1; r->g_min = lim(fabsf(dif) - 0.65f, 0.05f, GIRO_MIN);     /* la salida apunta hacia th0 */
         r->forz = lado; r->vio_blanco = 0;             /* la salida queda de este lado */
-    } else if (blanco_en_e && r->d_ancha > D_ANCHA && izq && der && r->d_izq < D_RAMA && r->d_der < D_RAMA) {   /* se abre en dos */
+    } else if (r->d_giro < D_GIRO) { r->d_izq = r->d_der = 1; r->d_ancha = 0; return 0;
+    } else if (abre || (blanco_en_e && r->d_ancha > D_ANCHA && izq && der && r->d_izq < D_RAMA && r->d_der < D_RAMA)) {   /* se abre en dos */
         if (!r->fig) { r->fig = 1; r->th0 = r->th; r->y = r->d_fig = r->d_alin = 0; lado = 1; }
         franja(v, 14.0f * (float)lado, &c, &a);
         r->e = r->e_ant = *nuevo = c; *firme = 1; r->d_izq = r->d_der = 1; r->d_sin = r->d_ancha = 0; r->lado = c > 0 ? 1 : -1;
         return 0;
     }
-    if (r->forz) { r->esquina = !curva; r->th_f = r->th; r->t_forz = 0; r->d_izq = r->d_der = 1; r->lado = r->forz; }
+    if (r->forz) { r->esquina = !curva; r->atras = !curva && !(r->sal && S_ATRAS); r->x_pasa = 0; r->th_f = r->th; r->t_forz = 0; r->d_izq = r->d_der = 1; r->lado = r->forz; }
     return r->forz != 0;
 }
 
@@ -339,7 +379,7 @@ sl_salida sl_paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, floa
             a = molde(leido, r->invertido, 0, r->e, tol, &c);
             b = molde(leido, !r->invertido, 1, r->e, tol, &z);
             /* Para creer que es blanca hay que verle los dos bordes */
-            if (!r->invertido && fabsf(z) > 22) b = 9;
+            if (!r->invertido && (r->fig || fabsf(z) > 22)) b = 9;   /* rodeando una figura no hay tramos blancos */
             /* Una sola línea negra a la vista mientras se sigue la blanca: solo puede ser su borde si
              * queda pegada a ella y el otro borde está fuera de la barra. Si no, es la línea normal. */
             if (r->invertido && suma < 3 && molde(leido, 0, 1, 0, 30, &q) < 0.5f * ENCAJA
@@ -364,13 +404,17 @@ sl_salida sl_paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, floa
         }
     listo:
         r->d_sin = firme ? 0 : r->d_sin + dx;
-        if (rodear(r, leido, suma, &nuevo, &firme, dt)) {
+        if (rodear(r, p->x_g, leido, suma, &nuevo, &firme, dt)) {
             if (r->detenido) return u;
             r->e = r->e_ant = (CENTRO * PASO_MM + 5) * (float)r->forz; r->de = 0; r->t += dt;
             r->d_duda = r->d_cambio = r->t_negro = r->d_raro = 0; r->k_guia = r->k_freno = 0;
             float vg = r->fig || r->esquina ? p->vg : p->vg2, vb = r->fig || r->esquina ? p->vb : p->vb2;
             r->w_ref = p->wg * (float)r->forz; r->v_meta = vg;
-            if (r->v > vb) {                        /* primero frenar con las dos llantas y luego girar */
+            if (r->atras) {
+                dif = lim(p->kw * (0 - r->giro), -0.4f * V_MOTOR, 0.4f * V_MOTOR);
+                base = r->v > 0 ? -V_MOTOR : lim(-p->v_at * V_POR_MS + p->kv * (-p->v_at - r->v), -V_MOTOR, V_MOTOR);
+                base = lim(base, -V_MOTOR + fabsf(dif), V_MOTOR - fabsf(dif));
+            } else if (r->v > vb) {                        /* primero frenar con las dos llantas y luego girar */
                 dif = lim(p->kw * (r->w_ref - r->giro), -p->rp * V_MOTOR, p->rp * V_MOTOR); base = -V_MOTOR + fabsf(dif);
             } else {
                 dif = lim(V_POR_MS * VIA / 2 * r->w_ref + p->kw * (r->w_ref - r->giro), -V_MOTOR, V_MOTOR);
