@@ -1,0 +1,29 @@
+{
+ "sin_turbina": {
+  "margen": 0.82,
+  "terminan": 1000,
+  "sin_falla": 995,
+  "promedio_s": 43.07,
+  "peor_s": 45.63,
+  "error_max_mm": 37.5,
+  "levanta_max_ms": 0,
+  "parametros": {
+   "a_lat": 1,
+   "a_acel": 1,
+   "a_freno": 1,
+   "v_max": 1,
+   "kv": 1,
+   "adelanto": 0,
+   "giro": 0,
+   "ad_giro": 0,
+   "v_recta": 0.8461495080697414,
+   "v_curva": 0.6686577173540798,
+   "e_freno": 5.333409832213214,
+   "t_acel": 0.05780174765684146,
+   "turbina": 0.0,
+   "kp": 0.14676492969623559,
+   "kd": 0.022477145455265208,
+   "filtro": 0.004393289139148774
+  }
+ }
+}

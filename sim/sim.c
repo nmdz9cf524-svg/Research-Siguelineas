@@ -9,7 +9,7 @@ typedef struct {
     double masa, inercia, com, loca, sensor, mu, mu_loca, empuje, com_turbina, altura;
     double par, ruido, desajuste, volt; /* par de arranque por rueda a 6 V */
 } sim_robot;
-typedef struct { double tiempo, e_max, avance, v_max; int completo, patina; } sim_res;
+typedef struct { double tiempo, e_max, avance, v_max; int completo, patina, levanta; } sim_res; /* levanta: ms seguidos con la nariz sin apoyo */
 
 static float *DIST; static int NX, NY; static double X0, Y0; static const double G = 0.001;
 static double *PX, *PY; static int NP; static double LARGO;
@@ -55,7 +55,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
     double u = 0, v = 0, w = 0, ol = 0, or_ = 0, al = 0, ar = 0, ax = 0, fan = 0;
     double av = 0, dl = 0, dr = 0; float adc[8], ant[8]; sl_salida z = {0, 0, 0};
     double gl = 1 + m->desajuste * azar(&s), gr = 1 + m->desajuste * azar(&s), gan[8];
-    sim_res q = {0, 0, 0, 0, 0, 0}; int pat = 0;
+    sim_res q = {0, 0, 0, 0, 0, 0, 0}; int pat = 0; double aire = 0;
     for (i = 0; i < 8; i++) { gan[i] = 1 + 0.1 * azar(&s); ant[i] = 0; }
     for (paso = 0; paso * DT < limite; paso++) {
         if (paso % 5 == 0) {
@@ -82,6 +82,8 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             double batalla = m->loca, nl, nr, nc, dn;
             fan += DT / 0.15 * (z.turbina - fan);
             nc = P * m->com / batalla + F * m->com_turbina / batalla - m->masa * ax * m->altura / batalla;
+            aire = nc <= 0 ? aire + DT * 1000 : 0;
+            if (aire > q.levanta) q.levanta = (int)aire;
             if (nc < 0) nc = 0;
             nl = nr = 0.5 * (P + F - nc);
             dn = m->masa * u * w * m->altura / VIA; /* carga hacia la llanta de afuera */

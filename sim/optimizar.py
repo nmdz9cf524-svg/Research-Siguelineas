@@ -23,10 +23,12 @@ E_OK = 0.022  # la línea debe quedar siempre bajo la barra de sensores (llega a
 def costo(r):
     if not r.completo:
         return 60 - 30 * r.avance
-    return r.tiempo + 400 * max(0, r.e_max - E_OK)
+    # Una nariz levantada más de 20 ms aleja los sensores del piso
+    return r.tiempo + 400 * max(0, r.e_max - E_OK) + 0.02 * max(0, r.levanta - 20)
 
 
-def buscar(modo, lento=None, rondas=28, pob=48, semillas=5, inicio=None, azar=3, turbina=1.0):
+def buscar(modo, lento=None, rondas=28, pob=48, semillas=5, inicio=None, azar=3, turbina=1.0,
+           cuerpo=None, par=0.022):
     lib, _ = R.cargar()
     rango = RANGO_MEM if modo else RANGO
     nombres = list(rango)
@@ -41,7 +43,7 @@ def buscar(modo, lento=None, rondas=28, pob=48, semillas=5, inicio=None, azar=3,
         for k in range(rondas):
             z = np.clip(media + desv * g.standard_normal((pob, len(nombres))), lo, hi)
             z[0] = media
-            robots = [R.nominal()] + [R.variado(1000 * k + i) for i in range(semillas - 1)]
+            robots = [R.variado(1000 * k + i, par, cuerpo) for i in range(semillas)]
 
             def nota(v):
                 p = dict(FIJO, turbina=turbina, **dict(zip(nombres, np.exp(v))))
@@ -60,7 +62,7 @@ def buscar(modo, lento=None, rondas=28, pob=48, semillas=5, inicio=None, azar=3,
         fin = []
         for v in (media, mejor[1]):
             p = dict(FIJO, turbina=turbina, **{a: float(b) for a, b in zip(nombres, np.exp(v))})
-            rs = list(ex.map(lambda i: R.correr(lib, p, modo, lento, R.variado(9_000_000 + i), i + 1), range(64)))
+            rs = list(ex.map(lambda i: R.correr(lib, p, modo, lento, R.variado(9_000_000 + i, par, cuerpo), i + 1), range(64)))
             fin.append((np.mean([costo(r) for r in rs]), sum(r.completo for r in rs), p))
     fin.sort(key=lambda f: f[0])
     print("final:", round(float(fin[0][0]), 2), "s;", fin[0][1], "de 64 completan")

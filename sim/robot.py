@@ -34,7 +34,7 @@ class Robot(C.Structure):
 
 
 class Res(C.Structure):
-    _fields_ = [(c, C.c_double) for c in "tiempo e_max avance v_max".split()] + [("completo", C.c_int), ("patina", C.c_int)]
+    _fields_ = [(c, C.c_double) for c in "tiempo e_max avance v_max".split()] + [("completo", C.c_int), ("patina", C.c_int), ("levanta", C.c_int)]
 
 
 def nominal(**cambios):
@@ -44,14 +44,22 @@ def nominal(**cambios):
     return Robot(**d)
 
 
+# Los dos chasis, medidos igual en el modelo 3D con relleno real de impresión.
+# com y com_turbina: metros adelante del eje motriz (negativo = detrás).
+CUERPOS = {
+    "centro": dict(masa=0.2478, com=0.0289, altura=0.0168, inercia=799e-6, com_turbina=0.038),
+    "cola": dict(masa=0.2491, com=0.0359, altura=0.0171, inercia=893e-6, com_turbina=-0.034),
+}
 PAR_ENCODER = 0.0167  # N·m: el HPCB con eje extendido se anuncia con 0.17 kg·cm
 
 
-def variado(semilla, par=0.022):
+def variado(semilla, par=0.022, cuerpo=None):
     """Un robot un poco distinto cada vez: agarre, par, peso y turbina no serán exactos."""
     g = np.random.default_rng(semilla)
-    return nominal(mu=0.9 * g.uniform(0.9, 1.1), par=par * g.uniform(0.9, 1.1), masa=MASA * g.uniform(0.95, 1.05),
-                   empuje=2.1 * g.uniform(0.9, 1.0))
+    d = dict(CUERPOS[cuerpo]) if cuerpo else dict(masa=MASA)
+    mu, k, m, f = g.uniform(0.9, 1.1), g.uniform(0.9, 1.1), g.uniform(0.95, 1.05), g.uniform(0.9, 1.0)
+    d.update(mu=0.9 * mu, par=par * k, masa=d["masa"] * m, empuje=2.1 * f)
+    return nominal(**d)
 
 
 def cargar():
