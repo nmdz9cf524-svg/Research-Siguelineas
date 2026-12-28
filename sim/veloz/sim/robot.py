@@ -109,6 +109,7 @@ def cargar(cual="dificil"):
     lib.sim_correr.argtypes = [C.POINTER(Param), C.POINTER(Param), C.c_int, C.POINTER(Robot), C.c_ulonglong, dp, C.c_int, C.POINTER(C.c_int)]
     lib.sim_correr.restype = Res
     pts, pinta, largo = pista.preparar(cual)
+    lib.sim_borde.argtypes = [C.c_double]; lib.sim_borde(pista.borde(cual))
     x, y = pts[:, 0].copy(), pts[:, 1].copy()
     pts, pinta = np.ascontiguousarray(pts), np.ascontiguousarray(pinta)
     lib.sim_pista(x.ctypes.data_as(dp), y.ctypes.data_as(dp), pinta.ctypes.data_as(C.POINTER(C.c_int)), len(x), largo)

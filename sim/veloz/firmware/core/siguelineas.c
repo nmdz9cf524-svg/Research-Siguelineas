@@ -30,6 +30,30 @@
 #define T_NEGRO 0.10f        /* s con todo negro antes de detenerse */
 #define T_PERDIDA 0.15f      /* s sin línea antes de detenerse, si se fue por un lado */
 #define T_HUECO 0.25f        /* s que sigue derecho en un tramo punteado (no usa encoders) */
+#ifndef T_CAMBIO
+#define T_CAMBIO 0.0025f     /* s para confirmar que la línea cambió de color */
+#endif
+#ifndef ENCAJA
+#define ENCAJA 0.12f         /* diferencia máxima con el molde para aceptar la línea */
+#endif
+#ifndef LENTO
+#define LENTO 0.5f           /* las reglas de rescate confirman más despacio */
+#endif
+#ifndef ORILLA
+#define ORILLA 20.0f
+#endif
+#ifndef NEGRO
+#define NEGRO 4.4f
+#endif
+#ifndef T_INDICIO
+#define T_INDICIO 0.01f
+#endif
+#ifndef CONSERVA
+#define CONSERVA 1
+#endif
+#ifndef T_DUDA
+#define T_DUDA 0.03f         /* s que sigue como iba si la línea no se reconoce */
+#endif
 #define E_HUECO 30.0f        /* mm: si la línea se pierde estando centrada, es un hueco */
 #define ANCHO_CRUCE 36.0f    /* mm: una franja más ancha que esto es otra línea que cruza */
 
@@ -48,8 +72,8 @@ void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
     r->modo = modo;
     r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->hueco = r->k_med = r->d_acum = r->g_acum = 0;
     r->base = p->v_curva;
-    r->giro = r->v = r->w_ref = r->k_freno = r->k_guia = r->v_meta = r->t_ciego = r->tras_cruce = 0;
-    r->lado = r->detenido = r->en_curva = 0;
+    r->giro = r->v = r->w_ref = r->k_freno = r->k_guia = r->v_meta = r->t_ciego = r->tras_cruce = r->t_cambio = r->t_duda = r->t_indicio = 0;
+    r->lado = r->detenido = r->en_curva = r->invertido = 0;
 }
 
 void sl_planear(sl_robot *r, const sl_param *p) {
@@ -115,22 +139,95 @@ static void sincronizar(sl_robot *r) {
     }
 }
 
-sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, float d_der, float dt) {
+/* Compara lo leído con el molde de una línea (blanca = 1: blanca entre bordes negros) en cada
+ * lugar a menos de `tol` mm de e. La línea mide 19 mm, pero se ve más ancha si el robot va chueco.
+ * Devuelve la diferencia (0 = encaja perfecto) y el centro. */
+static float molde(const float *leido, int blanca, float e, float tol, float *c) {
+    static const float MEDIO[3] = {9.5f, 12.5f, 16.0f};
+    float mejor = 9, orilla = CENTRO * PASO_MM + 5, x; int i, k;
+    for (k = 0; k < 3; k++) for (x = e - tol; x <= e + tol; x += 2.0f) {
+        float err = 0, w = 0, m = 0, h = MEDIO[k], izq = -1, der = -1; int n = 0;
+        if (fabsf(x) > orilla) continue;
+        for (i = 0; i < SL_SENSORES; i++) {
+            float p = ((float)i - CENTRO) * PASO_MM, d = p - x, y = blanca ? 1 - leido[i] : leido[i], q;
+            if (d < -h && d > -h - 13) izq = fmaxf(izq, 1 - y);
+            if (d > h && d < h + 13) der = fmaxf(der, 1 - y);
+            d = fabsf(d);
+            if (d > h + 7.5f) continue;
+            q = y - lim(0.5f - (d - h) / 6, 0, 1);
+            err += q * q; n++;
+            if (y > UMBRAL) { w += y; m += y * p; }
+        }
+        if (n < 2 || (n > 2 && w < 1.4f)) continue;    /* un pedazo de línea no cuenta */
+        if (blanca && ((izq >= 0 && izq < 0.5f) || (der >= 0 && der < 0.5f))) continue;   /* sin borde negro es el piso */
+        err = err / (float)n + 0.0002f * fabsf(x - e) + 0.01f * (float)k;
+        if (err < mejor) { mejor = err; *c = m / w; }
+    }
+    return mejor;
+}
+
+/* La franja negra más cercana a e. Devuelve su distancia (1e9 si no hay), su centro y su ancho en mm. */
+static float franja(const float *linea, float e, float *c, float *ancho) {
+    float mejor = 1e9f; int i, j;
+    for (i = 0; i < SL_SENSORES; i = j + 1) {
+        float w = 0, m = 0;
+        for (j = i; j < SL_SENSORES && linea[j] > UMBRAL; j++) { w += linea[j]; m += linea[j] * ((float)j - CENTRO) * PASO_MM; }
+        if (w < 0.3f) continue;
+        m /= w;
+        if (fabsf(m - e) < mejor) { mejor = fabsf(m - e); *c = m; *ancho = w * PASO_MM; }
+    }
+    return mejor;
+}
+
+sl_salida sl_paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, float d_der, float dt) {
     const sl_param *p = &r->p;
     sl_salida u = {0, 0, 0};
     float suma = 0, mom = 0, dif, base, previo = 0, d = 0.5f * (d_izq + d_der);
     int i;
 
-    /* Se separa lo negro en franjas y se sigue la más cercana a donde iba la línea */
-    float mejor = 1e9f, nuevo = 0; int ancha = 0, j;
-    for (i = 0; i < SL_SENSORES; i++) suma += linea[i] > UMBRAL ? linea[i] : 0;
-    for (i = 0; i < SL_SENSORES; i = j + 1) {
-        float w = 0; mom = 0;
-        for (j = i; j < SL_SENSORES && linea[j] > UMBRAL; j++) { w += linea[j]; mom += linea[j] * ((float)j - CENTRO) * PASO_MM; }
-        if (w < 0.3f) continue;
-        mom /= w;
-        if (fabsf(mom - r->e) < mejor) { mejor = fabsf(mom - r->e); nuevo = mom; ancha = w * PASO_MM > ANCHO_CRUCE; }
+    float linea[SL_SENSORES], mejor = 1e9f, nuevo = 0; int duda = 0, firme = 0, ancha = 0, j;
+    for (i = 0; i < SL_SENSORES; i++) { linea[i] = leido[i]; suma += leido[i] > UMBRAL ? leido[i] : 0; }
+    if (r->modo == SL_GIRO) {
+        /* La línea no puede saltar: si nada cerca de donde iba encaja con el molde, se sigue como
+         * iba. Si ahí encaja el molde del otro color, el tramo está invertido. */
+        float c = 0, z = 0, tol = 5 + 250 * r->t_duda, a, b, q = 0;
+        if (suma < 0.3f) r->invertido = 0;                            /* todo blanco: hueco normal */
+        /* Indicios: más negro del que cabe en una línea, o dos franjas a la vez. Sin ellos no se
+         * cambia nada de lo que ya funciona en una pista normal. */
+        for (i = 0, j = 0; i < SL_SENSORES; i++) j += leido[i] > 0.4f && (i == 0 || leido[i - 1] <= 0.4f);
+        r->t_indicio = j > 1 || suma > NEGRO ? T_INDICIO : r->t_indicio - dt;
+        if (suma < 0.3f || (!r->invertido && r->t_indicio <= 0)) r->t_duda = r->t_cambio = 0;
+        else if (r->t_perdida == 0 && r->hueco == 0) {
+            a = molde(leido, r->invertido, r->e, tol, &c);
+            b = molde(leido, !r->invertido, r->e, tol, &z);
+            /* Para creer que es blanca hay que verle los dos bordes */
+            if (!r->invertido && fabsf(z) > 22) b = 9;
+            /* Una sola línea negra a la vista mientras se sigue la blanca: solo puede ser su borde si
+             * queda pegada a ella y el otro borde está fuera de la barra. Si no, es la línea normal. */
+            if (r->invertido && suma < 3 && molde(leido, 0, 0, 30, &q) < 0.5f * ENCAJA
+                && !(fabsf(r->e) > 17 && fabsf(fabsf(q - r->e) - 19) < 5)) { b = 0; a = 1; z = q; r->t_cambio -= (1 - LENTO) * dt; }
+            /* Al revés: se sigue algo negro en la orilla y en medio hay una línea blanca clarísima */
+            if (!r->invertido && fabsf(r->e) > 17 && suma > 3.4f && molde(leido, 1, 0, 20, &q) < 0.5f * ENCAJA) { b = 0; a = 1; z = q; r->t_cambio -= (1 - LENTO) * dt; }
+            r->t_cambio = b < ENCAJA && b < a ? r->t_cambio + dt : 0;
+            if (r->t_cambio > T_CAMBIO) { r->invertido = !r->invertido; firme = 1; nuevo = z; }
+            else if (a < ENCAJA && a < b) { firme = 1; nuevo = c; }
+            else {
+                /* En la orilla de la barra la línea se ve a medias y el molde no sirve */
+                duda = r->invertido || fabsf(r->e) < ORILLA || suma > 2.5f;
+                r->t_duda = duda ? r->t_duda + dt : 0;
+                if (r->t_duda > T_DUDA) {                             /* buscar en toda la barra */
+                    a = molde(leido, 0, 0, 34, &c); b = molde(leido, 1, 0, 22, &z);
+                    if (a < ENCAJA || b < ENCAJA) { r->invertido = b < a; firme = 1; nuevo = b < a ? z : c; }
+                    if (firme || !r->invertido) duda = 0;
+                }
+            }
+            if (firme) { r->t_duda = 0; if (r->t_cambio > T_CAMBIO) r->t_cambio = 0; }
+        }
+        if (r->invertido) for (i = 0; i < SL_SENSORES; i++) linea[i] = 1 - leido[i];
     }
+    /* Se separa lo negro en franjas y se sigue la más cercana a donde iba la línea */
+    if (firme) mejor = fabsf(nuevo - r->e);
+    else { float w = 0; mejor = franja(linea, r->e, &nuevo, &w); ancha = w > ANCHO_CRUCE; }
     /* Cruce dentro de un tramo punteado: la única línea a la vista puede ser la otra. Durante
      * 10 cm solo se acepta la que siga cerca de donde iba la nuestra. */
     if (r->modo == SL_GIRO) {
@@ -141,6 +238,7 @@ sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, floa
             if (mejor < 1e8f && mejor > 6 + x * x / 0.35f * 1000) mejor = 1e9f;
         }
     }
+    if (duda) { ancha = 1; mejor = 0; }           /* sin reconocer la línea: seguir como iba */
     if (mejor < 1e8f && !ancha) {
         r->e = nuevo;
         if (r->e != 0) r->lado = r->e > 0 ? 1 : -1;
@@ -159,7 +257,7 @@ sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, floa
     }
     /* Levantado o fuera de la pista, el QTR-8A lee todo negro. Una línea cruzada a 0.5 m/s
      * o más dura menos de 60 ms, así que no dispara este paro. */
-    r->t_negro = suma > 0.75f * SL_SENSORES ? r->t_negro + dt : 0;
+    r->t_negro = suma > 0.75f * SL_SENSORES && !(r->invertido && mejor < 1e8f && !ancha) ? r->t_negro + dt : 0;
     if (r->t_negro > T_NEGRO) r->detenido = 1;
     if (r->detenido) return u;
 
@@ -192,7 +290,8 @@ sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, floa
         if (d != 0) r->v += lim(dt / 0.004f, 0, 1) * (d / dt - r->v);
         v = r->v > 0.3f ? r->v : 0.3f;
         k = r->giro / v;
-        if (ciego) r->k_guia *= 1 - lim(dt / p->t_h, 0, 1);         /* hueco: soltar la curva poco a poco */
+        if (duda && CONSERVA) ;                                     /* cambio de color: conservar la curva */
+        else if (ciego) r->k_guia *= 1 - lim(dt / p->t_h, 0, 1);         /* hueco: soltar la curva poco a poco */
         else r->k_guia += dt / (0.02f + dt) * (k - r->k_guia);
         w = ciego ? v * r->k_guia : v * p->ke * r->e + p->kde * r->de;
         r->w_ref = w;

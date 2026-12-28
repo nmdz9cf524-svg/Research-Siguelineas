@@ -54,7 +54,8 @@ typedef struct {
     float k_med;              /* curvatura medida, filtrada (1/m) */
     int en_curva;
     float giro;               /* rad/s, positivo a la derecha: escribirlo antes de cada sl_paso */
-    float v, w_ref, k_freno, k_guia, v_meta, t_ciego, tras_cruce;
+    float v, w_ref, k_freno, k_guia, v_meta, t_ciego, tras_cruce, t_cambio, t_duda, t_indicio;
+    int invertido;            /* 1: la línea es blanca entre bordes negros */
     float curva[SL_MAPA];     /* curvatura de la vuelta aprendida (1/m) */
     float veloc[SL_MAPA];     /* velocidad planeada (m/s) */
 } sl_robot;
