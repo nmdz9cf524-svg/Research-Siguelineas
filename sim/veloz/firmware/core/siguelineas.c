@@ -21,7 +21,10 @@
 #define K_MAX 12.0f          /* 1/m: un poco más que la curva mínima de 10 cm */
 #define T_SUAVE 0.25f        /* s de rampa al arrancar */
 #define T_NEGRO 0.10f        /* s con todo negro antes de detenerse */
-#define T_PERDIDA 0.15f      /* s sin línea antes de detenerse */
+#define T_PERDIDA 0.15f      /* s sin línea antes de detenerse, si se fue por un lado */
+#define T_HUECO 0.25f        /* s que sigue derecho en un tramo punteado (no usa encoders) */
+#define E_HUECO 30.0f        /* mm: si la línea se pierde estando centrada, es un hueco */
+#define ANCHO_CRUCE 36.0f    /* mm: una franja más ancha que esto es otra línea que cruza */
 
 static float lim(float x, float a, float b) { return x < a ? a : (x > b ? b : x); }
 
@@ -32,7 +35,7 @@ void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
     }
     r->p = *p;
     r->modo = modo;
-    r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->k_med = r->d_acum = r->g_acum = 0;
+    r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->hueco = r->k_med = r->d_acum = r->g_acum = 0;
     r->base = p->v_curva;
     r->lado = r->detenido = r->en_curva = 0;
 }
@@ -106,15 +109,27 @@ sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, floa
     float suma = 0, mom = 0, dif, base, previo = 0, d = 0.5f * (d_izq + d_der);
     int i;
 
-    for (i = 0; i < SL_SENSORES; i++) {
-        float x = linea[i] > UMBRAL ? linea[i] : 0;
-        suma += x;
-        mom += x * ((float)i - CENTRO) * PASO_MM;
+    /* Se separa lo negro en franjas y se sigue la más cercana a donde iba la línea */
+    float mejor = 1e9f, nuevo = 0; int ancha = 0, j;
+    for (i = 0; i < SL_SENSORES; i++) suma += linea[i] > UMBRAL ? linea[i] : 0;
+    for (i = 0; i < SL_SENSORES; i = j + 1) {
+        float w = 0; mom = 0;
+        for (j = i; j < SL_SENSORES && linea[j] > UMBRAL; j++) { w += linea[j]; mom += linea[j] * ((float)j - CENTRO) * PASO_MM; }
+        if (w < 0.3f) continue;
+        mom /= w;
+        if (fabsf(mom - r->e) < mejor) { mejor = fabsf(mom - r->e); nuevo = mom; ancha = w * PASO_MM > ANCHO_CRUCE; }
     }
-    if (suma > 0.3f) {
-        r->e = mom / suma;
-        r->lado = r->e > 0 ? 1 : -1;
-        r->t_perdida = 0;
+    if (mejor < 1e8f && !ancha) {
+        r->e = nuevo;
+        if (r->e != 0) r->lado = r->e > 0 ? 1 : -1;
+        r->t_perdida = r->hueco = 0;
+    } else if (ancha) {
+        r->e_ant = r->e;                 /* cruce: seguir como iba */
+    } else if (r->hueco > 0 || (r->t_perdida == 0 && fabsf(r->e) < E_HUECO)) {
+        r->hueco += dt;    /* línea punteada: seguir derecho */
+        r->e *= 1 - lim(dt / 0.03f, 0, 1);
+        r->e_ant = r->e;
+        if (r->hueco > T_HUECO) r->detenido = 1;
     } else {
         r->e = (CENTRO * PASO_MM + 5) * (float)r->lado;   /* recordar por dónde se fue */
         r->t_perdida += dt;

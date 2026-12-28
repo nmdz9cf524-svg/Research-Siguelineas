@@ -20,7 +20,7 @@ typedef struct { double tiempo, e_max, avance, v_max; int completo, patina, leva
 static float *DIST; static int NX, NY; static double X0, Y0; static const double G = 0.001;
 static double *PX, *PY; static int NP; static double LARGO;
 
-void sim_pista(const double *x, const double *y, int n, double largo) {
+void sim_pista(const double *x, const double *y, const int *pinta, int n, double largo) {
     int i, a, b, r = 16; double x1 = -1e9, y1 = -1e9; X0 = Y0 = 1e9;
     free(DIST); free(PX); free(PY);
     PX = malloc(n * sizeof(double)); PY = malloc(n * sizeof(double));
@@ -29,7 +29,7 @@ void sim_pista(const double *x, const double *y, int n, double largo) {
     X0 -= 0.05; Y0 -= 0.05; NX = (int)((x1 - X0 + 0.05) / G); NY = (int)((y1 - Y0 + 0.05) / G);
     DIST = malloc(sizeof(float) * NX * NY);
     for (i = 0; i < NX * NY; i++) DIST[i] = 1;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < n; i++) if (pinta[i]) {
         int cx = (int)((x[i] - X0) / G), cy = (int)((y[i] - Y0) / G);
         for (b = -r; b <= r; b++) for (a = -r; a <= r; a++) {
             int ix = cx + a, iy = cy + b;

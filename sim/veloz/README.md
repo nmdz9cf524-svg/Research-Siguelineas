@@ -1,5 +1,28 @@
 # Simulación del robot veloz
 
+## Versión actual: sin memoria ni encoders
+
+El robot solo reacciona a sus sensores, así que sirve para pistas que nunca ha visto.
+
+| Robot | Pista de la foto (21.7 m) | Terminan | Pista difícil (23.9 m) | 30 pistas al azar |
+|---|---|---|---|---|
+| Anterior (llanta de 7 mm) | 23.2 s | 974 de 1000 | 24.4 s | 596 de 600 |
+| Veloz, llanta de 20 mm | 18.4 s | 1000 de 1000 | 19.6 s | 600 de 600 |
+| **Veloz, llanta de 40 mm** | **18.4 s** | 1000 de 1000 | 19.6 s | 600 de 600 |
+
+- **Pista de la foto:** tres cruces y dos tramos punteados con huecos de 9 y 11 cm. Se corrigió la perspectiva sobre una lona **supuesta** de 3.60 × 2.40 m.
+- **Cruces:** si aparece una franja más ancha que la línea, el robot sigue como iba.
+- **Punteadas:** si pierde la línea estando centrado, sigue derecho hasta 0.25 s. Por eso ahora tarda 0.25 s en parar si se queda sin línea (antes 0.15 s).
+- **Límite:** un hueco dentro de una curva cerrada no está probado.
+- **Ajuste:** `correr_azar.sh` usa la foto, la pista difícil y 4 al azar. Después se bajó 10 % la velocidad en rectas (`v_recta`), porque algunos se salían al entrar al punteado de abajo; ese paso no está en el programa.
+- **Carrera en 3D:** <https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6> (privada), o abrir `resultados/carrera.html` con internet.
+- **Modelo 3D:** la pestaña "Pista con cruces" usa un control más sencillo a 0.7 m/s y se corta a los 30 s. No sirve para medir tiempos.
+- **Supuestos sin medir:** agarre 0.9, succión de 220 g, par de los motores y ruido. No hay firmware para la tarjeta de este robot todavía.
+
+## Referencia: con memoria de pista (necesita encoders)
+
+Medido con la versión anterior del control.
+
 Pista difícil de 24 m, vuelta rápida con memoria, 1000 robots distintos por caso.
 
 | Caso | Agarre | Succión | Completan | Promedio | Peor |
@@ -13,8 +36,6 @@ Pista difícil de 24 m, vuelta rápida con memoria, 1000 robots distintos por ca
 - **No llega a la mitad del tiempo** (unos 11 s). Gana cerca de 18 %.
 - **20 contra 40 mm:** el mismo tiempo. La de 40 mm falla un poco menos, pero la diferencia es pequeña.
 - **Las fallas** no bajan al correr más lento: casi todas vienen de la vuelta de aprendizaje, que hay que mejorar.
-- **Ver la carrera en 3D:** <https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6> (privada), o descargar y abrir `resultados/carrera.html` en un navegador con internet.
-- **Modelo 3D:** su pestaña "Pista difícil" usa un control más sencillo y un tope de 30 s: va más lento y se detiene cerca del final, sin cerrar la vuelta. No sirve para medir tiempos.
 - **Supuestos sin medir:** agarre, succión, par de los motores y ruido.
 
 `correr.sh` busca de nuevo los parámetros con `sim/top.py`. Ese programa además baja la velocidad si algún robot falla, y por eso reporta tiempos más lentos (19 s). Los parámetros de la tabla están en `resultados/resultados.json`.

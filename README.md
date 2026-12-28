@@ -19,7 +19,7 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`hardware/lista_robot_veloz.md`](hardware/lista_robot_veloz.md) | Lista de compra en línea del robot veloz, con costo y datos del silicón P-53. |
 | [`hardware/modelo_3d_veloz/`](hardware/modelo_3d_veloz/) | Modelo 3D del robot veloz y lo que falta corregir antes de armarlo. |
 | [`sim/`](sim/) | Pista difícil de 24 m, simulador, prueba con 1000 robots y resultados. |
-| [`sim/veloz/`](sim/veloz/) | Simulación del robot veloz: tiempos y carrera animada. |
+| [`sim/veloz/`](sim/veloz/) | Simulación del robot veloz: pista con cruces y punteadas, sin memoria, y carrera en 3D. |
 | [`firmware/`](firmware/) | Control del robot (C) y programa para la Black Pill, sin probar en hardware. |
 
 ## Advertencia sobre las fuentes

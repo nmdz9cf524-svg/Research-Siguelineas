@@ -10,7 +10,7 @@ Modelo 3D y pendientes: [`modelo_3d_veloz/`](modelo_3d_veloz/). **Leer los pendi
 |---|---|---|---|
 | Turbina QX-Motor QF1611 de 30 mm, **14000 KV** | 1 | [E-Robots](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-14000kv/) | $1,300 |
 | Llantas de silicón JSumo JS2042, 20 × 42 mm (par) | 1 | [JSumo](https://www.jsumo.com/js2042-silicone-wheel-set-20-x-42mm-pair), US$16.63 | $333 |
-| Micromotor con encoder, Pololu 5181 | 2 | [Pololu](https://www.pololu.com/product/5181), US$32.45 c/u | $1,298 |
+| Micromotor 10:1 HP o HPCB de 6 V, **sin encoder** | 2 | [MV Electrónica](https://mvelectronica.com/producto/micromotorreductor-10-1-6v-hp-pololu-3000-rpm-n20), [Sandorobotics](https://sandorobotics.com.mx/producto/999/), $300–540 c/u | $600–1,080 |
 | Barra de 16 sensores QTRX-MD-16A | 1 | [Pololu](https://www.pololu.com/product/4456), US$31.95 | $639 |
 | Teensy 4.1 | 1 | [Amazon MX](https://www.amazon.com.mx/PJRC-Teensy-4-1-sin-pines/dp/B088D3FWR7), [UNIT](https://uelectronics.com/producto/teensy-4-1-tarjeta-de-desarrollo-rt1062-c-s-ethernet-micro-usb/) | $866–1,557 |
 | Driver MAX14870, uno por motor | 2 | [Mercado Libre](https://articulo.mercadolibre.com.mx/MLM-793190140-driver-max14870-original-de-pololu-_JM), $195 c/u | $390 |
@@ -20,16 +20,18 @@ Modelo 3D y pendientes: [`modelo_3d_veloz/`](modelo_3d_veloz/). **Leer los pendi
 | Placa de fibra de vidrio de 1.5 mm, 20 × 30 cm | 1 | [UNIT](https://uelectronics.com/producto/placa-fenolica-una-cara-fibra-de-vidrio-diferentes-tamanos/). Trae cobre: quitarlo todo con cloruro férrico o haría corto | $58 |
 | Cinta americana de 48 mm | 1 | [Mercado Libre](https://listado.mercadolibre.com.mx/duct-tape) | $52 |
 | Rueda loca mini de bola | 1 | [UNIT](https://uelectronics.com/producto/mini-rueda-universal-con-bola-de-acero/) | $20–50 |
-| **Subtotal** | | | **$5,640–6,574** |
+| **Subtotal** | | | **$4,942–6,356** |
 
 ## Total por robot
 
 | Concepto | Costo |
 |---|---|
-| Piezas principales | $5,640–6,574 |
+| Piezas principales | $4,942–6,356 |
 | [Piezas menores](lista_de_materiales.md#piezas-menores-por-robot) (Bluetooth, regulador, botón, llave, cables) | $241–315 |
-| **Total sin envíos** | **$5,881–6,889** |
-| Robot base con turbina y encoders, para comparar | $3,898–4,693 |
+| **Total sin envíos** | **$5,183–6,671** |
+| Robot base con turbina y sin encoders, para comparar | $3,103–4,183 |
+
+**Sin encoders:** el robot no usa memoria de pista, así que no los necesita. El modelo 3D todavía dibuja el motor con encoder.
 
 Pololu, JSumo y Lumenier envían desde el extranjero: sumar envío e importación. Cargador, bolsa para LiPo, PETG y lentes son [compras compartidas](lista_de_materiales.md#compras-que-se-comparten-entre-varios-robots).
 

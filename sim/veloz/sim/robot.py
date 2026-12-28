@@ -49,6 +49,7 @@ def nominal(**cambios):
 B = dict(masa=0.2478, com=0.0289, altura=0.0168, inercia=799e-6, com_turbina=0.038)
 # r20/r40: largo de la llanta en mm. mu: agarre supuesto 1.3. suc: 6 N de succión en vez de 2.16 N.
 CUERPOS = {
+    "base": dict(masa=0.2478, com=0.0289, altura=0.0168, inercia=799e-6, com_turbina=0.038),
     "r20": dict(masa=0.233, com=0.0225, altura=0.0121, inercia=0.0006, com_turbina=0.038, loca=0.098, sensor=0.116, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
     "r40": dict(masa=0.247, com=0.0225, altura=0.0121, inercia=0.00074, com_turbina=0.038, loca=0.098, sensor=0.116, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
     "r40mu": dict(masa=0.247, com=0.0225, altura=0.0121, inercia=0.00074, com_turbina=0.038, loca=0.098, sensor=0.116, mu=1.3, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
@@ -66,19 +67,20 @@ def variado(semilla, par=0.022, cuerpo=None):
     return nominal(**d)
 
 
-def cargar():
+def cargar(cual="dificil"):
     aqui = os.path.dirname(os.path.abspath(__file__))
     so = os.path.join(tempfile.mkdtemp(), "libsim.so")
     subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", *os.environ.get("DEFS", "").split(), "-o", so, f"{aqui}/sim.c",
                     f"{aqui}/../firmware/core/siguelineas.c", "-lm"], check=True)
     lib = C.CDLL(so)
     dp = C.POINTER(C.c_double)
-    lib.sim_pista.argtypes = [dp, dp, C.c_int, C.c_double]
+    lib.sim_pista.argtypes = [dp, dp, C.POINTER(C.c_int), C.c_int, C.c_double]
     lib.sim_correr.argtypes = [C.POINTER(Param), C.POINTER(Param), C.c_int, C.POINTER(Robot), C.c_ulonglong, dp, C.c_int, C.POINTER(C.c_int)]
     lib.sim_correr.restype = Res
-    pts, _, largo = pista.trazar()
+    pts, pinta, largo = pista.preparar(cual)
     x, y = pts[:, 0].copy(), pts[:, 1].copy()
-    lib.sim_pista(x.ctypes.data_as(dp), y.ctypes.data_as(dp), len(x), largo)
+    pts, pinta = np.ascontiguousarray(pts), np.ascontiguousarray(pinta)
+    lib.sim_pista(x.ctypes.data_as(dp), y.ctypes.data_as(dp), pinta.ctypes.data_as(C.POINTER(C.c_int)), len(x), largo)
     return lib, largo
 
 

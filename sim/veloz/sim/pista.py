@@ -30,6 +30,88 @@ VERTICES = [
 ]
 
 
+# Pista de la foto, con la perspectiva corregida sobre una lona supuesta de 3.60 x 2.40 m.
+# Cruza sobre sí misma tres veces y tiene dos tramos punteados.
+FOTO = [
+    (0.70, 1.675, 0.15), (3.37, 1.675, 0.30), (3.37, 2.275, 0.30), (1.55, 2.275, 0.13), (1.55, 2.005, 0.13),
+    (2.42, 2.005, 0.12), (2.42, 0.205, 0.13), (3.275, 0.205, 0.12), (3.275, 0.41, 0.10), (3.145, 0.51, 0.085),
+    (3.145, 0.62, 0.085), (3.275, 0.70, 0.085), (3.275, 0.80, 0.085), (3.145, 0.89, 0.085), (3.145, 0.985, 0.08),
+    (3.275, 1.07, 0.10), (3.275, 1.363, 0.12), (1.95, 1.363, 0.12), (1.95, 1.18, 0.10), (1.62, 0.99, 0.10),
+    (1.62, 0.60, 0.10), (1.95, 0.41, 0.10), (1.95, 0.205, 0.12),
+    (0.235, 0.205, 0.0975), (0.235, 0.40, 0.0975), (0.545, 0.40, 0.0975), (0.545, 0.595, 0.0975),
+    (0.235, 0.595, 0.0975), (0.235, 0.79, 0.0975), (0.545, 0.79, 0.0975), (0.545, 0.985, 0.0975),
+    (0.235, 0.985, 0.0975), (0.235, 1.18, 0.0975), (0.53, 1.18, 0.09), (0.53, 1.37, 0.10),
+    (0.83, 1.37, 0.13), (0.83, 0.41, 0.12), (1.27, 0.41, 0.12), (1.27, 1.15, 0.10), (1.61, 1.33, 0.10),
+    (1.61, 1.917, 0.12), (1.275, 1.917, 0.10), (0.715, 2.285, 0.10), (0.53, 2.285, 0.10), (0.225, 2.045, 0.08),
+    (0.225, 1.95, 0.08),
+]
+# (x0, x1, y0, y1): partes sin pintar
+HUECOS_FOTO = ([(2.38, 2.46, a, a + 0.09) for a in (1.03, 0.84, 0.66, 0.48)]
+               + [(a, a + 0.11, 0.165, 0.245) for a in (1.385, 1.125, 0.875, 0.62)])
+def azar(semilla):
+    """Pista al azar en la misma lona: curvas de 10 a 20 cm, a veces un cruce, y tramos punteados."""
+    g = np.random.default_rng(semilla)
+    while True:
+        n = int(g.integers(12, 19))
+        a = np.sort(g.uniform(0, 2 * np.pi, n))
+        f = g.uniform(0.35, 1.0, n)
+        v = np.c_[1.8 + 1.6 * f * np.cos(a), 1.2 + 1.0 * f * np.sin(a)]
+        if g.random() < 0.5:                      # invertir un pedazo hace que la línea se cruce
+            i = int(g.integers(1, n - 5)); v[i:i + 4] = v[i:i + 4][::-1]
+        vs = [(x, y, r) for (x, y), r in zip(v, g.uniform(0.10, 0.20, n))]
+        b = np.roll(v, -1, 0) - v
+        th = np.unwrap(np.arctan2(b[:, 1], b[:, 0]))
+        giro = np.abs((np.diff(np.r_[th[-1], th]) + np.pi) % (2 * np.pi) - np.pi)
+        if giro.max() > np.radians(140) or np.hypot(*b[0]) < 0.6:
+            continue
+        try:
+            pts, kap, L = trazar(vs)
+        except ValueError:
+            continue
+        if separacion(pts, L) < 0.12 or not 7 < L < 20:
+            continue
+        rect = [i for i in range(1, n) if np.hypot(*b[i]) > 1.0]
+        return vs, rect[:2]
+
+
+def separacion(pts, L):
+    """Menor distancia entre tramos que no se cruzan: dos líneas casi paralelas y juntas confunden a cualquiera."""
+    q = pts[::10]; k = len(q); t = np.roll(q, -1, 0) - q; t /= np.hypot(*t.T)[:, None]
+    d = np.hypot(q[:, None, 0] - q[None, :, 0], q[:, None, 1] - q[None, :, 1])
+    i = np.arange(k); l = np.abs(i[:, None] - i[None]); l = np.minimum(l, k - l) * L / k
+    seno = np.abs(t[:, None, 0] * t[None, :, 1] - t[:, None, 1] * t[None, :, 0])
+    return d[(l > 0.45) & (seno < 0.8)].min()
+
+
+def preparar(cual):
+    """'dificil', 'foto' o un número (semilla al azar) -> puntos, pintado, largo."""
+    if cual == "dificil":
+        pts, _, L = trazar(VERTICES); return pts, np.ones(len(pts), np.int32), L
+    if cual == "foto":
+        pts, _, L = trazar(FOTO); return pts, pintado(pts, HUECOS_FOTO), L
+    vs, rect = azar(cual)
+    pts, _, L = trazar(vs); ok = np.ones(len(pts), np.int32)
+    v = np.array([w[:2] for w in vs])
+    for i in rect:                                # cuatro huecos de 9 cm a la mitad de la recta
+        a, c = v[i], v[(i + 1) % len(v)]; l = np.hypot(*(c - a)); t = (c - a) / l
+        s = (pts - a) @ t; lado = np.abs((pts - a) @ np.array([-t[1], t[0]]))
+        for k in range(4):
+            h = l / 2 - 0.33 + 0.19 * k
+            ok[(lado < 0.002) & (s > h - LINEA / 2) & (s < h + 0.09 + LINEA / 2)] = 0
+    return pts, ok, L
+
+
+def pintado(pts, huecos):
+    """1 donde hay línea y 0 en los huecos (recortado para que el borde quede recto)."""
+    ok = np.ones(len(pts), np.int32)
+    m = LINEA / 2
+    for a, b, c, d in huecos:
+        h = b - a > d - c            # tramo horizontal: el hueco se mide en x
+        mx, my = (m, 0) if h else (0, m)
+        ok[(pts[:, 0] > a - mx) & (pts[:, 0] < b + mx) & (pts[:, 1] > c - my) & (pts[:, 1] < d + my)] = 0
+    return ok
+
+
 def trazar(vertices=VERTICES, paso=0.002):
     """Devuelve (puntos cada `paso`, curvatura en cada punto, tramos)."""
     p = np.array([v[:2] for v in vertices], float)
