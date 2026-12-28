@@ -34,7 +34,7 @@ class Robot(C.Structure):
 
 
 class Res(C.Structure):
-    _fields_ = [(c, C.c_double) for c in "tiempo e_max avance v_max".split()] + [("completo", C.c_int), ("patina", C.c_int), ("levanta", C.c_int)]
+    _fields_ = [(c, C.c_double) for c in "tiempo e_max avance v_max".split()] + [("completo", C.c_int), ("patina", C.c_int), ("levanta", C.c_int), ("amp", C.c_double)]
 
 
 def nominal(**cambios):
@@ -70,6 +70,9 @@ CUERPOS = {
     "e20_150": dict(masa=0.207, com=0.0207, altura=0.0118, inercia=0.000639, com_turbina=0.038, loca=0.132, sensor=0.15, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
     "e20_170": dict(masa=0.207, com=0.0217, altura=0.0118, inercia=0.000715, com_turbina=0.038, loca=0.14, sensor=0.17, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
     "e20_190": dict(masa=0.207, com=0.0227, altura=0.0118, inercia=0.000802, com_turbina=0.038, loca=0.14, sensor=0.19, mu=0.9, radio=0.010, empuje=2.16, ancho=0.02, via=0.097),
+    "e40_140": dict(masa=0.221, com=0.0202, altura=0.0118, inercia=0.000674, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    # Medidas reales del modelo 3D con la PCB como chasis (229 g con cables), sensores a 140 mm
+    "veloz": dict(masa=0.229, com=0.0214, altura=0.0123, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
 }
 PAR_ENCODER = 0.0167  # N·m: el HPCB con eje extendido se anuncia con 0.17 kg·cm
 

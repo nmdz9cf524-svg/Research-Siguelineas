@@ -11,12 +11,13 @@ import robot as R
 
 RANGO = dict(kp=(.06, .8), kd=(.003, .06), filtro=(.001, .012), v_recta=(.7, 4.5), v_curva=(.3, 2.2),
              e_freno=(4, 60), t_acel=(.02, .8))
-RANGO_G = dict(ke=(.03, .5), kde=(.001, .08), kw=(.03, 1.5), filtro=(.001, .01), ce=(.02, .4), t_k=(.005, .15), t_h=(.02, .3), v_h=(.7, 2.5), cd=(.0003, .03),
+RANGO_G = dict(ke=(.03, .5), kde=(.001, .08), kw=(.03, 1.5), filtro=(.001, .01), ce=(.02, 2), t_k=(.005, .15), t_h=(.02, .3), v_h=(.7, 2.5), cd=(.0003, .08),
                a_lat=(7, 30), a_acel=(4, 40), a_freno=(8, 60), v_max=(1.3, 3.4), kv=(.5, 10))
 MODO = int(os.environ.get("MODO", 0))
 if MODO == 3:
     RANGO = RANGO_G
 FIJO = dict(ke=.1, kde=.01, kw=.1, ce=.1, t_k=.03, t_h=.1, cd=.001, v_h=1.2, kp=0, kd=0, v_recta=1, v_curva=1, e_freno=10, t_acel=.3, turbina=1.0, a_lat=1, a_acel=1, a_freno=1, v_max=1, kv=1, adelanto=0, giro=0, ad_giro=0)
+FINO = bool(os.environ.get('FINO'))   # ajuste final: pasos cortos y más vueltas en mal día
 ENTRENA = ["foto", "dificil", 1, 3] if MODO == 3 else ["foto", "dificil", 1, 2, 3, 4]
 NOMBRES = list(RANGO)
 
@@ -43,12 +44,12 @@ def main(cuerpo, semilla):
 
     if os.environ.get('INICIO'):
         a = json.load(open(os.environ['INICIO']))
-        media, desv = np.clip(np.log([a.get(k) or FIJO.get(k) or 1 for k in NOMBRES]), lo, hi), (hi - lo) / 5
+        media, desv = np.clip(np.log([a.get(k) or FIJO.get(k) or 1 for k in NOMBRES]), lo, hi), (hi - lo) / (14 if FINO else 5)
     for k in range(int(os.environ.get("RONDAS", 22))):
         z = np.clip(media + desv * g.standard_normal((28, len(NOMBRES))), lo, hi)
         z[0] = media
-        casos = [(R.variado(1000 * k + i, par, cuerpo), 50 * k + i + 1) for i in range(2)]
-        casos += [(R.duro(1000 * k + 9 + i, par, cuerpo), 50 * k + 9 + i) for i in range(3)]
+        casos = [(R.variado(1000 * k + i, par, cuerpo), 50 * k + i + 1) for i in range(1 if FINO else 2)]
+        casos += [(R.duro(1000 * k + 9 + i, par, cuerpo), 50 * k + 9 + i) for i in range(6 if FINO else 3)]
         c = np.array(list(ex.map(lambda v: nota(dict(FIJO, **dict(zip(NOMBRES, np.exp(v)))), casos), z)))
         o = np.argsort(c)[:8]
         media = .3 * media + .7 * z[o].mean(0)

@@ -48,7 +48,7 @@ void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
     r->modo = modo;
     r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->hueco = r->k_med = r->d_acum = r->g_acum = 0;
     r->base = p->v_curva;
-    r->giro = r->v = r->w_ref = r->k_freno = r->k_guia = r->v_meta = r->t_ciego = 0;
+    r->giro = r->v = r->w_ref = r->k_freno = r->k_guia = r->v_meta = r->t_ciego = r->tras_cruce = 0;
     r->lado = r->detenido = r->en_curva = 0;
 }
 
@@ -130,6 +130,16 @@ sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, floa
         if (w < 0.3f) continue;
         mom /= w;
         if (fabsf(mom - r->e) < mejor) { mejor = fabsf(mom - r->e); nuevo = mom; ancha = w * PASO_MM > ANCHO_CRUCE; }
+    }
+    /* Cruce dentro de un tramo punteado: la única línea a la vista puede ser la otra. Durante
+     * 10 cm solo se acepta la que siga cerca de donde iba la nuestra. */
+    if (r->modo == SL_GIRO) {
+        if (ancha && r->t_ciego > 0) r->tras_cruce = 0.1f;
+        else if (r->tras_cruce > 0) {
+            float x = 0.1f - r->tras_cruce;
+            r->tras_cruce -= r->v * dt;
+            if (mejor < 1e8f && mejor > 6 + x * x / 0.35f * 1000) mejor = 1e9f;
+        }
     }
     if (mejor < 1e8f && !ancha) {
         r->e = nuevo;

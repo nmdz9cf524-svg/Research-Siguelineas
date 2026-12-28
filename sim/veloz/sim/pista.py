@@ -197,3 +197,22 @@ if __name__ == "__main__":
     np.savetxt(f"{AQUI}/pistas/pista_dificil.csv", np.c_[pts, kap], fmt="%.5f", delimiter=",",
                header="x_m,y_m,curvatura_1_m", comments="")
     svg(pts, f"{AQUI}/pistas/pista_dificil.svg")
+
+
+def con_trampa(semilla):
+    """True si un punteado queda a menos de 10 cm de una curva o lo cruza otra línea (muchos reglamentos lo prohíben)."""
+    vs, rect = azar(semilla)
+    pts, kap, L = trazar(vs)
+    ok = preparar(semilla)[1]
+    n = len(pts); paso = L / n; m = int(round(0.10 / paso)); malo = np.flatnonzero(ok == 0)
+    if not len(malo):
+        return False
+    zona = np.zeros(n, bool)
+    for i in malo:
+        zona[np.arange(i - m, i + m + 1) % n] = True
+    if (np.abs(np.asarray(kap))[zona] > 0.01).any():
+        return True
+    z = np.flatnonzero(zona)[::5]; q = np.arange(0, n, 5)
+    d = np.hypot(pts[z, None, 0] - pts[None, q, 0], pts[z, None, 1] - pts[None, q, 1])
+    lej = np.abs(z[:, None] - q[None]); lej = np.minimum(lej, n - lej) * paso
+    return bool((d[lej > 0.4] < 0.06).any())

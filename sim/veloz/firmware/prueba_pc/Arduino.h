@@ -1,0 +1,41 @@
+/* Tarjeta de mentira para compilar y probar blackpill.ino en una PC. */
+#pragma once
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <deque>
+enum { PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA8, PA9, PA10, PB0, PB1, PB6, PB7, PB8, PB9, PB10, PB12, PB13, PB14, PB15, N_PINES };
+enum { LOW, HIGH, OUTPUT, INPUT_PULLUP };
+struct Mundo {
+  uint64_t us = 0, us_k = 0, us_perro = 0, suelta = 0;
+  int pwm[N_PINES] = {0}, dig[N_PINES] = {0}, esc = 0;
+  float volt = 8.0f, az = 1.0f, gz = 0.5f, negro[8] = {0};
+  bool boton = false, imu = true, latir = true, mover = false;
+  std::deque<int> rx;
+  void avanza(uint64_t d);
+};
+extern Mundo M;
+inline uint32_t micros() { M.avanza(20); return (uint32_t)M.us; }
+inline uint32_t millis() { M.avanza(20); return (uint32_t)(M.us / 1000); }
+inline void delay(int ms) { M.avanza(ms * 1000ull); }
+inline void pinMode(int, int) {}
+inline void digitalWrite(int p, int v) { M.dig[p] = v; }
+inline int digitalRead(int p) { M.avanza(5); return p == PB10 ? !M.boton : M.dig[p]; }
+inline void analogWrite(int p, int v) { M.pwm[p] = v; }
+inline void analogReadResolution(int) {}
+inline void analogWriteFrequency(int) {}
+inline void analogWriteResolution(int) {}
+inline int analogRead(int p) {
+  M.avanza(4);
+  if (p == PB1) return (int)(M.volt / 3 / 3.3f * 4095);
+  float x = M.mover ? (float)((M.us / 100000 + p) % 2) : M.negro[p];
+  return 600 + (int)(2800 * x);
+}
+struct Serie {
+  void setTx(int) {} void setRx(int) {} void begin(int) {}
+  int available() { return (int)M.rx.size(); }
+  int read() { int c = M.rx.front(); M.rx.pop_front(); return c; }
+  void println(const char *s) { printf("   robot dice: %s\n", s); }
+};
+extern Serie Serial1;

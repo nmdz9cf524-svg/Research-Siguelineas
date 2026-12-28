@@ -15,7 +15,7 @@ typedef struct {
     double masa, inercia, com, loca, sensor, mu, mu_loca, empuje, com_turbina, altura;
     double par, ruido, desajuste, volt, radio, ancho, via, encoder; /* par de arranque por rueda a 6 V */
 } sim_robot;
-typedef struct { double tiempo, e_max, avance, v_max; int completo, patina, levanta; } sim_res; /* levanta: ms seguidos con la nariz sin apoyo */
+typedef struct { double tiempo, e_max, avance, v_max; int completo, patina, levanta; double amp; } sim_res; /* levanta: ms seguidos con la nariz sin apoyo */
 
 static float *DIST; static int NX, NY; static double X0, Y0; static const double G = 0.001;
 static double *PX, *PY; static int NP; static double LARGO;
@@ -61,7 +61,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
     double u = 0, v = 0, w = 0, ol = 0, or_ = 0, al = 0, ar = 0, ax = 0, fan = 0;
     double av = 0, dl = 0, dr = 0; float adc[SL_SENSORES], ant[SL_SENSORES]; sl_salida z = {0, 0, 0};
     double gl = 1 + m->desajuste * azar(&s), gr = 1 + m->desajuste * azar(&s), gan[SL_SENSORES];
-    sim_res q = {0, 0, 0, 0, 0, 0, 0}; int pat = 0; double aire = 0;
+    sim_res q = {0}; double i2 = 0; int pat = 0; double aire = 0;
     double gir = 0, gesc = 1 + 0.02 * azar(&s), gsesgo = 0.02 * azar(&s); int ENCODER = c->modo != SL_GIRO || m->encoder > 0.5;
     for (i = 0; i < SL_SENSORES; i++) { gan[i] = 1 + 0.1 * azar(&s); ant[i] = 0; }
     for (paso = 0; paso * DT < limite; paso++) {
@@ -99,6 +99,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             nl -= dn; nr += dn; if (nl < 0) nl = 0; if (nr < 0) nr = 0;
             double lim = m->volt, vl = fmax(-lim, fmin(lim, z.v_izq)), vr = fmax(-lim, fmin(lim, z.v_der));
             double tl = gl * m->par * (vl / 6 - ol / 314.16), tr = gr * m->par * (vr / 6 - or_ / 314.16);
+            { double il = 1.5 * (vl / 6 - ol / 314.16), ir = 1.5 * (vr / 6 - or_ / 314.16); i2 += fmax(il * il, ir * ir); }
             double lat = v - w * m->com; /* velocidad lateral en el eje */
             /* Cada llanta se parte en 3 franjas a lo largo: al girar, las de los extremos
              * patinan aunque el centro ruede limpio. El deslizamiento tolerado crece con la velocidad. */
@@ -124,6 +125,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
         }
     }
     q.tiempo = paso * DT; q.avance = av / LARGO; q.patina = pat * 100 / (paso + 1);
+    q.amp = sqrt(i2 / (paso + 1));                 /* A eficaces del motor más cargado (1.5 A trabado a 6 V) */
     if (usadas) *usadas = fila;
     return q;
 }

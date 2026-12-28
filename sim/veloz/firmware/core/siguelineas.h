@@ -36,7 +36,7 @@ typedef struct {
     float kw;        /* V por rad/s de error de giro */
     float ce;        /* 1/m de curva supuesta por mm de error, para frenar a tiempo */
     float t_k;       /* s que se recuerda la curva recién pasada antes de acelerar */
-    float t_h;       /* s en que un hueco pasa de seguir la curva a ir derecho */
+    float t_h;       /* s: en un hueco, qué tan rápido se endereza */
     float cd;        /* igual que ce, por mm/s: la línea que se mueve rápido anuncia curva */
     float v_h;       /* m/s en tramos punteados */
 } sl_param;
@@ -54,7 +54,7 @@ typedef struct {
     float k_med;              /* curvatura medida, filtrada (1/m) */
     int en_curva;
     float giro;               /* rad/s, positivo a la derecha: escribirlo antes de cada sl_paso */
-    float v, w_ref, k_freno, k_guia, v_meta, t_ciego;
+    float v, w_ref, k_freno, k_guia, v_meta, t_ciego, tras_cruce;
     float curva[SL_MAPA];     /* curvatura de la vuelta aprendida (1/m) */
     float veloc[SL_MAPA];     /* velocidad planeada (m/s) */
 } sl_robot;
