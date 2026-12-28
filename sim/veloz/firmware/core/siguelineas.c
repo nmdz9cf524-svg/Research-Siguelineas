@@ -1,0 +1,160 @@
+#include "siguelineas.h"
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifndef PASO_MM
+#define PASO_MM 9.525f       /* separación entre sensores del QTR-8A */
+#endif
+#ifndef E_LIBRE
+#define E_LIBRE 14.0f        /* mm de error desde los que se suelta velocidad */
+#endif
+#define CENTRO ((SL_SENSORES - 1) * 0.5f)
+#define UMBRAL 0.15f         /* menos que esto es ruido */
+#define V_MOTOR 6.0f         /* tope de los micromotores */
+#ifndef VIA
+#define VIA 0.080f           /* m entre llantas */
+#endif
+#ifndef V_POR_MS
+#define V_POR_MS 1.194f      /* V por m/s: 6 V a 3000 rpm con llanta de 32 mm */
+#endif
+#define K_MAX 12.0f          /* 1/m: un poco más que la curva mínima de 10 cm */
+#define T_SUAVE 0.25f        /* s de rampa al arrancar */
+#define T_NEGRO 0.10f        /* s con todo negro antes de detenerse */
+#define T_PERDIDA 0.15f      /* s sin línea antes de detenerse */
+
+static float lim(float x, float a, float b) { return x < a ? a : (x > b ? b : x); }
+
+void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
+    if (modo != SL_MEMORIA) {
+        memset(r->curva, 0, sizeof r->curva);
+        r->casillas = 0;
+    }
+    r->p = *p;
+    r->modo = modo;
+    r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->k_med = r->d_acum = r->g_acum = 0;
+    r->base = p->v_curva;
+    r->lado = r->detenido = r->en_curva = 0;
+}
+
+void sl_planear(sl_robot *r, const sl_param *p) {
+    int n = r->casillas, i;
+    float a1 = n ? r->curva[0] : 0, a2 = a1;   /* originales de las dos casillas previas */
+    for (i = 0; i < n; i++) {
+        float x = r->curva[i];
+        float s1 = r->curva[i + 1 < n ? i + 1 : n - 1], s2 = r->curva[i + 2 < n ? i + 2 : n - 1];
+        float k = (a2 + a1 + x + s1 + s2) / 5;   /* suaviza el ruido de los encoders */
+        float v = sqrtf(p->a_lat / (fabsf(k) > 0.01f ? fabsf(k) : 0.01f));
+        a2 = a1; a1 = x;
+        r->curva[i] = k;
+        r->veloc[i] = v > p->v_max ? p->v_max : v;
+    }
+    /* Hacia atrás: frenar a tiempo. Hacia adelante: no pedir más de lo que acelera. */
+    for (i = n - 2; i >= 0; i--) {
+        float v = sqrtf(r->veloc[i + 1] * r->veloc[i + 1] + 2 * p->a_freno * SL_CASILLA);
+        if (r->veloc[i] > v) r->veloc[i] = v;
+    }
+    for (i = 1; i < n; i++) {
+        float v = sqrtf(r->veloc[i - 1] * r->veloc[i - 1] + 2 * p->a_acel * SL_CASILLA);
+        if (r->veloc[i] > v) r->veloc[i] = v;
+    }
+}
+
+/* Una casilla a la vez: giro acumulado entre distancia acumulada. Dividir muestra por
+ * muestra daría curvaturas absurdas cuando una llanta patina y casi no hay avance. */
+static void aprender(sl_robot *r, float d, float giro) {
+    int c = (int)(r->s / SL_CASILLA);
+    r->d_acum += d;
+    r->g_acum += giro;
+    if (c <= r->casillas || r->d_acum < 0.5f * SL_CASILLA) return;
+    float k = lim(r->g_acum / VIA / r->d_acum, -K_MAX, K_MAX);
+    while (r->casillas < c && r->casillas < SL_MAPA) r->curva[r->casillas++] = k;
+    r->d_acum = r->g_acum = 0;
+}
+
+static int casilla(const sl_robot *r, float s) {
+    int c = (int)(s / SL_CASILLA);
+    return c < 0 ? 0 : (c < r->casillas ? c : r->casillas - 1);
+}
+
+/* Las llantas patinan y la distancia se va corriendo. Al entrar a cada curva se busca
+ * la entrada más cercana en el mapa (a menos de 8 cm) y se corrige la mitad. */
+static void sincronizar(sl_robot *r) {
+    int antes = r->en_curva, i, c, mejor = 99;
+    float sg = r->k_med > 0 ? 1.0f : -1.0f;
+    float recta = r->s - r->s_curva;   /* lo recorrido desde la última curva */
+    if (fabsf(r->k_med) > 4.0f) r->en_curva = 1;
+    if (fabsf(r->k_med) < 2.0f) r->en_curva = 0;
+    if (r->en_curva) r->s_curva = r->s;
+    /* Entre curvas pegadas la entrada no es clara: solo se corrige tras una recta */
+    if (antes || !r->en_curva || recta < 0.10f) return;
+    c = casilla(r, r->s);
+    for (i = -8; i <= 8; i++) {
+        int j = c + i;
+        if (j < 1 || j >= r->casillas) continue;
+        if (sg * r->curva[j - 1] < 4.0f && sg * r->curva[j] >= 4.0f && abs(i) < abs(mejor)) mejor = i;
+    }
+    if (mejor != 99) {
+        r->s += 0.5f * (float)mejor * SL_CASILLA;
+        r->s_curva = r->s;
+    }
+}
+
+sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, float d_der, float dt) {
+    const sl_param *p = &r->p;
+    sl_salida u = {0, 0, 0};
+    float suma = 0, mom = 0, dif, base, previo = 0, d = 0.5f * (d_izq + d_der);
+    int i;
+
+    for (i = 0; i < SL_SENSORES; i++) {
+        float x = linea[i] > UMBRAL ? linea[i] : 0;
+        suma += x;
+        mom += x * ((float)i - CENTRO) * PASO_MM;
+    }
+    if (suma > 0.3f) {
+        r->e = mom / suma;
+        r->lado = r->e > 0 ? 1 : -1;
+        r->t_perdida = 0;
+    } else {
+        r->e = (CENTRO * PASO_MM + 5) * (float)r->lado;   /* recordar por dónde se fue */
+        r->t_perdida += dt;
+        if (r->t_perdida > T_PERDIDA) r->detenido = 1;
+    }
+    /* Levantado o fuera de la pista, el QTR-8A lee todo negro. Una línea cruzada a 0.5 m/s
+     * o más dura menos de 60 ms, así que no dispara este paro. */
+    r->t_negro = suma > 0.75f * SL_SENSORES ? r->t_negro + dt : 0;
+    if (r->t_negro > T_NEGRO) r->detenido = 1;
+    if (r->detenido) return u;
+
+    r->de += (dt / (p->filtro + dt)) * ((r->e - r->e_ant) / dt - r->de);
+    r->e_ant = r->e;
+    r->t += dt;
+    r->s += d;
+
+    if (r->modo == SL_MEMORIA && r->casillas > 1) {
+        float v, k;
+        if (d > 1e-5f) r->k_med += dt / (0.015f + dt) * ((d_izq - d_der) / VIA / d - r->k_med);
+        sincronizar(r);
+        v = r->veloc[casilla(r, r->s + p->adelanto)];
+        /* Si se va alejando de la línea, soltar velocidad antes de perderla */
+        v *= 1 - 0.5f * lim((fabsf(r->e) - E_LIBRE) / 14.0f, 0, 1);
+        k = r->curva[casilla(r, r->s + p->ad_giro)];
+        previo = p->giro * V_POR_MS * v * k * VIA / 2;
+        base = v * V_POR_MS + p->kv * (v - d / dt);
+    } else {
+        float f = lim(fabsf(r->e) / p->e_freno, 0, 1);
+        float meta = p->v_recta + (p->v_curva - p->v_recta) * f;
+        float sube = (p->v_recta - p->v_curva) * dt / p->t_acel;
+        r->base = meta > r->base + sube ? r->base + sube : meta;
+        base = r->base * lim(r->t / T_SUAVE, 0, 1);
+        if (r->modo == SL_APRENDER) aprender(r, d, d_izq - d_der);
+    }
+    dif = p->kp * r->e + p->kd * r->de + previo;
+    /* Si se satura, primero se conserva el giro y se sacrifica velocidad */
+    dif = lim(dif, -V_MOTOR, V_MOTOR);
+    base = lim(base, -V_MOTOR + fabsf(dif), V_MOTOR - fabsf(dif));
+    u.v_izq = base + dif;
+    u.v_der = base - dif;
+    u.turbina = p->turbina * lim(r->t / T_SUAVE, 0, 1);
+    return u;
+}

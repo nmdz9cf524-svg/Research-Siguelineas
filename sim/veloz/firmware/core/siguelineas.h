@@ -1,0 +1,58 @@
+/* Control del robot siguelíneas CUCEI. C99, sin memoria dinámica ni dependencias
+ * del microcontrolador: el mismo archivo corre en el simulador y en el robot. */
+#ifndef SIGUELINEAS_H
+#define SIGUELINEAS_H
+#include <stdint.h>
+
+#ifndef SL_SENSORES
+#define SL_SENSORES 8
+#endif
+#define SL_MAPA 3000      /* casillas del mapa */
+#define SL_CASILLA 0.01f  /* metros por casilla: hasta 30 m de pista */
+
+typedef enum { SL_REACTIVO = 0, SL_APRENDER = 1, SL_MEMORIA = 2 } sl_modo;
+
+typedef struct {
+    float kp;        /* V por mm de error */
+    float kd;        /* V por (mm/s) */
+    float filtro;    /* s, filtro de la derivada */
+    float v_recta;   /* V base en recta (motores de 6 V) */
+    float v_curva;   /* V base mínima en curva */
+    float e_freno;   /* mm de error con los que ya se usa v_curva */
+    float t_acel;    /* s, para recuperar de v_curva a v_recta */
+    float turbina;   /* 0..1 */
+    /* Solo modo MEMORIA (necesita encoders) */
+    float a_lat;     /* m/s2 permitidos en curva */
+    float a_acel;    /* m/s2 */
+    float a_freno;   /* m/s2 */
+    float v_max;     /* m/s */
+    float kv;        /* V por m/s de error de velocidad */
+    float adelanto;  /* m: cuánto antes se aplica el perfil */
+    float giro;      /* 0..1.5: cuánto del giro se toma del mapa */
+    float ad_giro;   /* m: adelanto del giro */
+} sl_param;
+
+typedef struct {
+    float v_izq, v_der; /* V a cada motor, -6..6 */
+    float turbina;      /* 0..1 */
+} sl_salida;
+
+typedef struct {
+    sl_param p;
+    sl_modo modo;
+    float e, e_ant, de, base, t, t_perdida, t_negro, s, s_curva, d_acum, g_acum;
+    int lado, detenido, casillas;
+    float k_med;              /* curvatura medida, filtrada (1/m) */
+    int en_curva;
+    float curva[SL_MAPA];     /* curvatura de la vuelta aprendida (1/m) */
+    float veloc[SL_MAPA];     /* velocidad planeada (m/s) */
+} sl_robot;
+
+void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo);
+/* Tras una vuelta en SL_APRENDER, convierte la curvatura en perfil de velocidad. */
+void sl_planear(sl_robot *r, const sl_param *p);
+/* Llamar cada dt segundos. linea[]: 0 = blanco, 1 = negro, ya calibrado, de izquierda
+ * a derecha. d_izq y d_der: metros que avanzó cada rueda desde la última llamada
+ * (pasar 0 si no hay encoders; el modo REACTIVO no los usa). */
+sl_salida sl_paso(sl_robot *r, const float linea[SL_SENSORES], float d_izq, float d_der, float dt);
+#endif

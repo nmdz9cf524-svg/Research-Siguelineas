@@ -16,6 +16,8 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`hardware/lista_de_materiales.md`](hardware/lista_de_materiales.md) | Lista de compra del robot base de costo medio: precios en MXN, tiendas en México y en Guadalajara. Modelo 3D: <https://claude.ai/artifact/7EKM1aWkgjehCQt2ZTeNP1> (privado). |
 | [`hardware/modelo_3d/`](hardware/modelo_3d/) | Modelo exportado del robot base: STEP, STL y 3MF, con lo que falta medir y los riesgos. |
 | [`hardware/comparacion_turbina.md`](hardware/comparacion_turbina.md) | Turbina al centro contra turbina en la cola: resultados y recomendación. |
+| [`hardware/lista_robot_veloz.md`](hardware/lista_robot_veloz.md) | Lista de compra en línea del robot veloz, con costo y datos del silicón P-53. |
+| [`hardware/modelo_3d_veloz/`](hardware/modelo_3d_veloz/) | Modelo 3D del robot veloz y lo que falta corregir antes de armarlo. |
 | [`sim/`](sim/) | Pista difícil de 24 m, simulador, prueba con 1000 robots y resultados. |
 | [`firmware/`](firmware/) | Control del robot (C) y programa para la Black Pill, sin probar en hardware. |
 
