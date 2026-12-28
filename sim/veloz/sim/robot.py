@@ -22,7 +22,7 @@ ALTURA = float((_m[:, 0] * _m[:, 2]).sum() / _m[:, 0].sum() / 1000)
 # Inercia: masas puntuales más el chasis como placa de 193 x 100 mm
 INERCIA = float((_m[:, 0] * (_m[:, 1] / 1000 - COM) ** 2).sum() / 1000 + 0.1045 * (0.193**2 + 0.1**2) / 12 + 0.02 * 0.026**2)
 
-CAMPOS = "kp kd filtro v_recta v_curva e_freno t_acel turbina a_lat a_acel a_freno v_max kv adelanto giro ad_giro ke kde kw ce t_k t_h cd v_h kg kq ka t_g wg vg vb vf".split()
+CAMPOS = "kp kd filtro v_recta v_curva e_freno t_acel turbina a_lat a_acel a_freno v_max kv adelanto giro ad_giro ke kde kw ce t_k t_h cd v_h kg kq ka t_g wg vg vb v_r d_r g_r e_r rp vb2 vg2 vf".split()
 
 
 class Param(C.Structure):
@@ -73,6 +73,10 @@ CUERPOS = {
     "e40_140": dict(masa=0.221, com=0.0202, altura=0.0118, inercia=0.000674, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
     # Medidas reales del modelo 3D con la PCB como chasis (229 g con cables), sensores a 140 mm
     "veloz": dict(masa=0.229, com=0.0214, altura=0.0123, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    # Motores Silverback 5:1 (29 g c/u) y una LiPo 3S chica solo para ellos; la turbina sigue con la 2S de 7.4 V.
+    # Masa e inercia estimadas a partir de "veloz": faltan el largo del motor y el modelo 3D. sb74: lo mismo a 7.4 V, sin la 3S.
+    "sb": dict(masa=0.293, com=0.0165, altura=0.0125, inercia=0.00090, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
+    "sb74": dict(masa=0.268, com=0.0185, altura=0.0125, inercia=0.00085, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
 }
 PAR_ENCODER = 0.0167  # N·m: el HPCB con eje extendido se anuncia con 0.17 kg·cm
 

@@ -9,11 +9,17 @@
 #ifndef PASO_S
 #define PASO_S 0.009525
 #endif
+#ifndef W0_6V
+#define W0_6V 314.16   /* rad/s en vacío a 6 V (3000 rpm) */
+#endif
+#ifndef I0_6V
+#define I0_6V 1.5      /* A trabado a 6 V */
+#endif
 #ifndef SALIDA
 #define SALIDA 0.045
 #endif
-#ifndef SALIDA_FIG
-#define SALIDA_FIG 0.14   /* sobre una figura el sensor se asoma adentro mientras el robot frena y gira */
+#ifndef CUERPO_FUERA
+#define CUERPO_FUERA 0.06
 #endif
 typedef struct {
     double masa, inercia, com, loca, sensor, mu, mu_loca, empuje, com_turbina, altura;
@@ -119,7 +125,11 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
                 t[0] = x - m->com * cos(th); t[1] = y - m->com * sin(th); t[2] = th; t[3] = u; t[4] = mej; t[5] = z.turbina;
             }
             if (ci >= NP) { q.completo = 1; break; }
-            if (mej > (QX && hypot(PX[((ci % NP) + NP) % NP] - QX[((ci % NP) + NP) % NP], PY[((ci % NP) + NP) % NP] - QY[((ci % NP) + NP) % NP]) > 1e-3 ? SALIDA_FIG : SALIDA) || c->detenido) { q.motivo = c->detenido ? 2 : 1; break; } /* se salió */
+            /* Se salió: ninguna parte del cuerpo (de los sensores al eje) está sobre el camino, o el sensor se fue muy lejos */
+            { double cu = mej; int l; for (l = 0; l < 2; l++) { double f = l ? m->com : 0.5 * (m->com - (m->sensor - m->com)), bx = x - f * cos(th), by = y - f * sin(th);
+                for (k = -60; k <= 60; k += 3) { int j = ((ci + k) % NP + NP) % NP; cu = fmin(cu, hypot(bx - PX[j], by - PY[j])); if (QX) cu = fmin(cu, hypot(bx - QX[j], by - QY[j])); } }
+              if (cu > CUERPO_FUERA) c->detenido = 1; }
+            if (mej > SALIDA || c->detenido) { q.motivo = c->detenido ? 2 : 1; break; } /* se salió */
             { static const double RET = 0.003; gir += 0.001 / (RET + 0.001) * (-w * gesc + gsesgo + 0.03 * azar(&s) - gir); }
             c->giro = (float)gir; if (!ENCODER) dl = dr = 0;
             z = sl_paso(c, paso ? ant : adc, (float)dl, (float)dr, 0.001f); /* 1 ms de retraso */
@@ -140,8 +150,8 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             dn = m->masa * u * w * m->altura / VIA_R; /* carga hacia la llanta de afuera */
             nl -= dn; nr += dn; if (nl < 0) nl = 0; if (nr < 0) nr = 0;
             double lim = m->volt, vl = fmax(-lim, fmin(lim, z.v_izq)), vr = fmax(-lim, fmin(lim, z.v_der));
-            double tl = gl * m->par * (vl / 6 - ol / 314.16), tr = gr * m->par * (vr / 6 - or_ / 314.16);
-            { double il = 1.5 * (vl / 6 - ol / 314.16), ir = 1.5 * (vr / 6 - or_ / 314.16); i2 += fmax(il * il, ir * ir); }
+            double tl = gl * m->par * (vl / 6 - ol / W0_6V), tr = gr * m->par * (vr / 6 - or_ / W0_6V);
+            { double il = I0_6V * (vl / 6 - ol / W0_6V), ir = I0_6V * (vr / 6 - or_ / W0_6V); i2 += fmax(il * il, ir * ir); }
             double lat = v - w * m->com; /* velocidad lateral en el eje */
             /* Cada llanta se parte en 3 franjas a lo largo: al girar, las de los extremos
              * patinan aunque el centro ruede limpio. El deslizamiento tolerado crece con la velocidad. */

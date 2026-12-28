@@ -2,7 +2,7 @@
 
 **Todo esto es simulación. El robot no se ha construido.**
 
-> **En proceso: figuras sobre la pista y más velocidad.** El programa actual rodea círculos y rombos casi siempre, el cuadrado en 31 de 48 vueltas, y todavía falla con triángulos y hexágonos. **5 pruebas de `firmware/prueba_pc` fallan: no cargarlo en la tarjeta.** La última versión completa es el commit `ba5016b`; la tabla de abajo es de esa versión.
+> **En proceso: figuras sobre la pista y más velocidad.** El programa rodea círculos, rombos, triángulos y hexágonos solo una parte de las veces, y el turbo de recta está apagado porque todavía se sale. Pasa las pruebas de `firmware/prueba_pc`, pero **no cargarlo en la tarjeta**: la última versión validada es el commit `ba5016b`, y la tabla de abajo es de esa versión.
 
 ## Versión actual: 8 sensores y giroscopio
 
