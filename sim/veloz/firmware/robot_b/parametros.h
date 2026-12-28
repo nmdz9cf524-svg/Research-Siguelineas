@@ -9,6 +9,7 @@
 #define V_MOTOR 11.1f
 #define T_MOTOR 0.281f
 #define A_AGARRE 23.0f
+#define X_ADEL -0.01f
 #define V_LLENA 12.6f
 #define V_ARRANQUE 11.1f
 #define V_MINIMO 10.2f
