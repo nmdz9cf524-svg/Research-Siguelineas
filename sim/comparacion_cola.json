@@ -25,5 +25,59 @@
    "kd": 0.022477145455265208,
    "filtro": 0.004393289139148774
   }
+ },
+ "turbina50": {
+  "margen": 0.78,
+  "terminan": 1000,
+  "sin_falla": 1000,
+  "promedio_s": 38.61,
+  "peor_s": 43.35,
+  "error_max_mm": 30.0,
+  "levanta_max_ms": 0,
+  "parametros": {
+   "a_lat": 1,
+   "a_acel": 1,
+   "a_freno": 1,
+   "v_max": 1,
+   "kv": 1,
+   "adelanto": 0,
+   "giro": 0,
+   "ad_giro": 0,
+   "v_recta": 0.7976694001751025,
+   "v_curva": 0.3909273921045161,
+   "e_freno": 8.181159543570116,
+   "t_acel": 0.03336006583627797,
+   "turbina": 0.5,
+   "kp": 0.4109797899014874,
+   "kd": 0.015188975301919433,
+   "filtro": 0.0016817303320300595
+  }
+ },
+ "turbina100": {
+  "margen": 0.7,
+  "terminan": 1000,
+  "sin_falla": 999,
+  "promedio_s": 30.58,
+  "peor_s": 31.23,
+  "error_max_mm": 35.5,
+  "levanta_max_ms": 0,
+  "parametros": {
+   "a_lat": 1,
+   "a_acel": 1,
+   "a_freno": 1,
+   "v_max": 1,
+   "kv": 1,
+   "adelanto": 0,
+   "giro": 0,
+   "ad_giro": 0,
+   "v_recta": 0.8774263386163066,
+   "v_curva": 0.40329084139025584,
+   "e_freno": 11.86625766997205,
+   "t_acel": 0.045340325878933586,
+   "turbina": 1.0,
+   "kp": 0.3869932474358148,
+   "kd": 0.010793066354106423,
+   "filtro": 0.0020586205023850478
+  }
  }
 }
