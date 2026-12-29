@@ -30,5 +30,5 @@ La red de la sesión de investigación bloqueó varios sitios oficiales (robotch
 
 1. Validar los datos marcados como "a verificar", sobre todo el reglamento de MECAMEX y el de Robochallenge Rumania.
 2. Redactar el borrador del reglamento CUCEI, partiendo de Open RoboSports (CC BY-SA) y OSHWDem (CC BY 4.0).
-3. Armar y medir el robot A; después decidir si se arma el B.
+3. Armar primero el robot B: en la simulación termina más vueltas, es más rápido y cuesta casi lo mismo que el A. Antes, medir la succión de su turbina.
 4. Crear el repositorio público para alumnos con la estructura propuesta en el reporte (hardware / firmware / sim / docs / track / timing).

@@ -1,0 +1,25 @@
+Robot a, 29 de diciembre de 2026. Simulación.
+Columnas: distancia de salida (m), robot, prueba, nor = día normal / mal = mal día, vueltas terminadas, tiempo promedio.
+todo = figuras que se rodean y que estorban, tramos blancos, punteadas y cruces: 500 pistas que no se usaron para afinar, 4 vueltas en cada una.
+
+0.20 a todo                        mal 806/1000 22.98s
+0.20 a todo                        nor 798/1000 21.63s
+0.20 a TOTAL 1604 / 2000 22.31s
+0.20 a foto                        mal 248/250 19.98s
+0.20 a foto                        nor 250/250 18.80s
+0.20 a TOTAL 498 / 500 19.39s
+0.20 a dificil                     mal 250/250 21.16s
+0.20 a dificil                     nor 250/250 19.04s
+0.20 a TOTAL 500 / 500 20.10s
+0.20 a azar                        mal 68/80 6.71s
+0.20 a azar                        nor 66/80 6.27s
+0.20 a TOTAL 134 / 160 6.49s
+0.15 a todo                        mal 132/200 22.84s
+0.15 a todo                        nor 128/200 21.46s
+0.15 a TOTAL 260 / 400 22.16s
+
+Con menos o más succión (todo, pistas 1700 a 1739, 160 vueltas por caso):
+a succion x1 TOTAL 128 / 160 22.32s
+a succion x.7 TOTAL 122 / 160 22.36s
+a succion x.5 TOTAL 108 / 160 22.67s
+a succion x1.3 TOTAL 124 / 160 22.24s

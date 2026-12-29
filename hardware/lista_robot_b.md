@@ -17,6 +17,10 @@ Modelo 3D y pendientes: [`modelo_3d_robot_b/`](modelo_3d_robot_b/). **Leer los p
 
 **Total aproximado, sin envíos ni PCB: $5,629–5,798.**
 
+## Por qué conviene más que el A
+
+En la pista más complicada, en simulación, termina 1732 de 2000 vueltas en 18.3 s; el A, 1604 en 22.3 s. Con la alarma sumada en los dos, el B cuesta unos $50 menos. Aun con solo 220 g reales de succión sigue siendo más rápido (20.0 s), aunque termina menos vueltas. [Resultados completos](../sim/veloz/README.md).
+
 ## Antes de comprar
 
 - **Los 500 g de succión no están comprobados.** La tienda anuncia 220 g de **empuje** para esta turbina. La succión con faldón es otra cosa (presión por área), pero hay que medirla antes de contar con ella.

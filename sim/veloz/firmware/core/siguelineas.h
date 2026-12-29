@@ -84,9 +84,10 @@ typedef struct {
     int en_curva;
     float giro;               /* rad/s, positivo a la derecha: escribirlo antes de cada sl_paso */
     float corriente[2], u_ant[2], u_fil[2], bat, f_du, f_q, c_sal, t_blanco, abierto, agarre; int mide_i; float acel, acel_y, giro_a, dgiro, f_ax, f_dv, v_lat, d_llena, c_ex; int mide_a; /* m/s2 hacia adelante, del BMI270, ya sin su cero: escribirla antes de cada sl_paso y poner mide_a en 1 */ /* A de cada motor (izq, der), sin signo: escribirlas antes de cada sl_paso y poner mide_i en 1 */
-    float v, w_ref, k_freno, k_guia, v_meta, t_ciego, tras_cruce, d_cambio, d_duda, d_indicio, d_raro, w_est, d_sin, d_pegada, d_ancha, d_recta, x_pasa, d_giro, e_ref, d_junta, g_min;
+    float v, w_ref, k_freno, k_guia, v_meta, t_ciego, tras_cruce, d_cambio, d_duda, d_indicio, d_raro, w_est, d_sin, d_pegada, d_ancha, d_recta, x_pasa, d_giro, e_ref, e_l, d_l, d_vac, d_tras, d_inv, d_junta, g_min;
     float x, d_hueco, l_hueco, recto, e_punta, d_maciza, d_abre, v_arco, w_arco;         /* avance sobre la ruta desde que empezó la figura; m sin ver línea */
     float th, th0, th_f, y, d_izq, d_der, d_alin, d_fig, t_forz, d_rev, d_or0, d_or7; /* rumbo, y rumbo que se llevaba al llegar a la figura */
+    float ox, oy, op, rx[40], ry[40], rp[40]; int rn;   /* avance total y los últimos centímetros de línea vista, para saber su rumbo al llegar a una figura */
     int busca, regresa, abre, arco, visto, fig, esquina, sal, dos, barra, forz, atras, vio_blanco;
 #ifdef SL_REGLETA16
     float reg_f[SL_COLA][SL_FISICOS], reg_x[SL_COLA], reg_g[SL_COLA]; /* últimas lecturas, con el avance y el rumbo de cada una */
