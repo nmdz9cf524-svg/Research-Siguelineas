@@ -18,6 +18,7 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`hardware/lista_comun.md`](hardware/lista_comun.md) | Piezas menores, herramientas que se comparten y tiendas en Guadalajara. |
 | [`hardware/esquematicos/`](hardware/esquematicos/) | Esquemático de la Black Pill y notas del módulo BMI270. |
 | [`hardware/convertidor_boost.md`](hardware/convertidor_boost.md) | Cómo funciona un boost y si conviene en estos robots. |
+| [`hardware/estudio_succion.md`](hardware/estudio_succion.md) | Cómo estimar y medir la succión de la turbina, y cómo generar más. |
 | [`sim/veloz/`](sim/veloz/) | Simulación de los dos robots, su programa, las pruebas y la carrera en 3D. |
 
 Los primeros robots (base, turbina al centro y en la cola) se quitaron; siguen en el historial, hasta el commit `74b6ecc`.
