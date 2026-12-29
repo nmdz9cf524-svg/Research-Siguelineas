@@ -12,38 +12,43 @@ Modelo 3D y pendientes: [`modelo_3d_veloz/`](modelo_3d_veloz/). **Leer los pendi
 |---|---|---|---|
 | Turbina QX-Motor QF1611 de 30 mm, **14000 KV** | 1 | [E-Robots](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-14000kv/) | $1,300 |
 | Llantas de silicón JSumo JS2042, 20 × 42 mm (par) | 1 | [JSumo](https://www.jsumo.com/js2042-silicone-wheel-set-20-x-42mm-pair), US$16.63 | $333 |
-| Micromotor 10:1 HP o HPCB de 6 V, **sin encoder** | 2 | [MV Electrónica](https://mvelectronica.com/producto/micromotorreductor-10-1-6v-hp-pololu-3000-rpm-n20), [Sandorobotics](https://sandorobotics.com.mx/producto/999/), $300–540 c/u | $600–1,080 |
+| Motor **Silverback 5:1**, 12 V, 5000 rpm, 29 g, directo a la 2S | 2 | [E-Robots](https://e-robots.com.mx/producto/motor-silverback-seguidor-de-linea/), $445 c/u. **Había 4 y el robot B usa otros 2** | $890 |
 | Regleta **TRACE PRO de 16 sensores** (135 mm, multiplexada, 5 V) | 1 | [E-Robots](https://e-robots.com.mx/producto/regleta-trace-pro-de-16-sensores-para-robot-seguidor-de-linea/), había 26 | $785 |
 | Resistencias: 5 de 2.2 k, 1 de 10 k y 1 de 15 k (para la regleta) | 1 | Cualquier electrónica | unos $10 |
 | STM32F411 Black Pill | 1 | [UNIT](https://uelectronics.com/producto/tarjetas-de-desarrollo-stm32f401-y-stm32f411/), [Mercado Libre](https://listado.mercadolibre.com.mx/stm32f4) | $175–240 |
-| Driver TB6612FNG (un módulo mueve los dos motores) | 1 | [Sandorobotics](https://sandorobotics.com.mx/producto/hr0214-126a/), [Geek Factory](https://www.geekfactory.mx/producto/tb6612fng-puente-h-doble-controlador-de-motor/) | $50–63 |
+| Driver **DRV8874** de Pololu (núm. 4035), **uno por motor** | 2 | [Pololu](https://www.pololu.com/product/4035), US$11.94 c/u, envío internacional | $478 |
 | Giroscopio **BMI270**, módulo UNIT DevLab UE0068 | 1 | [UNIT](https://uelectronics.com/producto/bmi270-sensor-inercial-imu-6dof-i2c-spi-unit-devlab/) | unos $90 |
-| ESC 30 A BLHeli_S, 2–4S | 1 | [Lumenier](https://www.lumenier.com/products/lumenier-30a-blheli-s-esc-opto-2-4s), US$19.49, o [paquete de 4 en Mercado Libre](https://listado.mercadolibre.com.mx/esc-30a-blheli) | $390–603 |
-| LiPo Lumenier **2S 300 mAh** 75C, 18 g (antes 450 mAh, 30 g) | 1 | [GetFPV](https://www.getfpv.com/lumenier-300mah-2s-75c-lipo-battery-xt-30.html), envío internacional | por confirmar |
+| ESC de 35 A, 2–5S, 7 g | 1 | [E-Robots](https://e-robots.com.mx/producto/controlador-esc-35a-e-robots/) | $370 |
+| LiPo **2S 400 mAh** 65C, 21 g, XT30 | 1 | [E-Robots](https://e-robots.com.mx/producto/bateria-lipo-7-4v-400mah/) | $340 |
 | Tornillos y tuercas M3 de **aluminio 7075** (ahorran unos 8 g) | 1 juego | [Fastener Express](https://www.fastener-express.com/M3x.5x8mmBUTTONHeadCapScrews-BlackAluminumQty.aspx), US$14.95 por 25 | unos $300 |
 | Conector XT60 (par), para cambiar el XT30 | 1 | [Sandorobotics](https://sandorobotics.com.mx/producto/hr0464/) | $35 |
 | Cinta americana de 48 mm | 1 | [Mercado Libre](https://listado.mercadolibre.com.mx/duct-tape) | $52 |
 | Rueda loca mini de bola | 1 | [UNIT](https://uelectronics.com/producto/mini-rueda-universal-con-bola-de-acero/) | $20–50 |
-| **Subtotal, sin la PCB ni la batería** | | | **$4,130–4,930** |
+| **Subtotal, sin la PCB** | | | **$5,178–5,273** |
 
 ## Total por robot
 
 | Concepto | Costo |
 |---|---|
-| Piezas principales, sin batería | $4,130–4,930 |
+| Piezas principales | $5,178–5,273 |
 | [Piezas menores](lista_comun.md#piezas-menores-por-robot) (Bluetooth, regulador, botón, llave, cables) | $241–315 |
-| **Total sin envíos, PCB ni batería** | **$4,371–5,245** |
+| **Total sin envíos ni PCB** | **$5,419–5,588** |
 
 **PCB que sirve de chasis:** FR4 de **0.8 mm** (antes 1.2, para bajar peso), 104 × 135 mm. No encontré un precio confirmado para ese tamaño; muchos fabricantes venden mínimo 5 piezas. Pedir cotización con `placa.dxf`. **Todavía no tiene las pistas de cobre dibujadas:** eso se hace antes de pedirla.
 
-**Sin encoders ni memoria de pista.** JSumo y Lumenier envían desde el extranjero: sumar envío e importación. Cargador, bolsa para LiPo, PETG y lentes son [compras compartidas](lista_comun.md#compras-que-se-comparten-entre-varios-robots).
+**Sin encoders ni memoria de pista.** JSumo y Pololu envían desde el extranjero: sumar envío e importación. Cargador, bolsa para LiPo, PETG y lentes son [compras compartidas](lista_comun.md#compras-que-se-comparten-entre-varios-robots).
 
 ## También hace falta, sin precio confirmado
 
-- **Fusible principal de unos 20 A** (la batería de 300 mAh anuncia 22 A como máximo) con portafusible en línea y cable, junto al positivo de la batería: [Mercado Libre](https://listado.mercadolibre.com.mx/porta-fusibles). Si la turbina pide más de 20 A al medirla, volver a la batería de 450 mAh.
+- **Fusible principal de unos 20 A** con portafusible en línea y cable, junto al positivo de la batería: [Mercado Libre](https://listado.mercadolibre.com.mx/porta-fusibles).
 - **Fusible de 5 A** para drivers y regulador.
-- **Alarma de voltaje LiPo:** [UNIT](https://uelectronics.com/producto/medidor-de-voltaje-lipo-li-ion-fe-rc-1s-8s/).
+- **Alarma de voltaje LiPo:** [E-Robots](https://e-robots.com.mx/producto/alarma-de-bajo-voltaje-lipo-2s-3s/), $260.
 - **Cable de silicón calibre 14** para batería, llave y ESC.
+
+## Por qué estos motores y estos drivers
+
+- **Silverback a 7.4 V:** en la simulación salió más rápido que el micromotor Pololu HP y que el mismo Silverback con boost a 12 V. Los números están en [`convertidor_boost.md`](convertidor_boost.md).
+- **DRV8874:** además de mover el motor, dice cuánta corriente toma. Con eso el programa calcula la velocidad **sin encoders** y el voltaje de la batería **sin sensor**. Un TB6612 no lo mide y no sirve con este programa.
 
 ## Silicón P-53
 

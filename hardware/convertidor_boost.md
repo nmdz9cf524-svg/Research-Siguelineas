@@ -1,6 +1,14 @@
 # Convertidor boost: qué es y si conviene
 
-**Recomendación: no ponerlo por ahora.** Solo tendría sentido en los motores del robot A, y nunca en la turbina.
+**Recomendación: no ponerlo.** Se comparó en la simulación y salió peor.
+
+| Robot A con… | Vueltas completas (de 96) | Tiempo promedio |
+|---|---|---|
+| Micromotor Pololu HP 10:1 a 7.4 V | 96 | 20.15 s |
+| Silverback con boost a 12 V | 67 | 18.66 s |
+| **Silverback directo a 7.4 V** (elegido) | 92 | **17.91 s** |
+
+Cada opción se afinó por separado y corrió en las mismas pistas. Fue una comparación para elegir motor, no la validación final.
 
 ## Cómo funciona
 
@@ -17,16 +25,16 @@ Esto se repite miles de veces por segundo. Cuanto más tiempo pasa cerrado, más
 
 ## Para qué serviría aquí
 
-La batería baja de voltaje al gastarse y el robot corre distinto al final. Con un boost, los motores reciben siempre lo mismo. El Pololu 3pi lo hace: sus motores van a [9.25 V fijos](https://www.pololu.com/docs/0J21/5.b).
+La batería baja de voltaje al gastarse y el robot corre distinto al final. Con un boost, los motores reciben siempre lo mismo. Aquí el programa ya compensa eso calculando el voltaje. El Pololu 3pi lo hace: sus motores van a [9.25 V fijos](https://www.pololu.com/docs/0J21/5.b).
 
 | Uso | ¿Conviene? | Por qué |
 |---|---|---|
-| Motores del robot A | Quizá, después de probar el robot | Voltaje fijo de unos 9 V. Los motores son de 6 V: se gastarían más rápido |
-| Motores del robot B | No | La 3S ya da hasta 12.6 V y el driver TB6612 aguanta 13.5 V |
+| Motores del robot A | No | Pesa más y en la simulación falló más (tabla de arriba) |
+| Motores del robot B | No | Son de 12 V y la 3S ya da hasta 12.6 V |
 | Turbina | **No** | Pide cerca de 20 A, demasiado para estos módulos. Más voltaje del suyo puede reventarla |
 | Tarjeta y sensores | No | Necesitan bajar voltaje, no subirlo. Eso ya lo hace el MP1584 |
 
-## Si lo prueban en el robot A
+## Si aun así lo prueban en el robot A
 
 - **Salida arriba de 8.4 V:** un boost no puede dar menos que la batería llena.
 - **Módulos:** [XL6009](https://uelectronics.com/producto/xl6009-elevador-de-voltaje-boost-step-up-10w-3a/) (4 A de entrada anunciados) o [Pololu U3V70A](https://www.pololu.com/product/2890) (3.9 g). El [MT3608](https://uelectronics.com/producto/modulo-regulador-mt3608-step-up-5-28v-2a/), de 2 A, queda corto para dos motores.

@@ -11,7 +11,7 @@ enum { LOW, HIGH, OUTPUT, INPUT_PULLUP, OUTPUT_OPEN_DRAIN };
 struct Mundo {
   uint64_t us = 0, us_k = 0, us_perro = 0, suelta = 0;
   int pwm[N_PINES] = {0}, dig[N_PINES] = {0}, esc = 0;
-  float az = 1.0f, gz = 0.5f, negro[16] = {0};
+  float az = 1.0f, ax = 0, ay = 0, gz = 0.5f, negro[16] = {0};
   bool boton = false, imu = true, congelado = false, latir = true, mover = false;
   std::deque<int> rx;
   void avanza(uint64_t d);
@@ -31,6 +31,7 @@ inline void analogWriteFrequency(int) {}
 inline void analogWriteResolution(int) {}
 inline int analogRead(int p) {
   M.avanza(4);
+  if (p == PA6 || p == PA7) return 200;   /* 0.15 A en cada motor */
   if (p != PA0) return 0;
   p = M.dig[PA1] | M.dig[PA2] << 1 | M.dig[PA3] << 2 | M.dig[PA4] << 3;   /* el multiplexor de la regleta */
   float x = !M.dig[PA5] ? 0.0f : M.mover ? (float)((M.us / 100000 + p) % 2) : M.negro[p];
@@ -42,6 +43,7 @@ struct Serie {
   int read() { int c = M.rx.front(); M.rx.pop_front(); return c; }
   void print(int) {}
   void print(char) {}
+  void print(const char *) {}
   void println(const char *s) { printf("   robot dice: %s\n", s); }
 };
 extern Serie Serial1;

@@ -16,6 +16,7 @@ struct Bus {
     if (v == LOW && r[0x7D] & 2) {   /* datos y reloj solo si está encendido */
       int16_t a = (int16_t)(M.az * 8192), g = (int16_t)(M.gz * 16.384f);
       if (!M.congelado) { uint32_t t = (uint32_t)(M.us / 39); r[0x18] = t; r[0x19] = t >> 8; r[0x1A] = t >> 16; }
+      int16_t x = (int16_t)(M.ax * 8192 / 9.807f), y = (int16_t)(-M.ay * 8192 / 9.807f); r[0x0C] = x; r[0x0D] = x >> 8; r[0x0E] = y; r[0x0F] = y >> 8;
       r[0x10] = a; r[0x11] = a >> 8; r[0x16] = g; r[0x17] = g >> 8;
     }
   }

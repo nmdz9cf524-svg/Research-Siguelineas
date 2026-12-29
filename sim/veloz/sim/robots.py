@@ -3,21 +3,32 @@ Uso en la terminal: eval "$(python3 robots.py a)"   (o b) antes de correr una pr
 import sys
 
 ROBOTS = {
-    # A: 220 g de succión, micromotor 10:1, batería 2S. B: 500 g, Silverback 5:1, batería 3S.
-    "a": dict(cuerpo="a", par=.0167, volt=7.2,
-              c=dict(VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.2f", T_MOTOR="0.179f", A_AGARRE="16.0f", X_ADEL="-0.03f", BRAZO="0.152f"), sim="",
+    # A: 220 g de succión, micromotor Pololu HP 10:1, batería 2S. B: 500 g, Silverback 5:1, batería 3S.
+    "h": dict(cuerpo="h", par=.0216, volt=7.2,
+              c=dict(VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.2f", T_MOTOR=f"{.196 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f"), sim="-DI0_6V=1.6",
               placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="40", T_BATERIA="65", V_TURBINA="7.4f")),
     "b": dict(cuerpo="b", par=.0113, volt=11.1,
-              c=dict(VIA="0.135f", V_POR_MS="2.292f", V_MOTOR="11.1f", T_MOTOR=f"{.2429 * 1e-4 * 261.8 / (2 * .0113):.3f}f", A_AGARRE="23.0f", X_ADEL="-0.01f", BRAZO="0.152f"),
+              c=dict(VIA="0.135f", V_POR_MS="2.292f", V_MOTOR="10.83f", T_MOTOR=f"{.251 * 1e-4 * 261.8 / (2 * .0113):.3f}f", A_AGARRE="23.0f", X_ADEL="0.005f", BRAZO="0.152f"),
               sim="-DW0_6V=261.8 -DI0_6V=0.8",
-              placa=dict(V_LLENA="12.6f", V_SUPUESTA="11.4f", T_ARRANQUE="40", T_BATERIA="65", V_TURBINA="7.4f")),
+              placa=dict(V_LLENA="12.6f", V_SUPUESTA="11.4f", T_ARRANQUE="40", T_BATERIA="65", V_TURBINA="11.1f")),
+    "c": dict(cuerpo="c", par=.0216, volt=11.1,
+              c=dict(VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.4f", T_MOTOR=f"{.212 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="23.0f", X_ADEL="0.005f", BRAZO="0.152f"), sim="-DI0_6V=1.6",
+              placa=dict(V_LLENA="12.6f", V_SUPUESTA="11.4f", T_ARRANQUE="40", T_BATERIA="65", V_TURBINA="11.1f")),
+    # d: Silverback a 12 V con convertidor boost, batería 2S. e: Silverback directo a la 2S.
+    "d": dict(cuerpo="d", par=.0113, volt=12.0, fijo=12.0,
+              c=dict(VIA="0.135f", V_POR_MS="2.292f", V_MOTOR="12.0f", T_MOTOR=f"{.241 * 1e-4 * 261.8 / (2 * .0113):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f"),
+              sim="-DW0_6V=261.8 -DI0_6V=0.8", placa=dict(V_LLENA="8.4f", V_SUPUESTA="12.0f", T_ARRANQUE="40", T_BATERIA="65", V_TURBINA="7.4f")),
+    "a": dict(cuerpo="a", par=.0113, volt=7.2,
+              c=dict(VIA="0.135f", V_POR_MS="2.292f", V_MOTOR="7.22f", T_MOTOR=f"{.235 * 1e-4 * 261.8 / (2 * .0113):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f"),
+              sim="-DW0_6V=261.8 -DI0_6V=0.8", placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="40", T_BATERIA="65", V_TURBINA="7.4f")),
 }
 
 
 def entorno(k):
     r = ROBOTS[k]
-    d = "-DSALIDA=0.15 -DSL_REGLETA16 -DV_SUPUESTA=" + r["placa"]["V_SUPUESTA"] + " " + " ".join(f"-D{n}={v}" for n, v in r["c"].items()) + " " + r["sim"]
-    return dict(CUERPO=r["cuerpo"], PAR=str(r["par"]), VOLT=str(r["volt"]), LLENA=r["placa"]["V_LLENA"].rstrip("f"), DEFS=d.strip())
+    d = "-DSALIDA=0.20 -DSL_REGLETA16 -DV_SUPUESTA=" + r["placa"]["V_SUPUESTA"] + " " + " ".join(f"-D{n}={v}" for n, v in r["c"].items()) + " " + r["sim"]
+    if 'fijo' in r: d += " -DBOOST"
+    return dict(FIJO=str(r.get('fijo', '')), CUERPO=r["cuerpo"], PAR=str(r["par"]), VOLT=str(r["volt"]), LLENA=r["placa"]["V_LLENA"].rstrip("f"), DEFS=d.strip())
 
 
 if __name__ == "__main__":

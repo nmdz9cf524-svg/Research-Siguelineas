@@ -4,6 +4,8 @@ Las masas y posiciones salen del modelo 3D (chasis contado como macizo).
 SUPUESTOS sin medir: fricción de las llantas, par de los motores, fuerza de la turbina y ruido.
 """
 import ctypes as C
+import hashlib
+import shutil
 import os
 import subprocess
 import tempfile
@@ -82,8 +84,11 @@ CUERPOS = {
     "b_n20": dict(masa=0.229, com=0.0214, altura=0.0123, inercia=0.00073, empuje=4.9, via=0.117, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     "b_sb": dict(masa=0.280, com=0.0175, altura=0.0125, inercia=0.00088, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     # Versiones ligeras, medidas en su modelo 3D con 5 g de cables: placa delgada, tornillos de aluminio, batería de 300 mAh
-    "a": dict(masa=0.1927, com=0.0251, altura=0.0114, inercia=0.00067, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
-    "b": dict(masa=0.2450, com=0.0201, altura=0.0115, inercia=0.00080, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
+    "h": dict(masa=0.1960, com=0.0251, altura=0.0114, inercia=0.00067, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "b": dict(masa=0.2510, com=0.0201, altura=0.0115, inercia=0.00080, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
+    "d": dict(masa=0.2410, com=0.0204, altura=0.0115, inercia=0.00074, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
+    "a": dict(masa=0.2350, com=0.0209, altura=0.0115, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
+    "c": dict(masa=0.2120, com=0.0238, altura=0.0115, inercia=0.00076, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.117),
     "b_sb2b": dict(masa=0.309, com=0.0160, altura=0.0125, inercia=0.00094, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     "b_sb74": dict(masa=0.268, com=0.0185, altura=0.0125, inercia=0.00085, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
 }
@@ -98,6 +103,7 @@ def variado(semilla, par=0.022, cuerpo=None):
     d.setdefault('volt', float(os.environ.get('VOLT', 6)))
     if 'LLENA' in os.environ:   # sin medir la batería: su voltaje ya con carga cambia la succión y los motores
         v = float(os.environ['LLENA']) * g.uniform(0.86, 0.96); d['volt'] = v; f *= (v / float(os.environ['LLENA'])) ** 2
+    if os.environ.get('FIJO'): d['volt'] = float(os.environ['FIJO'])     # boost: los motores no sienten la batería
     d.update(mu=d.get("mu", 0.9) * mu, par=par * k, masa=d["masa"] * m, empuje=d.get("empuje", 2.1) * f)
     return nominal(**d)
 
@@ -109,7 +115,7 @@ def duro(semilla, par=0.022, cuerpo=None):
     r.mu *= g.uniform(0.75, 1.0)
     r.empuje *= g.uniform(0.6, 1.0)
     b = g.uniform(0.92, 1.0) if "LLENA" in os.environ else g.uniform(0.85, 1.0)
-    r.volt *= b
+    if not os.environ.get('FIJO'): r.volt *= b
     if "LLENA" in os.environ: r.empuje *= b * b
     r.ruido, r.desajuste = g.uniform(0.03, 0.08), g.uniform(0.05, 0.10)
     return r
@@ -117,10 +123,15 @@ def duro(semilla, par=0.022, cuerpo=None):
 
 def cargar(cual="dificil"):
     aqui = os.path.dirname(os.path.abspath(__file__))
-    so = os.path.join(tempfile.mkdtemp(), "libsim.so")
-    subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", *os.environ.get("DEFS", "").split(), "-o", so, f"{aqui}/sim.c",
-                    f"{aqui}/../firmware/core/siguelineas.c", "-lm"], check=True)
-    lib = C.CDLL(so)
+    # Se compila una sola vez por cada juego de opciones; cada pista usa su propia copia
+    fuentes = [f"{aqui}/sim.c", f"{aqui}/../firmware/core/siguelineas.c", f"{aqui}/../firmware/core/siguelineas.h"]
+    orden = ["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", *os.environ.get("DEFS", "").split(), *fuentes[:2], "-lm"]
+    clave = hashlib.sha1(repr(orden).encode() + b"".join(open(q, "rb").read() for q in fuentes)).hexdigest()
+    hecha = os.path.join(tempfile.gettempdir(), f"libsim_{clave}.so")
+    if not os.path.exists(hecha):
+        tmp = f"{hecha}.{os.getpid()}"; subprocess.run([*orden, "-o", tmp], check=True); os.replace(tmp, hecha)
+    fd, so = tempfile.mkstemp(suffix=".so"); os.close(fd); shutil.copy(hecha, so)
+    lib = C.CDLL(so); os.unlink(so)
     dp = C.POINTER(C.c_double)
     lib.sim_pista.argtypes = [dp, dp, C.POINTER(C.c_int), C.c_int, C.c_double]
     lib.sim_correr.argtypes = [C.POINTER(Param), C.POINTER(Param), C.c_int, C.POINTER(Robot), C.c_ulonglong, dp, C.c_int, C.POINTER(C.c_int)]
@@ -146,6 +157,7 @@ def cargar(cual="dificil"):
             d = (np.abs(d) - f["grosor"] / 2) if f["hueca"] else d - f["grosor"] / 2   # la orilla de afuera coincide con la de la línea
             neg[j0:j1, i0:i1] = np.maximum(neg[j0:j1, i0:i1], np.clip(.5 - d / .006, 0, 1).reshape(X.shape))
         lib.sim_figuras.argtypes = [C.POINTER(C.c_float)]; lib.sim_figuras(neg.ctypes.data_as(C.POINTER(C.c_float)))
+    lib.sim_listo()
     return lib, largo
 
 

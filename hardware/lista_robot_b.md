@@ -8,21 +8,18 @@ Modelo 3D y pendientes: [`modelo_3d_robot_b/`](modelo_3d_robot_b/). **Leer los p
 
 | Componente | Cant. | Dónde | Subtotal (MXN) |
 |---|---|---|---|
-| Motor Silverback 5:1, 12 V, 5000 rpm, 29 g | 2 | [E-Robots](https://e-robots.com.mx/producto/motor-silverback-seguidor-de-linea/), $445 c/u (había 4) | $890 |
-| LiPo Lumenier **3S 300 mAh** 75C, 26 g, 48 × 17 × 17 mm | 1 | [GetFPV](https://www.getfpv.com/lumenier-300mah-3s-75c-lipo-battery-xt-30.html), envío internacional | por confirmar |
-| Respaldo nacional: LiPo 3S 500 mAh 65C, 41 g (15 g más) | 1 | [E-Robots](https://e-robots.com.mx/producto/bateria-lipo-500mah-11-1v-65c/) | $390 |
-| ESC de 35 A | 1 | [E-Robots](https://e-robots.com.mx/producto/controlador-esc-35a-e-robots/) | $370 |
+| Turbina de 30 mm **7000 KV** para 11.1 V, 21.8 g | 1 | [E-Robots](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-7000kv/) | $1,200 |
+| LiPo **3S 400 mAh** 65C, 30 g, XT30 | 1 | [E-Robots](https://e-robots.com.mx/producto/bateria-lipo-11-1v-drones-rc/) | $390 |
 | Placa FR4 de **1.0 mm** | 1 | Cotizar con `modelo_3d_robot_b/placa.dxf` | por confirmar |
-| Alarma de voltaje LiPo | 1 | [E-Robots](https://e-robots.com.mx/producto/alarma-de-bajo-voltaje-lipo-2s-3s/) | por confirmar |
+| Alarma de voltaje LiPo | 1 | [E-Robots](https://e-robots.com.mx/producto/alarma-de-bajo-voltaje-lipo-2s-3s/) | $260 |
 
-**Igual que en el [robot A](lista_robot_veloz.md):** turbina de 14000 KV ($1,300), llantas JS2042 ($333), regleta TRACE PRO ($785) con sus resistencias ($10), Black Pill ($175–240), TB6612 ($50–63), BMI270 (unos $90), XT60 ($35), cinta americana ($52), rueda loca ($20–50), tornillos de aluminio (unos $300) y piezas menores ($241–315).
+**Igual que en el [robot A](lista_robot_veloz.md):** 2 motores Silverback ($890; **entre los dos robots son 4, justo los que había**), 2 drivers DRV8874 ($478), ESC de 35 A ($370), llantas JS2042 ($333), regleta TRACE PRO ($785) con sus resistencias ($10), Black Pill ($175–240), BMI270 (unos $90), XT60 ($35), cinta americana ($52), rueda loca ($20–50), tornillos de aluminio (unos $300) y piezas menores ($241–315).
 
-**Total aproximado, con la batería nacional y sin envíos ni PCB: $5,040–5,230.**
+**Total aproximado, sin envíos ni PCB: $5,629–5,798.**
 
 ## Antes de comprar
 
-- **Los 500 g de succión no están comprobados.** La tienda no publica el empuje de la turbina. Medirla primero en el robot A.
-- **La turbina es de 7.4 V y la batería de 11.1 V.** El programa le baja el acelerador. Si a 7.4 V no llega a 500 g, hay que cambiar de turbina, no subirle el voltaje.
+- **Los 500 g de succión no están comprobados.** La tienda anuncia 220 g de **empuje** para esta turbina. La succión con faldón es otra cosa (presión por área), pero hay que medirla antes de contar con ella.
+- **La turbina ya es de 11.1 V, igual que la batería.** Antes era de 7.4 V y dependía de que el programa la limitara.
 - **El motor no publica su largo.** En el modelo es de 40 mm supuestos.
-- **Driver:** el TB6612 da 1 A continuo por motor y el Silverback pide hasta 1.6 A si se atora. Vigilar temperatura o usar un driver más grande.
-- **Cargador:** debe estar puesto en **3S**, a 0.3 A, con bolsa para LiPo y alguien vigilando.
+- **Cargador:** debe estar puesto en **3S**, a 0.4 A, con bolsa para LiPo y alguien vigilando.

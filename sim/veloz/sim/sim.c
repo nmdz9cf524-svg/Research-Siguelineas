@@ -85,9 +85,21 @@ static double linea_(double x, double y) { /* mancha de ~6 mm sobre línea de 19
 static float *FIG;
 void sim_medidas(double *m) { m[0] = X0; m[1] = Y0; m[2] = NX; m[3] = NY; }
 void sim_figuras(const float *f) { free(FIG); FIG = malloc(sizeof(float) * NX * NY); memcpy(FIG, f, sizeof(float) * NX * NY); }
-static double negro(double x, double y) {
+static double negro_(double x, double y) {
     double v = linea_(x, y); int ix = (int)((x - X0) / G + 0.5), iy = (int)((y - Y0) / G + 0.5);
     return FIG && ix >= 0 && iy >= 0 && ix < NX && iy < NY ? fmax(v, FIG[iy * NX + ix]) : v;
+}
+/* Mapa final: negrura de 0 a 255 por cada mm. Libera los demás, que pesan 12 veces más. */
+static unsigned char *MAPA;
+void sim_listo(void) {
+    int i, j; free(MAPA); MAPA = malloc((size_t)NX * NY);
+    for (j = 0; j < NY; j++) for (i = 0; i < NX; i++) MAPA[j * NX + i] = (unsigned char)(255 * negro_(X0 + i * G, Y0 + j * G) + 0.5);
+    free(DIST); free(INV); free(FIG); DIST = INV = FIG = 0;
+}
+void sim_libera(void) { free(MAPA); free(PX); free(PY); free(QX); free(QY); MAPA = 0; PX = PY = QX = QY = 0; }
+static double negro(double x, double y) {
+    int ix = (int)((x - X0) / G + 0.5), iy = (int)((y - Y0) / G + 0.5);
+    return ix < 0 || iy < 0 || ix >= NX || iy >= NY ? 0 : MAPA[iy * NX + ix] * (1 / 255.0);
 }
 double sim_ver(double x, double y) { return negro(x, y); }   /* para dibujar la pista */
 #ifndef CURVA
@@ -95,6 +107,9 @@ double sim_ver(double x, double y) { return negro(x, y); }   /* para dibujar la 
 #endif
 #ifdef SL_REGLETA16      /* TRACE PRO: posiciones medidas en la foto de la tienda, a escala de sus 135 mm */
 static const double SX_[8] = {.0036, .0109, .0186, .0258, .0334, .0410, .0489, .0563}, SY_[8] = {.0001, .0005, .0012, .0023, .0037, .0054, .0078, .0103};
+#endif
+#ifndef VIBRA
+#define VIBRA 5.0   /* m/s2: azar() llega a +-1 y su valor eficaz es 0.41 */
 #endif
 static double azar(unsigned long long *s) { /* -1..1, tipo triangular */
     double r = 0; int i;
@@ -114,6 +129,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
     double gl = 1 + m->desajuste * azar(&s), gr = 1 + m->desajuste * azar(&s), gan[16];
     sim_res q = {0}; double i2 = 0; int pat = 0; double aire = 0;
     double gir = 0, gesc = 1 + 0.02 * azar(&s), gsesgo = 0.02 * azar(&s); int ENCODER = c->modo != SL_GIRO || m->encoder > 0.5;
+    double sax = 0, say = 0, ac1 = 0.4 * azar(&s), acb = 1 + 0.02 * azar(&s), ac0 = 0.4 * azar(&s), il_ = 0, ir_ = 0, cg[2] = {1 + 0.075 * azar(&s), 1 + 0.075 * azar(&s)}, cz[2] = {0.03 * azar(&s), 0.03 * azar(&s)};
     for (i = 0; i < 16; i++) gan[i] = 1; for (i = 0; i < SL_SENSORES; i++) ant[i] = 0;
 #ifdef SL_REGLETA16
     for (i = 0; i < 16; i++) gan[i] = 1 + 0.1 * azar(&s);
@@ -150,10 +166,19 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
               if (cu > CUERPO_FUERA) c->detenido = 1; }
             if (mej > SALIDA || c->detenido) { q.motivo = c->detenido ? 2 : 1; break; } /* se salió */
             { static const double RET = 0.003; gir += 0.001 / (RET + 0.001) * (-w * gesc + gsesgo + 0.03 * azar(&s) - gir); }
-            c->giro = (float)gir; if (!ENCODER) dl = dr = 0;
+#ifndef SIN_CORRIENTE
+            /* DRV8874: +-7.5 % por canal y +-0.03 A de cero; sin signo (el PWM nunca llega a 100 %, así siempre hay un momento de freno en que se ve) */
+            c->mide_i = 1; c->corriente[0] = (float)fmax(0, fabs(il_) * cg[0] + cz[0] + 0.02 * azar(&s)); c->corriente[1] = (float)fmax(0, fabs(ir_) * cg[1] + cz[1] + 0.02 * azar(&s));
+#endif
+#ifndef SIN_ACEL
+            /* acelerómetro del BMI270: vibración, error de cero y de escala; va 81 mm adelante y 16 mm a la derecha del eje */
+            c->mide_a = 1; c->acel = (float)(sax / 5 * acb + ac0 + VIBRA * azar(&s));
+#endif
+            c->acel_y = (float)(-say / 5 * acb + ac1 + VIBRA * azar(&s));
+            sax = say = 0; c->giro = (float)gir; if (!ENCODER) dl = dr = 0;
             z = sl_paso(c, paso ? ant : adc, (float)dl, (float)dr, 0.001f); /* 1 ms de retraso */
 #ifdef DEPURA
-            { fprintf(stderr, "%6.2fm %5d e%6.1f real%5.1f hue%.3f per%.3f v%.2f/%.2f g%6.1f fig%d fz%2d th%6.2f th0%6.2f y%.2f dI%.2f dD%.2f inv%d |", av, paso / 5, c->e, mej * 1000, c->hueco, c->t_perdida, u, c->v, w, c->fig, c->forz, c->th, c->th0, c->y, c->d_izq, c->d_der, c->invertido); for (i = 0; i < SL_SENSORES; i++) fprintf(stderr, " %.1f", ant[i]); fprintf(stderr, "\n"); }
+            { fprintf(stderr, "%6.2fm %5d e%6.1f real%5.1f hue%.3f per%.3f v%.2f/%.2f g%6.1f fig%d fz%2d th%6.2f th0%6.2f y%.2f dI%.2f dD%.2f inv%d |", av, paso / 5, c->e, mej * 1000, c->hueco, c->t_perdida, u, c->v, w, c->fig, c->forz, c->th, c->th0, c->y, c->d_izq, c->d_der, c->invertido); fprintf(stderr, " at%d ba%d sa%d tf%.2f do%d cex%.0f es%d", c->atras, c->barra, c->sal, c->t_forz, c->dos, c->c_ex, c->esquina); fprintf(stderr, " lat%.2f/%.2f ag%.2f arco%d visto%d x%.2f Y%.3f wa%.1f va%.2f bat%.2f/%.2f uL%.1f uR%.1f iL%.2f iR%.2f cL%.2f cR%.2f wL%.2f wR%.2f |", c->v_lat, -(v - w * m->com), c->agarre, c->arco, c->visto, c->x, c->y, c->w_arco, c->v_arco, c->bat, m->volt / V_SUPUESTA, c->u_ant[0], c->u_ant[1], il_, ir_, c->corriente[0], c->corriente[1], ol * R, or_ * R); for (i = 0; i < SL_SENSORES; i++) fprintf(stderr, " %.1f", ant[i]); fprintf(stderr, "\n"); }
 #endif
             memcpy(ant, adc, sizeof adc); dl = dr = 0;
         }
@@ -169,15 +194,15 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             nl = nr = 0.5 * (P + F - nc);
             dn = m->masa * u * w * m->altura / VIA_R; /* carga hacia la llanta de afuera */
             nl -= dn; nr += dn; if (nl < 0) nl = 0; if (nr < 0) nr = 0;
-            double lim = m->volt;
+            double lim = 0.95 * m->volt;  /* PWM de 95 % como máximo, para poder medir la corriente al frenar */
 #ifdef V_SUPUESTA      /* el programa no mide la batería: supone este voltaje */
-            double kb = lim / V_SUPUESTA;
+            double kb = m->volt / V_SUPUESTA;
 #else
             double kb = 1;
 #endif
             double vl = fmax(-lim, fmin(lim, kb * z.v_izq)), vr = fmax(-lim, fmin(lim, kb * z.v_der));
             double tl = gl * m->par * (vl / 6 - ol / W0_6V), tr = gr * m->par * (vr / 6 - or_ / W0_6V);
-            { double il = I0_6V * (vl / 6 - ol / W0_6V), ir = I0_6V * (vr / 6 - or_ / W0_6V); i2 += fmax(il * il, ir * ir); }
+            { double il = I0_6V * (vl / 6 - ol / W0_6V), ir = I0_6V * (vr / 6 - or_ / W0_6V); i2 += fmax(il * il, ir * ir); il_ += DT / 0.0005 * (il - il_) * 0.3; ir_ += DT / 0.0005 * (ir - ir_) * 0.3; }
             double lat = v - w * m->com; /* velocidad lateral en el eje */
             /* Cada llanta se parte en 3 franjas a lo largo: al girar, las de los extremos
              * patinan aunque el centro ruede limpio. El deslizamiento tolerado crece con la velocidad. */
@@ -201,6 +226,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             ol += DT * (tl - XL * R) / J; or_ += DT * (tr - XR * R) / J;
             ax += DT / 0.005 * (X / m->masa - ax);
             double du = X / m->masa + v * w, dv = Y / m->masa - u * w;
+            sax += X / m->masa - (0.081 - m->com) * w * w + 0.016 * M / m->inercia; say += Y / m->masa + (0.081 - m->com) * M / m->inercia + 0.016 * w * w;   /* w es positivo a la izquierda */
             u += DT * du; v += DT * dv; w += DT * M / m->inercia;
             x += DT * (u * cos(th) - v * sin(th)); y += DT * (u * sin(th) + v * cos(th)); th += DT * w;
             al = ol * R * DT; ar = or_ * R * DT; dl += al; dr += ar;

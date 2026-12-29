@@ -47,9 +47,11 @@ if __name__ == "__main__":
     with Pool(int(os.environ.get("HILOS", 4))) as pool:
         while time.time() - t0 < seg:
             zs = es.ask()
-            casos = [(c, t, 100000 * g + 97 * k + j) for k, c in enumerate(PISTAS) for t in (0, 1) for j in range(M)]
+            K = int(os.environ.get('LOTE', 0)); sorteo = np.random.default_rng(g)   # LOTE: pistas distintas en cada ronda
+            usa = [PISTAS[0]] + list(sorteo.choice(PISTAS[1:], K - 1, replace=False)) if K else PISTAS
+            casos = [(c, t, 100000 * g + 97 * k + j) for k, c in enumerate(usa) for t in (0, 1) for j in range(M)]
             tr = pool.map(uno, [(dic(z, fijo), *c) for z in zs for c in casos], chunksize=len(casos))
-            f = np.array(tr).reshape(len(zs), len(PISTAS), 2, M)
+            f = np.array(tr).reshape(len(zs), len(usa), 2, M)
             es.tell(zs, list(f.mean((1, 2, 3)) + .3 * f.max(3).mean((1, 2))))
             g += 1
             if g % 5 == 0:

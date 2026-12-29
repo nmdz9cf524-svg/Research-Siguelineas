@@ -2,9 +2,11 @@
 
 **Todo esto es simulación. El robot no se ha construido.**
 
-> **En proceso: figuras sobre la pista y más velocidad.** El programa rodea círculos, rombos, triángulos y hexágonos solo una parte de las veces, y el turbo de recta está apagado porque todavía se sale. Pasa las pruebas de `firmware/prueba_pc`, pero **no cargarlo en la tarjeta**: la última versión validada es el commit `ba5016b`, y la tabla de abajo es de esa versión.
+> **En proceso, sin validar.** El programa actual es para los robots A y B: regleta de 16 sensores, BMI270 (giroscopio y acelerómetro) y corriente de los motores. Todavía falla parte de las vueltas con figuras sobre la línea. Pasa las pruebas de `firmware/prueba_pc`, pero **no cargarlo en la tarjeta**. Las tablas de abajo son de una versión anterior, de 8 sensores (commit `ba5016b`), y se van a reemplazar.
+>
+> Cambió un límite de paro: si el robot no ve nada, ahora se detiene a los 0.5 s y no a los 0.3 s, porque necesita ese tiempo para regresar a buscar la línea.
 
-## Versión actual: 8 sensores y giroscopio
+## Versión anterior: 8 sensores y giroscopio
 
 Una fila de 8 sensores, Black Pill y giroscopio MPU-6050. Sin memoria de pista ni encoders: solo reacciona a lo que ve. "Mal día" es llanta sucia, batería baja, turbina floja y más ruido.
 

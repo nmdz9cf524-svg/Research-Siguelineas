@@ -35,7 +35,10 @@ extern "C" {
 const int SEL[4] = {PA1, PA2, PA3, PA4}, IR_ON = PA5, COM = PA0;
 const bool VOLTEADA = false;     /* true si el canal 0 queda a la derecha: comprobarlo tapando un sensor */
 const bool NEGRO_ALTO = true;    /* true si COM sube en negro: comprobarlo al calibrar */
-const int PWM_DER = PB6, PWM_IZQ = PB7, DER1 = PB12, DER2 = PB13, IZQ1 = PB14, IZQ2 = PB15;
+/* Dos DRV8874 de Pololu en modo PH/EN (PMODE a tierra): EN = PWM, PH = sentido, SLEEP de los dos a STBY.
+ * CS da 1.1 V por cada ampere: con esa corriente el programa calcula la velocidad, sin encoders. */
+const int PWM_DER = PB6, PWM_IZQ = PB7, PH_DER = PB12, PH_IZQ = PB14, CS_IZQ = PA6, CS_DER = PA7;
+const float AMPERES = 3.3f / 4095 / 1.1f;
 const int STBY = PA8, BOTON = PB10, ESC = PB0;
 /* Módulo BMI270 de UNIT: VCC a 5 V (trae su regulador), señales a 3.3 V, puente SB1 abierto, eje Z hacia arriba. */
 const int IMU_CS = PA15, IMU_SCK = PB3, IMU_MISO = PB4, IMU_MOSI = PB5;
@@ -50,16 +53,23 @@ Servo esc;
 sl_robot robot;
 sl_param par = SL_PARAMETROS;
 float sMin[16], sMax[16];
-float sesgo = 0, usado = 0, tInclinado = 0;    /* usado: segundos de carrera desde que se encendió */
+float sumaA = 0, sumaL = 0; bool ejesBien = true, verEjes = false;  /* revisan en marcha que el BMI270 no esté montado al revés */
+float sesgo = 0, sesgoX = 0, sesgoY = 0, usado = 0, tInclinado = 0;    /* usado: segundos de carrera desde que se encendió */
 int fallas = 0;
 bool calibrado = false, corriendo = false, imuListo = false;
 uint32_t antes, latido = 0;
 
-void motor(int pwm, int a, int b, float v) {
-  digitalWrite(a, v > 0);
-  digitalWrite(b, v < 0);
+void motor(int pwm, int ph, float v) {
+  digitalWrite(ph, v > 0);
   float d = fabsf(v) / V_SUPUESTA;
-  analogWrite(pwm, (int)(1023.0f * (d > 1 ? 1 : d)));
+  analogWrite(pwm, (int)(1023.0f * (d > 0.95f ? 0.95f : d)));   /* nunca 100 %: al frenar también se mide la corriente */
+}
+
+/* Corriente promedio de cada motor durante un ciclo de PWM (50 us) */
+void leerCorriente(float *i) {
+  long a = 0, b = 0;
+  for (int k = 0; k < 6; k++) { a += analogRead(CS_IZQ); b += analogRead(CS_DER); }
+  i[0] = a * AMPERES / 6; i[1] = b * AMPERES / 6;
 }
 
 /* Lee los 16 sensores, de izquierda a derecha. Tarda unos 0.3 ms. */
@@ -131,9 +141,15 @@ bool imuInicia() {
   return v[0] == 0xAC && (v[1] & 3) == 1 && v[2] == 0xDC && (v[3] & 7) == 0;
 }
 
-/* giro en rad/s (positivo a la derecha) y aceleración vertical en g.
+/* Ejes del módulo como va montado: su X hacia los sensores y su Y hacia la izquierda. Si queda girado, cambiar
+ * estas dos líneas. Comprobarlo con la prueba 'g': al levantar la nariz sube "adelante"; al levantar el lado
+ * derecho sube "derecha". */
+#define A_ADELANTE(x, y) (x)
+#define A_DERECHA(x, y) (-(y))
+
+/* giro en rad/s (positivo a la derecha), aceleración vertical en g, y hacia adelante y a la derecha en m/s2.
  * false si el sensor se desconectó o si su reloj interno no avanza (se congeló o se reinició). */
-bool imuDatos(float &giro, float &az) {
+bool imuDatos(float &giro, float &az, float &ade, float &der) {
   static uint32_t reloj = 0;
   uint8_t b[27];                               /* registros 0x00 a 0x1A, todos del mismo instante */
   imuLee(0x00, b, 27);
@@ -142,6 +158,9 @@ bool imuDatos(float &giro, float &az) {
   reloj = t;
   if (b[0] != 0x24 || !avanza) return false;
   az = (int16_t)(b[0x11] << 8 | b[0x10]) / 8192.0f;                  /* 4 g */
+  float x = (int16_t)(b[0x0D] << 8 | b[0x0C]) * (9.807f / 8192), y = (int16_t)(b[0x0F] << 8 | b[0x0E]) * (9.807f / 8192);
+  ade = A_ADELANTE(x, y);
+  der = A_DERECHA(x, y);
   giro = -(int16_t)(b[0x17] << 8 | b[0x16]) / 16.384f * 0.0174533f;  /* 2000 grados/s */
   return true;
 }
@@ -156,11 +175,13 @@ int pulsoTurbina(float u) {
 }
 
 void detener() {
+  bool iba = corriendo;
   corriendo = false;
   esc.writeMicroseconds(1000);
   analogWrite(PWM_DER, 0);
   analogWrite(PWM_IZQ, 0);
   digitalWrite(STBY, LOW);
+  if (iba && !ejesBien) Serial1.println("acelerometro mal orientado: no se uso");
 }
 
 /* false si se pidió parar o se perdió el enlace */
@@ -168,6 +189,7 @@ bool enlace() {
   while (Serial1.available()) {
     int c = Serial1.read();
     if (c == '\r' || c == '\n') continue;
+    if (c == 'g' && !corriendo) { verEjes = true; continue; }
     if (c != 'k') { latido = 0; return false; }
     latido = millis();
   }
@@ -207,26 +229,30 @@ void calibrar() {
   Serial1.println(calibrado ? "calibrado" : "sin contraste: repetir");
 }
 
-/* Promedia el giroscopio 0.5 s; falla si el robot se mueve, no está plano o no hay respuesta. */
+/* Promedia el giroscopio y el acelerómetro 0.5 s; falla si el robot se mueve, no está plano o no hay respuesta. */
 bool cero() {
-  float g = 0, a = 0, s = 0, z = 0, mn = 1e9f, mx = -1e9f;
+  float g = 0, a = 0, x = 0, y = 0, s = 0, z = 0, sx = 0, sy = 0, mn = 1e9f, mx = -1e9f;
   for (int i = 0; i < 500; i++) {
     IWatchdog.reload();
-    if (!imuDatos(g, a)) return false;
+    if (!imuDatos(g, a, x, y)) return false;
     s += g;
+    sx += x;
+    sy += y;
     z += a;
     if (g < mn) mn = g;
     if (g > mx) mx = g;
     delay(1);
   }
   sesgo = s / 500;
+  sesgoX = sx / 500;                           /* lo que marca quieto: inclinación y error del sensor */
+  sesgoY = sy / 500;
   return mx - mn < 0.3f && fabsf(sesgo) < 0.3f && z / 500 > 0.9f && z / 500 < 1.1f;
 }
 
 void setup() {
   pinMode(STBY, OUTPUT);
   digitalWrite(STBY, LOW);
-  for (int p : {DER1, DER2, IZQ1, IZQ2, PWM_DER, PWM_IZQ}) pinMode(p, OUTPUT);
+  for (int p : {PH_DER, PH_IZQ, PWM_DER, PWM_IZQ}) pinMode(p, OUTPUT);
   pinMode(BOTON, INPUT_PULLUP);
   for (int p : SEL) pinMode(p, OUTPUT_OPEN_DRAIN);
   pinMode(IR_ON, OUTPUT_OPEN_DRAIN);
@@ -256,6 +282,19 @@ void loop() {
   bool sigue = enlace();
   if (!sigue && corriendo) detener();
   if (!corriendo) {
+    if (verEjes) {                                                  /* prueba 'g': giro en grados/s y aceleraciones en cm/s2 */
+      float g, z, x, y;
+      verEjes = false;
+      if (!imuListo) imuListo = imuInicia();
+      if (!imuListo || !imuDatos(g, z, x, y)) { Serial1.println("no responde el BMI270"); return; }
+      Serial1.print("giro a la derecha ");
+      Serial1.print((int)(g * 57.3f));
+      Serial1.print(", adelante ");
+      Serial1.print((int)(x * 100));
+      Serial1.print(", derecha ");
+      Serial1.print((int)(y * 100));
+      Serial1.println(" (al levantar la nariz sube adelante; al levantar el lado derecho sube derecha)");
+    }
     if (!pulsado()) return;
     if (!calibrado) { calibrar(); return; }
     if (!sigue || !esperar(1000)) { Serial1.println("sin enlace"); return; }
@@ -265,7 +304,8 @@ void loop() {
     if (!cero()) { Serial1.println("giroscopio: dejarlo quieto y plano"); return; }
     if (!enlace()) { Serial1.println("sin enlace"); return; }
     sl_iniciar(&robot, &par, SL_GIRO);
-    tInclinado = 0;
+    tInclinado = sumaA = sumaL = 0;
+    ejesBien = true;
     fallas = 0;
     digitalWrite(STBY, HIGH);
     corriendo = true;
@@ -282,10 +322,18 @@ void loop() {
   float dt = (micros() - antes) * 1e-6f;
   antes = micros();
   usado += dt;
-  float crudo[16], linea[SL_SENSORES], giro, az;
-  if (imuDatos(giro, az)) {
+  float crudo[16], linea[SL_SENSORES], giro, az, ade, der;
+  robot.mide_a = 0;
+  if (imuDatos(giro, az, ade, der)) {
     fallas = 0;
     robot.giro = giro - sesgo;
+    robot.acel = ade - sesgoX;                                     /* con esto sabe cuánto frena de verdad aunque patinen las llantas */
+    robot.acel_y = der - sesgoY;
+    robot.mide_a = ejesBien;
+    if (robot.t < 0.3f) sumaA += robot.acel * dt;                  /* al arrancar tiene que sentir que va hacia adelante */
+    else if (sumaA < 0.2f) ejesBien = false;
+    sumaL += robot.acel_y * robot.giro * dt;                       /* en una curva a la derecha siente el empuje a la derecha */
+    if (sumaL < -5) ejesBien = false;
     tInclinado = az < 0.9f ? tInclinado + dt : 0;                  /* cos 25 grados */
   } else fallas++;
   if (fallas > 5 || tInclinado > 0.08f || usado > T_BATERIA) {
@@ -299,10 +347,12 @@ void loop() {
     float x = (crudo[i] - sMin[i]) / (sMax[i] - sMin[i]);
     crudo[i] = x < 0 ? 0 : (x > 1 ? 1 : x);
   }
+  leerCorriente(robot.corriente);
+  robot.mide_i = 1;
   sl_regleta(&robot, crudo, linea, dt);
   sl_salida u = sl_paso(&robot, linea, 0, 0, dt);
   if (robot.detenido) { detener(); return; }
-  motor(PWM_IZQ, IZQ1, IZQ2, u.v_izq);
-  motor(PWM_DER, DER1, DER2, u.v_der);
+  motor(PWM_IZQ, PH_IZQ, u.v_izq);
+  motor(PWM_DER, PH_DER, u.v_der);
   esc.writeMicroseconds(pulsoTurbina(u.turbina));
 }

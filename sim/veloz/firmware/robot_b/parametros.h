@@ -6,57 +6,57 @@
 #define SL_REGLETA16
 #define VIA 0.135f
 #define V_POR_MS 2.292f
-#define V_MOTOR 11.1f
-#define T_MOTOR 0.281f
+#define V_MOTOR 10.83f
+#define T_MOTOR 0.291f
 #define A_AGARRE 23.0f
-#define X_ADEL -0.01f
+#define X_ADEL 0.005f
 #define BRAZO 0.152f
 #define V_LLENA 12.6f
 #define V_SUPUESTA 11.4f
 #define T_ARRANQUE 40
 #define T_BATERIA 65
-#define V_TURBINA 7.4f
+#define V_TURBINA 11.1f
 #define SL_PARAMETROS { \
   0.000000f, /* kp */ \
   0.000000f, /* kd */ \
-  0.007955f, /* filtro */ \
+  0.008979f, /* filtro */ \
   1.000000f, /* v_recta */ \
   1.000000f, /* v_curva */ \
   10.000000f, /* e_freno */ \
   0.300000f, /* t_acel */ \
   1.000000f, /* turbina */ \
-  37.161060f, /* a_lat */ \
-  60.000000f, /* a_acel */ \
-  23.535699f, /* a_freno */ \
-  2.055828f, /* v_max */ \
+  37.794244f, /* a_lat */ \
+  31.374989f, /* a_acel */ \
+  48.613826f, /* a_freno */ \
+  1.638812f, /* v_max */ \
   15.000000f, /* kv */ \
   0.000000f, /* adelanto */ \
   0.000000f, /* giro */ \
   0.000000f, /* ad_giro */ \
-  0.283426f, /* ke */ \
-  0.007367f, /* kde */ \
-  1.908523f, /* kw */ \
-  0.232466f, /* ce */ \
-  0.049402f, /* t_k */ \
-  0.005213f, /* t_h */ \
-  0.003637f, /* cd */ \
-  3.000000f, /* v_h */ \
-  0.265117f, /* kg */ \
-  0.253216f, /* kq */ \
-  0.007286f, /* ka */ \
-  0.008710f, /* t_g */ \
-  10.717611f, /* wg */ \
-  0.437461f, /* vg */ \
-  0.521634f, /* vb */ \
-  1.910007f, /* v_r */ \
-  0.090841f, /* d_r */ \
-  27.650353f, /* g_r */ \
-  10.351079f, /* e_r */ \
-  0.246784f, /* rp */ \
-  0.960553f, /* v_at */ \
-  0.053035f, /* x_g */ \
-  0.927868f, /* vb2 */ \
-  0.716248f, /* vg2 */ \
-  1.337783f, /* vf */ \
+  0.222669f, /* ke */ \
+  0.004844f, /* kde */ \
+  0.685272f, /* kw */ \
+  0.230442f, /* ce */ \
+  0.135771f, /* t_k */ \
+  0.006647f, /* t_h */ \
+  0.008644f, /* cd */ \
+  1.702471f, /* v_h */ \
+  0.582545f, /* kg */ \
+  0.273165f, /* kq */ \
+  0.007339f, /* ka */ \
+  0.006931f, /* t_g */ \
+  10.655936f, /* wg */ \
+  0.067079f, /* vg */ \
+  1.834261f, /* vb */ \
+  1.351058f, /* v_r */ \
+  0.056548f, /* d_r */ \
+  30.000000f, /* g_r */ \
+  13.120908f, /* e_r */ \
+  0.189279f, /* rp */ \
+  1.274533f, /* v_at */ \
+  0.074444f, /* x_g */ \
+  0.342152f, /* vb2 */ \
+  0.256804f, /* vg2 */ \
+  3.000000f, /* vf */ \
 }
 #endif

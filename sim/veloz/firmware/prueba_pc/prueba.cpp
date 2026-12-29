@@ -10,7 +10,8 @@ void Mundo::avanza(uint64_t d) {
   if (latir && us - us_k > 200000) { us_k = us; rx.push_back('k'); }
   if (us_perro && us - us_perro > 200000) colgado = true;
 }
-static void correr(float s) { for (uint64_t f = M.us + (uint64_t)(s * 1e6); M.us < f;) loop(); }
+static float empuje = 3;   /* m/s2 al arrancar; negativo = sensor montado al revés */
+static void correr(float s) { for (uint64_t f = M.us + (uint64_t)(s * 1e6); M.us < f;) { M.ax = corriendo && robot.t < 0.3f ? empuje : 0; loop(); } M.ax = 0; }
 static bool apagado() { return M.pwm[PB6] == 0 && M.pwm[PB7] == 0 && M.esc == 1000 && M.dig[PA8] == LOW; }
 static int izq() { return M.dig[PB14] ? M.pwm[PB7] : -M.pwm[PB7]; }   /* con sentido */
 static int der() { return M.dig[PB12] ? M.pwm[PB6] : -M.pwm[PB6]; }
@@ -35,7 +36,7 @@ int main() {
   M.az = 0.5f; toca(); revisa("inclinado no arranca", !corriendo && apagado()); M.az = 1;
   M.imu = false; toca(); revisa("sin giroscopio no arranca", !corriendo && apagado()); M.imu = true;
   struct { const char *n; int k; float max; } T[] = {{"para si se pierde el Bluetooth", 0, 0.75f}, {"para con el botón", 1, 0.20f}, {"para si lo levantan (todo negro)", 2, 0.15f},
-    {"para sin línea (todo blanco)", 3, 0.30f}, {"para si se inclina", 4, 0.12f}, {"para si falla el giroscopio", 5, 0.05f}, {"para si el giroscopio se congela", 8, 0.05f}, {"para al acabarse el tiempo de batería", 6, 0.05f}, {"para con otra letra", 7, 0.01f}};
+    {"para sin línea (todo blanco)", 3, 0.60f}, {"para si se inclina", 4, 0.12f}, {"para si falla el giroscopio", 5, 0.05f}, {"para si el giroscopio se congela", 8, 0.05f}, {"para al acabarse el tiempo de batería", 6, 0.05f}, {"para con otra letra", 7, 0.01f}};
   for (auto &t : T) {
     toca(); correr(0.7f);
     bool iba = corriendo && M.pwm[PB6] > 0 && M.pwm[PB7] > 0 && M.esc > 1000 && M.esc <= 1300;
@@ -87,6 +88,10 @@ int main() {
       if (c == SL_SENSORES) t1 = t;
     }
     snprintf(b, sizeof b, "una franja atravesada llega pareja: %d ms", t1 - t0); revisa(b, t1 && t1 - t0 <= 1); }
+  M.gz = 0.5f; linea(3.5f); if (corriendo) aprieta(); correr(0.6f); toca(); correr(0.7f);
+  revisa("usa el acelerómetro y la corriente de los motores", corriendo && robot.mide_a && robot.mide_i && robot.corriente[0] > 0.1f && robot.corriente[0] < 0.2f);
+  aprieta(); correr(0.6f); empuje = -3; toca(); correr(0.7f);
+  revisa("acelerómetro montado al revés: lo nota y sigue sin él", corriendo && !robot.mide_a); aprieta(); correr(0.6f); empuje = 3;
   revisa("el perro guardián nunca se quedó sin comer", !colgado);
   printf(malas ? "%d FALLAS\n" : "todo bien\n", malas);
   return malas;

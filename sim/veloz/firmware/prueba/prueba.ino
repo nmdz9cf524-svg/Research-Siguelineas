@@ -1,7 +1,7 @@
 /* Prueba por partes, desde el celular por Bluetooth (9600). SIN PROBAR EN HARDWARE.
  * Ruedas al aire. La primera vez, con el cable de señal del ESC (PB0) desconectado.
  *
- * d = motor derecho 1 s     i = motor izquierdo 1 s
+ * d = motor derecho 1 s     i = motor izquierdo 1 s. Al final manda la corriente (mA) que ve el driver
  * t = turbina de 10 a 50 %, un escalón de 10 % cada segundo, y se apaga
  * s = lee los 16 sensores (0 a 4095), de canal 0 a 15. Sirve para comprobar VOLTEADA y NEGRO_ALTO
  *     de blackpill.ino: con el robot en el piso, tapar un extremo y luego poner la línea debajo.
@@ -10,7 +10,7 @@
 #include <Servo.h>
 #include <IWatchdog.h>
 
-const int PWM_DER = PB6, PWM_IZQ = PB7, DER1 = PB12, DER2 = PB13, IZQ1 = PB14, IZQ2 = PB15;
+const int PWM_DER = PB6, PWM_IZQ = PB7, PH_DER = PB12, PH_IZQ = PB14, CS_IZQ = PA6, CS_DER = PA7; /* dos DRV8874 en modo PH/EN */
 const int STBY = PA8, BOTON = PB10, ESC = PB0;
 /* Regleta TRACE PRO: mismas conexiones que en blackpill.ino */
 const int SEL[4] = {PA1, PA2, PA3, PA4}, IR_ON = PA5, COM = PA0;
@@ -35,7 +35,7 @@ bool seguir(uint32_t ms) {
 }
 
 void setup() {
-  for (int p : {STBY, DER1, DER2, IZQ1, IZQ2, PWM_DER, PWM_IZQ}) pinMode(p, OUTPUT);
+  for (int p : {STBY, PH_DER, PH_IZQ, PWM_DER, PWM_IZQ}) pinMode(p, OUTPUT);
   pinMode(BOTON, INPUT_PULLUP);
   for (int p : SEL) pinMode(p, OUTPUT_OPEN_DRAIN);
   pinMode(IR_ON, OUTPUT_OPEN_DRAIN);
@@ -55,11 +55,15 @@ void loop() {
   IWatchdog.reload();
   int c = Serial1.available() ? Serial1.read() : 0;
   if (c == 'd' || c == 'i') {
-    digitalWrite(c == 'd' ? DER1 : IZQ1, HIGH);
-    digitalWrite(c == 'd' ? DER2 : IZQ2, LOW);
+    digitalWrite(c == 'd' ? PH_DER : PH_IZQ, HIGH);
     digitalWrite(STBY, HIGH);
     analogWrite(c == 'd' ? PWM_DER : PWM_IZQ, 240); /* de 2 a 3 V, según la batería */
-    seguir(1000);
+    if (seguir(900)) {                         /* corriente en miliamperes, ya con velocidad pareja */
+      long a = 0;
+      for (int k = 0; k < 200; k++) a += analogRead(c == 'd' ? CS_DER : CS_IZQ);
+      Serial1.print("mA: ");
+      Serial1.println((int)(a / 200 * 3300.0f / 4095 / 1.1f));
+    }
   } else if (c == 't') {
     for (int p = 10; p <= 50; p += 10) {
       esc.writeMicroseconds(1000 + 10 * p);
