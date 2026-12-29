@@ -8,6 +8,8 @@ Los dos usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los
 
 ## Resultados
 
+> **Los resultados del robot B son de su forma anterior, más ligera.** El examen con la forma nueva (287 g) está pendiente.
+
 La mitad de las vueltas son en "mal día": llanta sucia, batería baja, turbina floja y más ruido. El tiempo es el promedio de las vueltas terminadas.
 
 | Prueba | Robot A | Robot B |

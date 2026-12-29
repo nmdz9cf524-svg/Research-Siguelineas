@@ -14,7 +14,7 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`research_notes/…/recursos_comunidad.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/recursos_comunidad.md) | Videos, bitácoras de construcción, foros, tutoriales y estrategias para atraer principiantes. |
 | [`research_notes/…/organizacion_evento.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/organizacion_evento.md) | Pistas, cronometraje, formatos, homologación, categorías, calendario, presupuesto, seguridad LiPo y plantillas de reglamento reutilizables. |
 | [`hardware/modelo_3d_veloz/`](hardware/modelo_3d_veloz/) | **Robot A** (220 g de succión): modelo 3D, conexiones y pendientes. Compra: [`lista_robot_veloz.md`](hardware/lista_robot_veloz.md). |
-| [`hardware/modelo_3d_robot_b/`](hardware/modelo_3d_robot_b/) | **Robot B** (500 g de succión): modelo 3D y pendientes. Compra: [`lista_robot_b.md`](hardware/lista_robot_b.md). |
+| [`hardware/modelo_3d_robot_b/`](hardware/modelo_3d_robot_b/) | **Robot B** (500 g de succión): modelo 3D y pendientes. Compra, unos $7,000 MXN: [`lista_robot_b.md`](hardware/lista_robot_b.md). Robots en que se basa: [`referencias_competencia.md`](hardware/referencias_competencia.md). |
 | [`hardware/lista_comun.md`](hardware/lista_comun.md) | Piezas menores, herramientas que se comparten y tiendas en Guadalajara. |
 | [`hardware/esquematicos/`](hardware/esquematicos/) | Esquemático de la Black Pill y notas del módulo BMI270. |
 | [`hardware/convertidor_boost.md`](hardware/convertidor_boost.md) | Cómo funciona un boost y si conviene en estos robots. |

@@ -1,6 +1,12 @@
 /* Simulador plano del robot: cuerpo rígido, dos llantas que patinan, rueda loca,
  * motores de CD, turbina, 8 sensores con mancha y ruido. SI en todo. */
 #include "../firmware/core/siguelineas.h"
+#ifndef X_IMU
+#define X_IMU 0.081   /* m del eje al giroscopio: adelante y a la derecha */
+#endif
+#ifndef Y_IMU
+#define Y_IMU 0.016
+#endif
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -226,7 +232,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             ol += DT * (tl - XL * R) / J; or_ += DT * (tr - XR * R) / J;
             ax += DT / 0.005 * (X / m->masa - ax);
             double du = X / m->masa + v * w, dv = Y / m->masa - u * w;
-            sax += X / m->masa - (0.081 - m->com) * w * w + 0.016 * M / m->inercia; say += Y / m->masa + (0.081 - m->com) * M / m->inercia + 0.016 * w * w;   /* w es positivo a la izquierda */
+            sax += X / m->masa - (X_IMU - m->com) * w * w + Y_IMU * M / m->inercia; say += Y / m->masa + (X_IMU - m->com) * M / m->inercia + Y_IMU * w * w;   /* w es positivo a la izquierda */
             u += DT * du; v += DT * dv; w += DT * M / m->inercia;
             x += DT * (u * cos(th) - v * sin(th)); y += DT * (u * sin(th) + v * cos(th)); th += DT * w;
             al = ol * R * DT; ar = or_ * R * DT; dl += al; dr += ar;

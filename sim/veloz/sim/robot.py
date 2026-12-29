@@ -85,7 +85,7 @@ CUERPOS = {
     "b_sb": dict(masa=0.280, com=0.0175, altura=0.0125, inercia=0.00088, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     # Versiones ligeras, medidas en su modelo 3D con 5 g de cables: placa delgada, tornillos de aluminio, batería de 300 mAh
     "h": dict(masa=0.1960, com=0.0251, altura=0.0114, inercia=0.00067, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
-    "b": dict(masa=0.2510, com=0.0201, altura=0.0115, inercia=0.00080, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
+    "b": dict(masa=0.2870, com=0.0192, altura=0.0136, inercia=0.00098, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
     "d": dict(masa=0.2410, com=0.0204, altura=0.0115, inercia=0.00074, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
     "a": dict(masa=0.2350, com=0.0209, altura=0.0115, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
     "c": dict(masa=0.2120, com=0.0238, altura=0.0115, inercia=0.00076, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.117),

@@ -896,10 +896,14 @@ static int punta(sl_robot *r, const float v[SL_SENSORES], float suma, float dx) 
 #define A_FIG 12.0f        /* m/s2 */
 #endif
 #ifndef X_IMU
+#ifndef X_IMU
 #define X_IMU 0.081f        /* m del eje al BMI270, hacia adelante */
 #endif
+#endif
+#ifndef Y_IMU
 #ifndef Y_IMU
 #define Y_IMU 0.016f        /* m hacia la derecha */
+#endif
 #endif
 #ifndef T_CON_A
 #define T_CON_A 0.03f        /* s */

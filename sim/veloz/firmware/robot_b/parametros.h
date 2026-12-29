@@ -11,6 +11,8 @@
 #define A_AGARRE 23.0f
 #define X_ADEL 0.005f
 #define BRAZO 0.152f
+#define X_IMU 0.086f
+#define Y_IMU 0.014f
 #define V_LLENA 12.6f
 #define V_SUPUESTA 11.4f
 #define T_ARRANQUE 40
