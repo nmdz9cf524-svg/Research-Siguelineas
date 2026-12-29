@@ -57,7 +57,7 @@ El filamento, el cargador, la bolsa para LiPo y los lentes van aparte porque se 
 
 ## Por qué conviene más que el A
 
-En la pista más complicada, en simulación, termina 1732 de 2000 vueltas en 18.3 s; el A, 1604 en 22.3 s. Con las mismas piezas comunes, el B cuesta unos $50 menos. Aun con solo 220 g reales de succión sigue siendo más rápido (20.0 s), aunque termina menos vueltas. [Resultados completos](../sim/veloz/README.md).
+En la pista más complicada, en simulación, termina 1689 de 2000 vueltas en 18.6 s; el A, 1604 en 22.3 s. Aun con solo 220 g reales de succión sigue siendo más rápido (19.8 s), aunque termina menos vueltas que el A. [Resultados completos](../sim/veloz/README.md).
 
 ## Antes de comprar
 

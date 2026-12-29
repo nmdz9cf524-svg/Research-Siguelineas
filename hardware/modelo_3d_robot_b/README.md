@@ -4,7 +4,7 @@
 
 > **Todavía no se arma.** Nada se ha construido ni medido. Alguien con experiencia debe revisar el diseño antes de fabricarlo o usarlo.
 
-Modelo interactivo (privado): <https://claude.ai/artifact/E6qPq77Y7bXesKtJxq3b26>. Lista de compra: [`lista_robot_b.md`](../lista_robot_b.md). Robots en que se basa: [`referencias_competencia.md`](../referencias_competencia.md).
+Modelo interactivo: <https://claude.ai/artifact/E6qPq77Y7bXesKtJxq3b26>. En **Try it**, la escena "Pista complicada" repite una vuelta típica del simulador (22.2 m en 18.1 s). Lista de compra: [`lista_robot_b.md`](../lista_robot_b.md). Robots en que se basa: [`referencias_competencia.md`](../referencias_competencia.md).
 
 ## Medidas
 
