@@ -82,8 +82,8 @@ CUERPOS = {
     "b_n20": dict(masa=0.229, com=0.0214, altura=0.0123, inercia=0.00073, empuje=4.9, via=0.117, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     "b_sb": dict(masa=0.280, com=0.0175, altura=0.0125, inercia=0.00088, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     # Versiones ligeras, medidas en su modelo 3D con 5 g de cables: placa delgada, tornillos de aluminio, batería de 300 mAh
-    "a": dict(masa=0.1904, com=0.0231, altura=0.0115, inercia=0.00060, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
-    "b": dict(masa=0.2429, com=0.0184, altura=0.0116, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
+    "a": dict(masa=0.1927, com=0.0251, altura=0.0114, inercia=0.00067, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
+    "b": dict(masa=0.2450, com=0.0201, altura=0.0115, inercia=0.00080, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
     "b_sb2b": dict(masa=0.309, com=0.0160, altura=0.0125, inercia=0.00094, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
     "b_sb74": dict(masa=0.268, com=0.0185, altura=0.0125, inercia=0.00085, empuje=4.9, via=0.135, com_turbina=0.038, loca=0.122, sensor=0.14, mu=0.9, radio=0.010, ancho=0.04),
 }
@@ -96,6 +96,8 @@ def variado(semilla, par=0.022, cuerpo=None):
     d = dict(CUERPOS[cuerpo]) if cuerpo else dict(masa=MASA)
     mu, k, m, f = g.uniform(0.9, 1.1), g.uniform(0.9, 1.1), g.uniform(0.95, 1.05), g.uniform(0.9, 1.0)
     d.setdefault('volt', float(os.environ.get('VOLT', 6)))
+    if 'LLENA' in os.environ:   # sin medir la batería: su voltaje ya con carga cambia la succión y los motores
+        v = float(os.environ['LLENA']) * g.uniform(0.86, 0.96); d['volt'] = v; f *= (v / float(os.environ['LLENA'])) ** 2
     d.update(mu=d.get("mu", 0.9) * mu, par=par * k, masa=d["masa"] * m, empuje=d.get("empuje", 2.1) * f)
     return nominal(**d)
 
@@ -106,7 +108,9 @@ def duro(semilla, par=0.022, cuerpo=None):
     r = variado(semilla, par, cuerpo)
     r.mu *= g.uniform(0.75, 1.0)
     r.empuje *= g.uniform(0.6, 1.0)
-    r.volt *= g.uniform(0.85, 1.0)
+    b = g.uniform(0.92, 1.0) if "LLENA" in os.environ else g.uniform(0.85, 1.0)
+    r.volt *= b
+    if "LLENA" in os.environ: r.empuje *= b * b
     r.ruido, r.desajuste = g.uniform(0.03, 0.08), g.uniform(0.05, 0.10)
     return r
 

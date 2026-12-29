@@ -182,6 +182,9 @@ void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
         r->casillas = 0;
     }
     r->p = *p;
+#ifdef SL_REGLETA16
+    r->reg_n = r->reg_i = 0; r->reg_x[0] = r->reg_g[0] = 0;
+#endif
     r->modo = modo;
     r->e = r->e_ant = r->de = r->t = r->t_perdida = r->t_negro = r->s = r->s_curva = r->hueco = r->k_med = r->d_acum = r->g_acum = 0;
     r->base = p->v_curva;
@@ -478,14 +481,36 @@ static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nu
 }
 
 #ifdef SL_REGLETA16
-/* Reparte las 16 lecturas en lugares separados 9.525 mm, que es como piensa el resto del programa. */
-void sl_regleta(const float leido[SL_FISICOS], float linea[SL_SENSORES]) {
-    int i, j;
+#ifndef COMBA
+#define COMBA 3.25f          /* 1/m: el sensor a x metros del centro queda COMBA*x*x más atrás */
+#endif
+#ifndef T_COLA
+#define T_COLA 0.030f        /* s: lectura más vieja que se usa */
+#endif
+/* La regleta es un arco y su centro ve todo antes que las orillas: una franja ancha parecería abrirse en dos.
+ * Cada lugar de la fila recta toma la lectura de cuando pasó por donde ahora van las orillas,
+ * corrida de lado por lo que giró desde entonces. Quedan separados 9.525 mm, como piensa el resto del programa. */
+void sl_regleta(sl_robot *r, const float leido[SL_FISICOS], float linea[SL_SENSORES], float dt) {
+    int i, j, k, n, a, b, c;
+    const float x0 = CENTRO * PASO_MM * 0.001f;
+    a = r->reg_i; b = (a + 1) % SL_COLA;
+    for (i = 0; i < SL_FISICOS; i++) r->reg_f[b][i] = leido[i];
+    r->reg_x[b] = r->reg_n ? r->reg_x[a] + r->v * dt : 0;
+    r->reg_g[b] = r->reg_n ? r->reg_g[a] + r->giro * dt : 0;
+    r->reg_i = b; if (r->reg_n < SL_COLA) r->reg_n++;
+    n = (int)(T_COLA / dt); if (n > r->reg_n - 1) n = r->reg_n - 1;
     for (i = 0; i < SL_SENSORES; i++) {
-        float x = ((float)i - CENTRO) * PASO_MM / SL_PASO16 + (SL_FISICOS - 1) * 0.5f, f;
-        j = (int)x; if (j > SL_FISICOS - 2) j = SL_FISICOS - 2;
-        f = x - (float)j;
-        linea[i] = leido[j] * (1 - f) + leido[j + 1] * f;
+        float x = ((float)i - CENTRO) * PASO_MM * 0.001f, f, mejor = 1e9f;
+        /* lugar que hay que mirar: de frente, donde van las orillas; en reversa, donde va el centro */
+        float meta = r->reg_x[b] + COMBA * x * x - (r->v >= 0 ? COMBA * x0 * x0 : 0);
+        for (k = 0, j = c = b; k <= n; k++, c = (c + SL_COLA - 1) % SL_COLA) {
+            f = fabsf(r->reg_x[c] - meta);
+            if (f < mejor - 1e-5f) { mejor = f; j = c; }
+        }
+        f = (x + BRAZO * (r->reg_g[b] - r->reg_g[j])) * 1000 / SL_PASO16 + (SL_FISICOS - 1) * 0.5f;
+        f = f < 0 ? 0 : f > SL_FISICOS - 1.001f ? SL_FISICOS - 1.001f : f;
+        k = (int)f; f -= (float)k;
+        linea[i] = r->reg_f[j][k] * (1 - f) + r->reg_f[j][k + 1] * f;
     }
 }
 #endif

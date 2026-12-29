@@ -90,6 +90,12 @@ static double negro(double x, double y) {
     return FIG && ix >= 0 && iy >= 0 && ix < NX && iy < NY ? fmax(v, FIG[iy * NX + ix]) : v;
 }
 double sim_ver(double x, double y) { return negro(x, y); }   /* para dibujar la pista */
+#ifndef CURVA
+#define CURVA 1.0
+#endif
+#ifdef SL_REGLETA16      /* TRACE PRO: posiciones medidas en la foto de la tienda, a escala de sus 135 mm */
+static const double SX_[8] = {.0036, .0109, .0186, .0258, .0334, .0410, .0489, .0563}, SY_[8] = {.0001, .0005, .0012, .0023, .0037, .0054, .0078, .0103};
+#endif
 static double azar(unsigned long long *s) { /* -1..1, tipo triangular */
     double r = 0; int i;
     for (i = 0; i < 2; i++) { *s = *s * 6364136223846793005ULL + 1442695040888963407ULL; r += (double)(*s >> 33) / 2147483648.0 - 0.5; }
@@ -105,17 +111,30 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
     double x = PX[0] - (m->sensor - m->com) * cos(th), y = PY[0] - (m->sensor - m->com) * sin(th);
     double u = 0, v = 0, w = 0, ol = 0, or_ = 0, al = 0, ar = 0, ax = 0, fan = 0;
     double av = 0, dl = 0, dr = 0; float adc[SL_SENSORES], ant[SL_SENSORES]; sl_salida z = {0, 0, 0};
-    double gl = 1 + m->desajuste * azar(&s), gr = 1 + m->desajuste * azar(&s), gan[SL_SENSORES];
+    double gl = 1 + m->desajuste * azar(&s), gr = 1 + m->desajuste * azar(&s), gan[16];
     sim_res q = {0}; double i2 = 0; int pat = 0; double aire = 0;
     double gir = 0, gesc = 1 + 0.02 * azar(&s), gsesgo = 0.02 * azar(&s); int ENCODER = c->modo != SL_GIRO || m->encoder > 0.5;
-    for (i = 0; i < SL_SENSORES; i++) { gan[i] = 1 + 0.1 * azar(&s); ant[i] = 0; }
+    for (i = 0; i < 16; i++) gan[i] = 1; for (i = 0; i < SL_SENSORES; i++) ant[i] = 0;
+#ifdef SL_REGLETA16
+    for (i = 0; i < 16; i++) gan[i] = 1 + 0.1 * azar(&s);
+#endif
+    for (i = 0; i < SL_SENSORES && SL_SENSORES == 8; i++) { gan[i] = 1 + 0.1 * azar(&s); ant[i] = 0; }
     for (paso = 0; paso * DT < limite; paso++) {
         if (paso % 5 == 0) {
             double sx = x + (m->sensor - m->com) * cos(th), sy = y + (m->sensor - m->com) * sin(th), mej = 1e9; int bi = ci;
+#ifdef SL_REGLETA16
+            float f16[16];
+            for (i = 0; i < 16; i++) { /* izquierda a derecha; las puntas del arco quedan atrás */
+                int h = i < 8 ? 7 - i : i - 8; double o = i < 8 ? -SX_[h] : SX_[h], b = -SY_[h] * CURVA;
+                f16[i] = (float)fmin(1, fmax(0, gan[i] * negro(sx + b * cos(th) + o * sin(th), sy + b * sin(th) - o * cos(th)) + m->ruido * azar(&s)));
+            }
+            sl_regleta(c, f16, adc, 0.001f);
+#else
             for (i = 0; i < SL_SENSORES; i++) { /* izquierda a derecha */
                 double o = (i - (SL_SENSORES - 1) * 0.5) * PASO_S;
                 adc[i] = (float)fmin(1, fmax(0, gan[i] * negro(sx + o * sin(th), sy - o * cos(th)) + m->ruido * azar(&s)));
             }
+#endif
             for (k = -10; k <= 25; k++) { int j = ((ci + k) % NP + NP) % NP; double d = hypot(sx - PX[j], sy - PY[j]); if (QX) d = fmin(d, hypot(sx - QX[j], sy - QY[j])); if (d < mej) { mej = d; bi = ci + k; } }
             ci = bi; av = ci * LARGO / NP;
             if (mej > q.e_max) q.e_max = mej;
@@ -150,7 +169,13 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             nl = nr = 0.5 * (P + F - nc);
             dn = m->masa * u * w * m->altura / VIA_R; /* carga hacia la llanta de afuera */
             nl -= dn; nr += dn; if (nl < 0) nl = 0; if (nr < 0) nr = 0;
-            double lim = m->volt, vl = fmax(-lim, fmin(lim, z.v_izq)), vr = fmax(-lim, fmin(lim, z.v_der));
+            double lim = m->volt;
+#ifdef V_SUPUESTA      /* el programa no mide la batería: supone este voltaje */
+            double kb = lim / V_SUPUESTA;
+#else
+            double kb = 1;
+#endif
+            double vl = fmax(-lim, fmin(lim, kb * z.v_izq)), vr = fmax(-lim, fmin(lim, kb * z.v_der));
             double tl = gl * m->par * (vl / 6 - ol / W0_6V), tr = gr * m->par * (vr / 6 - or_ / W0_6V);
             { double il = I0_6V * (vl / 6 - ol / W0_6V), ir = I0_6V * (vr / 6 - or_ / W0_6V); i2 += fmax(il * il, ir * ir); }
             double lat = v - w * m->com; /* velocidad lateral en el eje */

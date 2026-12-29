@@ -1,4 +1,4 @@
-"""Prueba un robot (8 sensores, giroscopio, sin memoria): vueltas normales, en mal día, en pistas al
+"""Prueba un robot (regleta de 16 sensores, giroscopio, sin memoria): vueltas normales, en mal día, en pistas al
 azar, con tramos blancos y con figuras sobre la línea. Nada de esto se usó para ajustar. Uso: ../validar.sh"""
 import json
 import os

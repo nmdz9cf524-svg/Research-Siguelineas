@@ -7,14 +7,17 @@
 #ifndef SL_SENSORES
 #define SL_SENSORES 8
 #endif
-#ifdef SL_REGLETA16       /* TRACE PRO: 16 sensores en arco. El control recibe 12 lecturas parejas, cada 9.525 mm */
+#ifdef SL_REGLETA16       /* TRACE PRO: 16 sensores en arco. El control recibe 8 lecturas parejas de la parte central, cada 9.525 mm */
 #undef SL_SENSORES
-#define SL_SENSORES 12
+#ifndef SL_VIRTUALES
+#define SL_VIRTUALES 8
+#endif
+#define SL_SENSORES SL_VIRTUALES
 #define SL_FISICOS 16
+#define SL_COLA 32           /* lecturas guardadas: a 1 kHz, 32 ms */
 #ifndef SL_PASO16
 #define SL_PASO16 7.5f    /* mm entre sensores, medido en la foto de la tienda */
 #endif
-void sl_regleta(const float leido[SL_FISICOS], float linea[SL_SENSORES]);
 #endif
 #define SL_MAPA 3000      /* casillas del mapa */
 #define SL_CASILLA 0.01f  /* metros por casilla: hasta 30 m de pista */
@@ -83,11 +86,19 @@ typedef struct {
     float v, w_ref, k_freno, k_guia, v_meta, t_ciego, tras_cruce, d_cambio, d_duda, d_indicio, d_raro, w_est, d_sin, d_pegada, d_ancha, d_recta, x_pasa, d_giro, e_ref, d_junta, g_min;
     float th, th0, th_f, y, d_izq, d_der, d_alin, d_fig, t_forz, d_rev, d_or0, d_or7; /* rumbo, y rumbo que se llevaba al llegar a la figura */
     int fig, esquina, sal, dos, barra, forz, atras, vio_blanco;
+#ifdef SL_REGLETA16
+    float reg_f[SL_COLA][SL_FISICOS], reg_x[SL_COLA], reg_g[SL_COLA]; /* últimas lecturas, con el avance y el rumbo de cada una */
+    int reg_n, reg_i;
+#endif
     int invertido;            /* 1: la línea es blanca entre bordes negros */
     float curva[SL_MAPA];     /* curvatura de la vuelta aprendida (1/m) */
     float veloc[SL_MAPA];     /* velocidad planeada (m/s) */
 } sl_robot;
 
+#ifdef SL_REGLETA16
+/* De las 16 lecturas del arco a una fila recta. Llamar antes de cada sl_paso, con r->giro ya escrito. */
+void sl_regleta(sl_robot *r, const float leido[SL_FISICOS], float linea[SL_SENSORES], float dt);
+#endif
 void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo);
 /* Tras una vuelta en SL_APRENDER, convierte la curvatura en perfil de velocidad. */
 void sl_planear(sl_robot *r, const sl_param *p);

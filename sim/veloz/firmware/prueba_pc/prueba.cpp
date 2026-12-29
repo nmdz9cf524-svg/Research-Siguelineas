@@ -1,4 +1,5 @@
 /* Compila blackpill.ino en la PC y revisa el arranque y cada paro. Ver correr.sh. */
+#include <cstring>
 #include "Arduino.h"
 #include "../blackpill/blackpill.ino"
 Mundo M; Serie Serial1; Perro IWatchdog; Bus SPI; void imuCS(int v) { SPI.cs(v); }
@@ -17,6 +18,7 @@ static int malas = 0;
 static void revisa(const char *n, bool ok) { printf("%s  %s\n", ok ? "bien " : "FALLA", n); malas += !ok; }
 /* c: lugar de la línea contado cada 9.525 mm; 3.5 es el centro */
 static float mm(int i) { return (i - 7.5f) * SL_PASO16; }
+const float COMBA_REAL = 3.25f;   /* 1/m, curva de la TRACE PRO medida en la foto */
 static void linea(float c) { for (int i = 0; i < 16; i++) { float d = 0.5f - (fabsf(mm(i) - (c - 3.5f) * 9.525f) - 9.5f) / 6; M.negro[i] = d < 0 ? 0 : d > 1 ? 1 : d; } }
 static void blanca(float c) {   /* tramo invertido: línea blanca con bordes negros de 30 mm */
   linea(c); for (int i = 0; i < 16; i++) M.negro[i] = fabsf(mm(i) - (c - 3.5f) * 9.525f) > 39.5f ? 0 : 1 - M.negro[i];
@@ -70,9 +72,21 @@ int main() {
   revisa("línea a la derecha: la llanta izquierda empuja más", izq() > der());
   linea(3.5f); correr(0.1f); M.gz = -60; correr(0.05f);
   revisa("si gira solo a la derecha, corrige a la izquierda", der() > izq());
-  { float r[16], n[SL_SENSORES]; uint64_t a0 = M.us; linea(6.0f); leerRegleta(r); for (float &x : r) x = (x - 600) / 2800; sl_regleta(r, n);
-    float w = 0, m = 0; for (int i = 0; i < SL_SENSORES; i++) { w += n[i]; m += n[i] * (i - 5.5f) * 9.525f; }
-    printf("   lectura de la regleta: %.2f ms\n", (M.us - a0) * 1e-3f); revisa("la regleta ubica bien la línea", fabsf(m / w - 2.5f * 9.525f) < 1.5f); }
+  { static sl_robot q; float r[16], n[SL_SENSORES]; memset(&q, 0, sizeof q); uint64_t a0 = M.us; linea(4.5f); leerRegleta(r); a0 = M.us - a0;
+    for (float &x : r) x = (x - 600) / 2800;
+    sl_regleta(&q, r, n, 0.001f);
+    float w = 0, m = 0; for (int i = 0; i < SL_SENSORES; i++) { w += n[i]; m += n[i] * (i - (SL_SENSORES - 1) * 0.5f) * 9.525f; }
+    printf("   lectura de la regleta: %.2f ms\n", a0 * 1e-3f); revisa("la regleta ubica bien la línea", fabsf(m / w - 9.525f) < 1.5f);
+    /* franja atravesada, a 1 m/s: el centro del arco la pisa 3.6 ms antes que el sensor a 33 mm */
+    memset(&q, 0, sizeof q); q.v = 1; int t0 = 0, t1 = 0;
+    for (int t = 1; t < 60 && !t1; t++) {
+      for (int i = 0; i < 16; i++) { float x = (i - 7.5f) * 0.0075f; r[i] = t * 0.001f - COMBA_REAL * x * x > 0.020f; }
+      sl_regleta(&q, r, n, 0.001f);
+      int c = 0; for (float x : n) c += x > 0.5f;
+      if (c && !t0) t0 = t;
+      if (c == SL_SENSORES) t1 = t;
+    }
+    snprintf(b, sizeof b, "una franja atravesada llega pareja: %d ms", t1 - t0); revisa(b, t1 && t1 - t0 <= 1); }
   revisa("el perro guardián nunca se quedó sin comer", !colgado);
   printf(malas ? "%d FALLAS\n" : "todo bien\n", malas);
   return malas;

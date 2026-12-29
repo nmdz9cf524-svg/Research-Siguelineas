@@ -10,6 +10,7 @@
 #define T_MOTOR 0.281f
 #define A_AGARRE 23.0f
 #define X_ADEL -0.01f
+#define BRAZO 0.152f
 #define V_LLENA 12.6f
 #define V_SUPUESTA 11.4f
 #define T_ARRANQUE 40

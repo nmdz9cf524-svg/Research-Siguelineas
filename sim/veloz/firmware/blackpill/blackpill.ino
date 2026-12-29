@@ -299,7 +299,7 @@ void loop() {
     float x = (crudo[i] - sMin[i]) / (sMax[i] - sMin[i]);
     crudo[i] = x < 0 ? 0 : (x > 1 ? 1 : x);
   }
-  sl_regleta(crudo, linea);
+  sl_regleta(&robot, crudo, linea, dt);
   sl_salida u = sl_paso(&robot, linea, 0, 0, dt);
   if (robot.detenido) { detener(); return; }
   motor(PWM_IZQ, IZQ1, IZQ2, u.v_izq);
