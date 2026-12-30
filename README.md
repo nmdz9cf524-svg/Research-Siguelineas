@@ -6,6 +6,7 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 
 | Archivo | Qué contiene |
 |---|---|
+| [`competencia/`](competencia/) | **Competencia de velocistas:** borrador del reglamento y dos pistas de ejemplo a escala. |
 | [`reports/Competencia siguelíneas de velocidad.md`](reports/Competencia%20siguel%C3%ADneas%20de%20velocidad.md) | **Reporte principal.** Reglamentos comparados, escena en México y LatAm, hardware y costos por nivel, software y control, licencias de repos, recursos, organización del evento, propuesta concreta para CUCEI y la lista de datos a verificar. |
 | [`research_notes/…/reglamentos_internacionales.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/reglamentos_internacionales.md) | RobotChallenge, Robochallenge (Rumania), Robotex, RoboGames, OSHWDem, Robotrace NTF, RoboCore, Robotic Day, MEB Turquía, LatAm. |
 | [`research_notes/…/mexico_latam.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/mexico_latam.md) | MECAMEX, TMR, Robomatrix, Talent Land, UPY, IPN, IEEE RAS CUCEI, Perú, Colombia, Ecuador, Brasil, Chile; proveedores en México. |
