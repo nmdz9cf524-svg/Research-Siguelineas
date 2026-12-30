@@ -4,16 +4,16 @@
 
 > **Todavía no se arma.** Nada se ha construido ni medido. Alguien con experiencia debe revisar el diseño antes de fabricarlo o usarlo.
 
-Modelo interactivo: <https://claude.ai/artifact/E6qPq77Y7bXesKtJxq3b26> (público). **Build it** trae las instrucciones de armado paso a paso. En **Try it**, la escena "Pista complicada" repite una vuelta típica del simulador (22.2 m en 17.4 s). Lista de compra: [`lista_robot_b.md`](../lista_robot_b.md). El otro robot: [`modelo_3d_robot_b2/`](../modelo_3d_robot_b2/).
+Modelo interactivo: <https://claude.ai/artifact/E6qPq77Y7bXesKtJxq3b26> (público). **Build it** trae las instrucciones de armado paso a paso. En **Try it**, la escena "Pista complicada" repite una vuelta típica del simulador (22.2 m en 17.4 s; se grabó con patín en vez de rueda loca). Lista de compra: [`lista_robot_b.md`](../lista_robot_b.md). El otro robot: [`modelo_3d_robot_b2/`](../modelo_3d_robot_b2/).
 
 ## Medidas
 
 | | |
 |---|---|
 | Motores | Silverback 5:1, 12 V, 29 g cada uno |
-| Peso estimado | **262 g** con alarma, **253 g** sin ella para competir. La simulación suma 8 g supuestos de cables y soldadura |
+| Peso estimado | **266 g** con alarma, **257 g** sin ella para competir. La simulación suma 8 g supuestos de cables y soldadura |
 | Ancho | 178 mm |
-| Largo | 212 mm con la regleta a 152 mm del eje; unos 185 mm con la regleta a 125 mm |
+| Largo | 213 mm con la regleta a 152 mm del eje; unos 185 mm con la regleta a 125 mm |
 | Placa | FR4 de **0.8 mm**, 100 × 92.3 mm |
 | Turbina | Centrada, 38 mm delante del eje |
 | Giroscopio | 86 mm delante del eje y 14 mm a la derecha |
@@ -26,8 +26,8 @@ Modelo interactivo: <https://claude.ai/artifact/E6qPq77Y7bXesKtJxq3b26> (públic
 |---|---|---|
 | Motores, cada uno | 29 g | 29 g (los mismos) |
 | Placa | 15 g, de 1.0 mm | 10.5 g, de 0.8 mm con ventanas |
-| Rueda loca | 5 g | Patín de UHMW o PTFE, 0.5 g |
-| Portasensor y guías | 10.9 g | 6.1 g |
+| Rueda loca | 5 g | 5 g (la misma; por decisión del equipo no se usa patín) |
+| Portasensor y guías | 10.9 g | 6.0 g |
 | Tapas de motores y batería, capucha | 12.3 g | 5.8 g |
 | Black Pill | 9 g, con tiras | 6 g, soldada directo |
 | Botón | 2 g | 0.4 g, de 6 × 6 mm |
@@ -44,7 +44,7 @@ El margen pedido es 2. Son cálculos: la impresión real puede aguantar mucho me
 | Prueba | Margen |
 |---|---|
 | Dedo que empuja la rejilla con 30 N | 2.39 |
-| Golpe en la nariz, 20 N hacia atrás y 20 N hacia arriba | 2.24 |
+| Golpe en la nariz, 20 N hacia atrás y 20 N hacia arriba | 2.77 |
 | Jalar la llave con 60 N | 2.48 |
 | Choques entre piezas, regleta a 152 y 125 mm | Ninguno |
 
@@ -83,5 +83,7 @@ Fijar la base a la mesa y el robot a la base (2 tornillos M3 × 12) antes de enc
 8. **Paro a distancia.** Probarlo con las llantas al aire.
 9. **Programa sin probar en hardware.** La turbina sale limitada a 30 % hasta medir su corriente.
 10. **LiPo.** Cargarla en 3S a 0.4 A, en su bolsa y con alguien vigilando. Desechar cualquiera golpeada o inflada.
+
+- **Rueda loca.** Medirla antes de imprimir: el modelo supone 10 mm de alto y 18 mm entre tornillos. Lleva 2 tornillos M2 × 6 y sus tuercas. Limpiar la bola antes de cada carrera.
 
 Esta revisión puede haber pasado cosas por alto.

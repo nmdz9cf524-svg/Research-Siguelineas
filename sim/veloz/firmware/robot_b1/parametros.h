@@ -7,7 +7,7 @@
 #define VIA 0.135f
 #define V_POR_MS 2.292f
 #define V_MOTOR 10.83f
-#define T_MOTOR 0.302f
+#define T_MOTOR 0.308f
 #define A_AGARRE 23.0f
 #define X_ADEL 0.005f
 #define BRAZO 0.152f

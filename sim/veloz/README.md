@@ -7,8 +7,8 @@
 Los tres usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los motores para calcular la velocidad. **Sin memoria de pista, sin encoders y sin sensor de batería.**
 
 - **A:** 220 g de succión, Silverback a 7.4 V.
-- **B1:** 500 g de succión, Silverback a 11.1 V, 261 g con cables.
-- **B2:** 500 g de succión, Pololu 10:1 de 6 V limitados a 7.4 V, 222 g con cables.
+- **B1:** 500 g de succión, Silverback a 11.1 V, 266 g con cables.
+- **B2:** 500 g de succión, Pololu 10:1 de 6 V limitados a 7.4 V, 227 g con cables.
 
 ## Resultados
 
@@ -22,6 +22,8 @@ La mitad de las vueltas son en "mal día": llanta sucia, batería baja, turbina 
 | Pistas al azar, con huecos cerca de curvas | 134 de 160 | 136 de 160 | 126 de 160 |
 
 **Ninguno llegó a 2000 de 2000.** Las 500 pistas del examen no se usaron para afinar.
+
+**El examen se hizo con un patín en la nariz.** Los robots ahora llevan rueda loca, que pesa 4.5 g más. En una comparación con las mismas 100 pistas complicadas (400 vueltas), con rueda loca el B1 terminó 343 en 18.1 s y el B2 345 en 17.4 s; con patín, 349 en 17.8 s y 351 en 17.0 s. El examen completo no se repitió.
 
 El B anterior pesaba 287 g con cables: 1689 de 2000 en 18.6 s.
 

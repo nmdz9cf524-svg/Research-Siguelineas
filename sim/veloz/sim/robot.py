@@ -86,8 +86,8 @@ CUERPOS = {
     # Versiones ligeras, medidas en su modelo 3D con 5 g de cables: placa delgada, tornillos de aluminio, batería de 300 mAh
     "h": dict(masa=0.1960, com=0.0251, altura=0.0114, inercia=0.00067, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.117),
     # B1: Silverback 5:1. B2: Pololu 10:1 de 6 V. Medidas del modelo 3D sin alarma, con 8 g supuestos de cables, soldadura y cinta.
-    "b1": dict(masa=0.2610, com=0.0148, altura=0.0131, inercia=0.00080, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.1, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
-    "b2": dict(masa=0.2220, com=0.0174, altura=0.0137, inercia=0.00072, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.1, radio=0.010, empuje=4.9, ancho=0.04, via=0.117),
+    "b1": dict(masa=0.2655, com=0.0174, altura=0.0131, inercia=0.00090, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=4.9, ancho=0.04, via=0.135),
+    "b2": dict(masa=0.2265, com=0.0203, altura=0.0137, inercia=0.00082, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=4.9, ancho=0.04, via=0.117),
     "d": dict(masa=0.2410, com=0.0204, altura=0.0115, inercia=0.00074, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
     "a": dict(masa=0.2350, com=0.0209, altura=0.0115, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
     "c": dict(masa=0.2120, com=0.0238, altura=0.0115, inercia=0.00076, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.117),

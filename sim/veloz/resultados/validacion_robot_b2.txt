@@ -1,4 +1,5 @@
 Robot B2, 222 g con cables y sin alarma, 30 de diciembre de 2026. Simulación.
+Hecho con patin en la nariz. Con rueda loca (4.5 g mas), pistas 1200 a 1299 de "todo": rueda loca 345/400 17.35s, patin 351/400 17.04s.
 Columnas: prueba, nor = día normal / mal = mal día, vueltas terminadas, tiempo promedio. El número de cada título es la distancia de salida en metros.
 todo = figuras que se rodean y que estorban, tramos blancos, punteadas y cruces: 500 pistas que no se usaron para afinar, 4 vueltas en cada una.
 "succion x0.7" = la turbina jala 70 % de lo supuesto (pistas 2900 a 2939).

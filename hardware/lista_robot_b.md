@@ -53,7 +53,7 @@ Si hay que recortar: tornillos de acero en vez de aluminio (unos $100 menos y un
 | Cable de silicón **14 AWG**, rojo y negro (el de E-Robots llega solo a 16 AWG) | 1 m de cada uno | Tienda local (**estimado**) | $40–60 |
 | PCB de **0.8 mm**, 5 piezas, con envío | 1 pedido | [JLCPCB](https://jlcpcb.com/) o [PCBWay](https://www.pcbway.com/) (**estimado, falta cotizar con `placa.dxf` e impuestos**) | $300–500 |
 | Envíos nacionales | varios | **Estimado**; E-Robots lo calcula en el carrito | $200–300 |
-| Barra de UHMW o PTFE de 10 mm (patín), cincho de velcro (tapa de batería y alarma), cinta Kapton y botón de 6 × 6 mm | 1 | Tienda local o Mercado Libre (**estimado, sin cotizar**) | $150–250 |
+| Mini rueda loca de bola metálica de 3/8" (alto de unos 10 mm), cincho de velcro (tapa de batería y alarma), cinta Kapton y botón de 6 × 6 mm | 1 | Tienda local o Mercado Libre (**estimado, sin cotizar**) | $150–250 |
 | **Subtotal** | | | **$1,116–1,577** |
 
 ## Repuesto
@@ -75,9 +75,11 @@ En la pista más complicada, en simulación:
 |---|---|---|---|
 | Termina, de 2000 | 1604 | 1706 | **1723** |
 | Tiempo | 22.3 s | 17.9 s | **17.1 s** |
-| Peso sin alarma ni cables | 229 g | 253 g | **214 g** |
+| Peso sin alarma ni cables | 229 g | 257 g | **218 g** |
 
 **El B2 es más ligero y rápido.** A cambio, sus motores trabajan arriba de su voltaje (7.4 V en motores de 6 V), duran menos y dependen de cargar el programa correcto. **El B1 perdona más errores.** [Resultados completos](../sim/veloz/README.md).
+
+Los tiempos son con patín; con la rueda loca que llevan ahora, tardaron 0.2–0.3 s más en una prueba más corta.
 
 ## Antes de comprar
 
