@@ -301,7 +301,7 @@ void sl_iniciar(sl_robot *r, const sl_param *p, sl_modo modo) {
     r->ox = r->oy = r->op = 0; r->rn = 0; r->busca = r->regresa = 0; r->x = r->d_hueco = r->recto = r->e_punta = r->d_maciza = r->d_abre = 0; r->abre = r->arco = r->visto = 0; r->mide_i = r->mide_a = 0; r->acel = r->giro_a = r->dgiro = r->d_llena = r->f_dv = r->f_ax = r->acel_y = r->v_lat = 0; r->t_blanco = r->abierto = 0; r->agarre = 1; r->corriente[0] = r->corriente[1] = r->u_ant[0] = r->u_ant[1] = r->u_fil[0] = r->u_fil[1] = 0; r->bat = 1; r->f_du = r->f_q = 0; r->th = r->th0 = r->th_f = r->y = r->d_alin = r->d_fig = r->t_forz = 0;
     r->d_izq = r->d_der = 1;
     r->sal = r->atras = r->esquina = r->fig = r->forz = r->vio_blanco = 0;
-    r->lado = r->detenido = r->en_curva = r->invertido = 0;
+    r->lado = r->detenido = r->en_curva = r->invertido = r->atasco = 0; r->t_atasco[0] = r->t_atasco[1] = 0;
 }
 
 void sl_planear(sl_robot *r, const sl_param *p) {
@@ -871,6 +871,12 @@ static int punta(sl_robot *r, const float v[SL_SENSORES], float suma, float dx) 
     return 1;
 }
 
+#ifndef ATASCO
+#define ATASCO 0.75f         /* parte del voltaje que se pierde en el embobinado cuando la llanta casi no gira */
+#endif
+#ifndef T_ATASCO
+#define T_ATASCO 0.8f        /* s atorada antes de parar */
+#endif
 #ifndef R_MOTOR
 #define R_MOTOR 7.5f         /* ohms del motor: 12 V / 1.6 A trabado en el Silverback */
 #endif
@@ -962,6 +968,13 @@ static float velocidad(sl_robot *r, float base, float dt) {
     }
     float q[2] = {0, 0}, du, err, mejor = 1e9f;
     for (i = 0; i < 2; i++) r->u_fil[i] += lim(dt / T_FILTRO_I, 0, 1) * (r->u_ant[i] - r->u_fil[i]);
+    /* Llanta atorada: casi todo el voltaje se vuelve corriente porque el motor no gira. Si dura, parar todo antes de que se queme. */
+    for (i = 0; i < 2; i++) {
+        float y = fabsf(r->u_fil[i]) * r->bat;
+        r->t_atasco[i] += y > 0.25f * V_MOTOR && r->corriente[i] * R_MOTOR > ATASCO * y ? dt : -2 * dt;
+        if (r->t_atasco[i] < 0) r->t_atasco[i] = 0;
+        if (r->t_atasco[i] > T_ATASCO) r->detenido = r->atasco = 1;
+    }
     /* El driver da la corriente sin signo (empujando o frenando). De las cuatro combinaciones vale la que
      * cuadra con el giro que mide el giroscopio y con la velocidad que ya llevaba. giro positivo = a la derecha. */
     for (i = 0; i < 4; i++) {

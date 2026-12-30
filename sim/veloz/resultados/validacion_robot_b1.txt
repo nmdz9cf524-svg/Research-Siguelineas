@@ -1,0 +1,40 @@
+Robot B1, 261 g con cables y sin alarma, 30 de diciembre de 2026. Simulación.
+Columnas: prueba, nor = día normal / mal = mal día, vueltas terminadas, tiempo promedio. El número de cada título es la distancia de salida en metros.
+todo = figuras que se rodean y que estorban, tramos blancos, punteadas y cruces: 500 pistas que no se usaron para afinar, 4 vueltas en cada una.
+"succion x0.7" = la turbina jala 70 % de lo supuesto (pistas 2900 a 2939).
+"0.15 ajustes viejos" = con ajustes_robot_b_15cm.json.
+
+== 0.20 todo
+todo                        mal 863/1000 18.21s
+todo                        nor 843/1000 17.52s
+TOTAL 1706 / 2000 17.87s
+== 0.20 foto,dificil
+dificil                     mal 250/250 17.51s
+dificil                     nor 250/250 16.23s
+foto                        mal 250/250 16.08s
+foto                        nor 250/250 15.34s
+TOTAL 1000 / 1000 16.29s
+== 0.20 azar
+azar                        mal 70/80 5.21s
+azar                        nor 66/80 4.84s
+TOTAL 136 / 160 5.03s
+== 0.15 todo
+todo                        mal 151/200 18.11s
+todo                        nor 149/200 17.34s
+TOTAL 300 / 400 17.73s
+== 0.15 ajustes viejos
+todo                        mal 161/200 18.34s
+todo                        nor 165/200 17.59s
+TOTAL 326 / 400 17.96s
+== succion x1
+todo                        mal 68/80 17.93s
+todo                        nor 63/80 17.38s
+TOTAL 131 / 160 17.67s
+== succion x.7
+todo                        mal 65/80 18.53s
+todo                        nor 69/80 17.31s
+TOTAL 134 / 160 17.90s
+== succion x.44
+todo                        mal 65/80 19.33s
+todo                        nor 67/80 17.86s
+TOTAL 132 / 160 18.58s

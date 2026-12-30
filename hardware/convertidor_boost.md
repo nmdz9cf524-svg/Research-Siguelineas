@@ -30,7 +30,7 @@ La batería baja de voltaje al gastarse y el robot corre distinto al final. Con 
 | Uso | ¿Conviene? | Por qué |
 |---|---|---|
 | Motores del robot A | No | Pesa más y en la simulación falló más (tabla de arriba) |
-| Motores del robot B | No | Son de 12 V y la 3S ya da hasta 12.6 V |
+| Motores de los robots B1 y B2 | No | La 3S ya da hasta 12.6 V: el B1 los usa casi directos y el B2 los limita a 7.4 V |
 | Turbina | **No** | Pide cerca de 20 A, demasiado para estos módulos. Más voltaje del suyo puede reventarla |
 | Tarjeta y sensores | No | Necesitan bajar voltaje, no subirlo. Eso ya lo hace el MP1584 |
 

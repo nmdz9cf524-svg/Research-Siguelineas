@@ -80,6 +80,7 @@ typedef struct {
     sl_modo modo;
     float e, e_ant, de, base, t, t_perdida, hueco, t_negro, s, s_curva, d_acum, g_acum;
     int lado, detenido, casillas;
+    int atasco; float t_atasco[2];   /* paró por una llanta atorada; segundos que lleva así cada una */
     float k_med;              /* curvatura medida, filtrada (1/m) */
     int en_curva;
     float giro;               /* rad/s, positivo a la derecha: escribirlo antes de cada sl_paso */

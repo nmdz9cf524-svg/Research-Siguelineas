@@ -1,15 +1,24 @@
-# Lista de compra: robot B (500 g de succión)
+# Lista de compra: robots B1 y B2 (500 g de succión)
 
-Consulta: 28 y 29 de diciembre de 2026. **Confirmar precio, existencia y envío antes de comprar.** Dólares a $20 MXN.
+Consulta: 28 al 30 de diciembre de 2026. **Confirmar precio, existencia y envío antes de comprar.** Dólares a $20 MXN.
 
-Basado en robots de competencia: [`referencias_competencia.md`](referencias_competencia.md). Modelo 3D y pendientes: [`modelo_3d_robot_b/`](modelo_3d_robot_b/). **Leer los pendientes antes de comprar.**
+Basado en robots de competencia: [`referencias_competencia.md`](referencias_competencia.md). Modelos 3D y pendientes: [B1](modelo_3d_robot_b1/) y [B2](modelo_3d_robot_b2/). **Leer los pendientes antes de comprar.**
 
 Meta: **alrededor de $7,000 MXN**. ✔ = precio y existencia vistos en la tienda el 29 de diciembre de 2026.
 
-| | MXN |
-|---|---|
-| Robot armado, con PCB y envíos | **$6,595–7,125** |
-| Con segunda batería (recomendada para competir) | **$6,985–7,515** |
+| | B1, Silverback | B2, Pololu |
+|---|---|---|
+| Robot armado, con PCB y envíos | **$6,745–7,375** | **$6,455–7,485** |
+| Con segunda batería (recomendada para competir) | **$7,135–7,765** | **$6,845–7,875** |
+
+**Todo es igual en los dos, menos los motores.** Cambian también dos piezas impresas (cuna y tapas) y el programa.
+
+| Motores (2) | Dónde | Subtotal |
+|---|---|---|
+| **B1:** Silverback 5:1, 12 V, 29 g. La tienda marca solo 4 y el robot A usa los mismos | [E-Robots](https://e-robots.com.mx/producto/motor-silverback-seguidor-de-linea/) ✔ | $890 |
+| **B2:** Pololu 10:1 **HP de 6 V**, 3000–3100 rpm, 9.5 g, sin encoder | [MV Electrónica](https://mvelectronica.com/producto/micromotorreductor-10-1-6v-hp-pololu-3000-rpm-n20) $300 c/u o [Sandorobotics](https://sandorobotics.com.mx/producto/999/) $500 c/u. Vistos solo en el buscador, que da existencias distintas: **confirmar** | $600–1,000 |
+
+En el B2, pedir la versión de **6 V**. La de 12 V tiene menos fuerza y en la simulación tardó más (20.2 s contra 17.5 s en una prueba corta).
 
 Si hay que recortar: tornillos de acero en vez de aluminio (unos $100 menos y unos gramos más) o compartir los tubos de carbono con otro equipo. **No recortar en fusibles, alarma ni batería.**
 
@@ -20,7 +29,7 @@ Si hay que recortar: tornillos de acero en vez de aluminio (unos $100 menos y un
 | Componente | Cant. | Dónde | Subtotal (MXN) |
 |---|---|---|---|
 | Turbina de 30 mm **7000 KV** para 11.1 V, 21.8 g | 1 | [E-Robots](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-7000kv/) ✔ | $1,200 |
-| Motor **Silverback** (piden 2; la tienda marca **solo 4 en existencia**) | 2 | [E-Robots](https://e-robots.com.mx/producto/motor-silverback-seguidor-de-linea/) ✔ | $890 |
+| Motores | 2 | Ver la tabla de arriba. La suma usa los del B1 | $890 |
 | Regleta **TRACE PRO** de 16 sensores | 1 | [E-Robots](https://e-robots.com.mx/producto/regleta-trace-pro-de-16-sensores-para-robot-seguidor-de-linea/) ✔ | $785 |
 | Driver DRV8874 | 2 | ver [lista del A](lista_robot_veloz.md) | $478 |
 | LiPo **3S 400 mAh** 65C, 30 g, XT30 | 1 | [E-Robots](https://e-robots.com.mx/producto/bateria-lipo-11-1v-drones-rc/) ✔ | $390 |
@@ -29,9 +38,9 @@ Si hay que recortar: tornillos de acero en vez de aluminio (unos $100 menos y un
 | Black Pill | 1 | ver [lista del A](lista_robot_veloz.md) | $175–240 |
 | BMI270 | 1 | ver [lista del A](lista_robot_veloz.md) | $90 |
 | Alarma de voltaje LiPo | 1 | [E-Robots](https://e-robots.com.mx/producto/alarma-de-bajo-voltaje-lipo-2s-3s/) ✔ | $260 |
-| Tornillos de aluminio M2 y M3, con tuercas. Que incluya 2 de M2 × 10 (llave) y 2 de M3 × 12 (base de banco) | 1 juego | ver [lista del A](lista_robot_veloz.md) | $300 |
+| Tornillos de aluminio M2 y M3, con tuercas. Que incluya 2 de M2 × 10 (llave), 1 de M3 × 25 (cuna), 2 de M3 × 12 de acero (base de banco) y M2 × 6 de nylon (regleta) | 1 juego | ver [lista del A](lista_robot_veloz.md) | $300 |
 | Piezas menores: Bluetooth, regulador, botón, cables | 1 | [lista común](lista_comun.md) | $241–315 |
-| Conector XT60, cinta americana, rueda loca, resistencias | 1 | ver [lista del A](lista_robot_veloz.md) | $117–147 |
+| Conector XT60, cinta americana, resistencias | 1 | ver [lista del A](lista_robot_veloz.md) | $117–147 |
 | **Subtotal** | | | **$5,629–5,798** |
 
 ## Lo que se agregó en el rediseño
@@ -42,9 +51,10 @@ Si hay que recortar: tornillos de acero en vez de aluminio (unos $100 menos y un
 | Portafusible en línea con cable grueso. **Que acepte 20 A y el tamaño de los fusibles** | 1 | [Mercado Libre](https://listado.mercadolibre.com.mx/fusible-reforzado) | $67 |
 | Fusibles de 20 A y de 5 A con su portafusible pequeño | 1 juego | [Mercado Libre](https://listado.mercadolibre.com.mx/fusible) | $59–100 |
 | Cable de silicón **14 AWG**, rojo y negro (el de E-Robots llega solo a 16 AWG) | 1 m de cada uno | Tienda local (**estimado**) | $40–60 |
-| PCB de 1.0 mm, 5 piezas, con envío | 1 pedido | [JLCPCB](https://jlcpcb.com/) o [PCBWay](https://www.pcbway.com/) (**estimado, falta cotizar con `placa.dxf` e impuestos**) | $300–500 |
+| PCB de **0.8 mm**, 5 piezas, con envío | 1 pedido | [JLCPCB](https://jlcpcb.com/) o [PCBWay](https://www.pcbway.com/) (**estimado, falta cotizar con `placa.dxf` e impuestos**) | $300–500 |
 | Envíos nacionales | varios | **Estimado**; E-Robots lo calcula en el carrito | $200–300 |
-| **Subtotal** | | | **$966–1,327** |
+| Barra de UHMW o PTFE de 10 mm (patín), cincho de velcro (tapa de batería y alarma), cinta Kapton y botón de 6 × 6 mm | 1 | Tienda local o Mercado Libre (**estimado, sin cotizar**) | $150–250 |
+| **Subtotal** | | | **$1,116–1,577** |
 
 ## Repuesto
 
@@ -53,15 +63,25 @@ Si hay que recortar: tornillos de acero en vez de aluminio (unos $100 menos y un
 | Segunda batería 3S 400 mAh | 1 | [E-Robots](https://e-robots.com.mx/producto/bateria-lipo-11-1v-drones-rc/) ✔ | $390 |
 | **Subtotal** | | | **$390** |
 
-El filamento, el cargador, la bolsa para LiPo y los lentes van aparte porque se comparten: [lista común](lista_comun.md).
+Si los rines no traen tornillo prisionero, hace falta fijador de retención tipo [Loctite 638](https://listado.mercadolibre.com.mx/loctite-638-10ml), unos $270–400 el frasco de 50 ml. Alcanza para muchos robots, así que no está sumado.
 
-## Por qué conviene más que el A
+El filamento (la rejilla va en **PETG**), el cargador, la bolsa para LiPo y los lentes van aparte porque se comparten: [lista común](lista_comun.md).
 
-En la pista más complicada, en simulación, termina 1689 de 2000 vueltas en 18.6 s; el A, 1604 en 22.3 s. Aun con solo 220 g reales de succión sigue siendo más rápido (19.8 s), aunque termina menos vueltas que el A. [Resultados completos](../sim/veloz/README.md).
+## ¿Cuál conviene?
+
+En la pista más complicada, en simulación:
+
+| | A | B1 | B2 |
+|---|---|---|---|
+| Termina, de 2000 | 1604 | 1706 | **1723** |
+| Tiempo | 22.3 s | 17.9 s | **17.1 s** |
+| Peso sin alarma ni cables | 229 g | 253 g | **214 g** |
+
+**El B2 es más ligero y rápido.** A cambio, sus motores trabajan arriba de su voltaje (7.4 V en motores de 6 V), duran menos y dependen de cargar el programa correcto. **El B1 perdona más errores.** [Resultados completos](../sim/veloz/README.md).
 
 ## Antes de comprar
 
 - **Los 500 g de succión no están comprobados.** La tienda anuncia 220 g de **empuje** para esta turbina. La succión con faldón es otra cosa (presión por área), pero hay que medirla antes de contar con ella.
 - **La turbina ya es de 11.1 V, igual que la batería.** Antes era de 7.4 V y dependía de que el programa la limitara.
-- **El motor no publica su largo.** En el modelo es de 40 mm supuestos.
+- **El Silverback no publica su largo.** En el modelo del B1 es de 40 mm supuestos.
 - **Cargador:** debe estar puesto en **3S**, a 0.4 A, con bolsa para LiPo y alguien vigilando.

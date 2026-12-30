@@ -1,8 +1,9 @@
 /* Siguelíneas veloz CUCEI para STM32F411 Black Pill (núcleo Arduino "STM32duino").
  * SIN PROBAR EN HARDWARE: primero con las ruedas al aire y la turbina apagada.
  *
- * Copiar aquí ../core/siguelineas.h y .c, y el parametros.h DE ESTE ROBOT: ../robot_a o ../robot_b.
- * No mezclarlos: cambian la batería, el límite de la turbina y los motores. En el IDE,
+ * Copiar aquí ../core/siguelineas.h y .c, y el parametros.h DE ESTE ROBOT: ../robot_a, ../robot_b1
+ * (Silverback) o ../robot_b2 (Pololu de 6 V). No mezclarlos: cambian la batería, el límite de la turbina y los
+ * motores. Con el de B1, los motores del B2 recibirían casi 11 V y se quemarían. En el IDE,
  * parametros.h trae también las medidas del robot: el núcleo lo incluye solo.
  * Sin memoria de pista ni encoders. Usa un giroscopio BMI270 por SPI (bmi270_config.h va en esta carpeta).
  *
@@ -12,7 +13,7 @@
  * cualquier otra letra, todo se detiene. Sin esa señal no arranca.
  *
  * También se detiene si: se levanta o pierde la línea, se inclina más de 25 grados,
- * no responde el giroscopio o el programa se traba.
+ * no responde el giroscopio, el programa se traba o una llanta se atora 0.8 s.
  *
  * NO MIDE LA BATERÍA. Revisarla con multímetro antes de conectarla: con la 3S en el robot A la turbina
  * recibiría hasta 11 V y podría reventar. Para no vaciar la LiPo, después de T_ARRANQUE segundos de
@@ -351,7 +352,7 @@ void loop() {
   robot.mide_i = 1;
   sl_regleta(&robot, crudo, linea, dt);
   sl_salida u = sl_paso(&robot, linea, 0, 0, dt);
-  if (robot.detenido) { detener(); return; }
+  if (robot.detenido) { detener(); if (robot.atasco) Serial1.println("llanta atorada: sacar la llave y revisar"); return; }
   motor(PWM_IZQ, PH_IZQ, u.v_izq);
   motor(PWM_DER, PH_DER, u.v_der);
   esc.writeMicroseconds(pulsoTurbina(u.turbina));

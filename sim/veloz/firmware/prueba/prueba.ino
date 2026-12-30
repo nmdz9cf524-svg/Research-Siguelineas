@@ -2,7 +2,7 @@
  * Ruedas al aire. La primera vez, con el cable de señal del ESC (PB0) desconectado.
  *
  * d = motor derecho 1 s     i = motor izquierdo 1 s. Al final manda la corriente (mA) que ve el driver
- * t = turbina de 10 a 50 %, un escalón de 10 % cada segundo, y se apaga
+ * t = turbina de 10 a 30 %, un escalón de 10 % cada segundo, y se apaga
  * s = lee los 16 sensores (0 a 4095), de canal 0 a 15. Sirve para comprobar VOLTEADA y NEGRO_ALTO
  *     de blackpill.ino: con el robot en el piso, tapar un extremo y luego poner la línea debajo.
  * Cualquier letra durante una prueba la detiene.
@@ -65,7 +65,7 @@ void loop() {
       Serial1.println((int)(a / 200 * 3300.0f / 4095 / 1.1f));
     }
   } else if (c == 't') {
-    for (int p = 10; p <= 50; p += 10) {
+    for (int p = 10; p <= 30; p += 10) {
       esc.writeMicroseconds(1000 + 10 * p);
       if (!seguir(1000)) break;
     }

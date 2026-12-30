@@ -1,25 +1,29 @@
-# Simulación de los robots A y B
+# Simulación de los robots A, B1 y B2
 
 **Todo esto es simulación. Ningún robot se ha construido ni medido.**
 
 > **No cargar el programa en la tarjeta todavía.** Pasa las pruebas en computadora (`firmware/prueba_pc`), pero nunca ha corrido en una tarjeta real. Alguien con experiencia debe revisarlo antes. Las pruebas pueden no detectar errores.
 
-Los dos usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los motores para calcular la velocidad. **Sin memoria de pista, sin encoders y sin sensor de batería.**
+Los tres usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los motores para calcular la velocidad. **Sin memoria de pista, sin encoders y sin sensor de batería.**
+
+- **A:** 220 g de succión, Silverback a 7.4 V.
+- **B1:** 500 g de succión, Silverback a 11.1 V, 261 g con cables.
+- **B2:** 500 g de succión, Pololu 10:1 de 6 V limitados a 7.4 V, 222 g con cables.
 
 ## Resultados
 
-> Los resultados del robot B son con su forma nueva, de 287 g con cables. La anterior pesaba menos y rendía un poco más: 1732 de 2000 en 18.3 s. El peso extra es de la rejilla, la tapa de la batería, el fusible y otras piezas que faltaba contar.
-
 La mitad de las vueltas son en "mal día": llanta sucia, batería baja, turbina floja y más ruido. El tiempo es el promedio de las vueltas terminadas.
 
-| Prueba | Robot A | Robot B |
-|---|---|---|
-| **La más complicada:** figuras que se rodean y que estorban, tramos blancos, punteadas y cruces | **1604 de 2000** (80 %), 22.3 s | **1689 de 2000** (84 %), 18.6 s |
-| Pista de la foto: cruces y punteadas | 498 de 500, 19.4 s | 498 de 500, 16.3 s |
-| Pista difícil | 500 de 500, 20.1 s | 500 de 500, 17.7 s |
-| Pistas al azar, con huecos cerca de curvas | 134 de 160 | 140 de 160 |
+| Prueba | Robot A | Robot B1 | Robot B2 |
+|---|---|---|---|
+| **La más complicada:** figuras que se rodean y que estorban, tramos blancos, punteadas y cruces | **1604 de 2000** (80 %), 22.3 s | **1706 de 2000** (85 %), 17.9 s | **1723 de 2000** (86 %), 17.1 s |
+| Pista de la foto: cruces y punteadas | 498 de 500, 19.4 s | 500 de 500, 15.7 s | 500 de 500, 15.0 s |
+| Pista difícil | 500 de 500, 20.1 s | 500 de 500, 16.9 s | 500 de 500, 16.0 s |
+| Pistas al azar, con huecos cerca de curvas | 134 de 160 | 136 de 160 | 126 de 160 |
 
 **Ninguno llegó a 2000 de 2000.** Las 500 pistas del examen no se usaron para afinar.
+
+El B anterior pesaba 287 g con cables: 1689 de 2000 en 18.6 s.
 
 ### Cuándo se anula una vuelta
 
@@ -27,24 +31,25 @@ La mitad de las vueltas son en "mal día": llanta sucia, batería baja, turbina 
 - Ninguna parte del centro del robot, de la nariz al eje, queda a menos de 6 cm del trazo.
 - El robot se detiene o pasan 60 s.
 
-Con 15 cm en vez de 20 terminan menos: A 260 de 400 (65 %) y B 252 de 400 (63 %). Con ese límite conviene usar en el B los ajustes `ajustes_robot_b_15cm.json`: 288 de 400 (72 %) en 18.8 s. Hay que fijarse en este límite al escribir el reglamento.
+Con 15 cm en vez de 20 terminan menos: A 260 de 400 (65 %), B1 300 de 400 (75 %) en 17.7 s y B2 218 de 400 (54 %) en 16.9 s. Con los ajustes `ajustes_robot_b_15cm.json`: B1 326 de 400 (82 %) en 18.0 s y B2 304 de 400 (76 %) en 17.2 s. Hay que fijarse en este límite al escribir el reglamento.
 
 ### Si la turbina jala menos
 
-160 vueltas por caso, en 40 pistas complicadas nuevas:
+160 vueltas por caso, en 40 pistas complicadas. Las del A son otras pistas, así que no se comparan vuelta por vuelta con los B:
 
 | Robot | Succión real | Termina | Tiempo |
 |---|---|---|---|
-| B | 500 g | 130 | 18.6 s |
-| B | 425 g | 133 | 18.9 s |
-| B | 350 g | 133 | 19.1 s |
-| B | 220 g | 106 | 19.8 s |
-| A | 286 g | 124 | 22.2 s |
+| B1 | 500 g | 131 | 17.7 s |
+| B1 | 350 g | 134 | 17.9 s |
+| B1 | 220 g | 132 | 18.6 s |
+| B2 | 500 g | 138 | 16.9 s |
+| B2 | 350 g | 133 | 17.2 s |
+| B2 | 220 g | 113 | 18.2 s |
 | A | 220 g | 128 | 22.3 s |
 | A | 154 g | 122 | 22.4 s |
 | A | 110 g | 108 | 22.7 s |
 
-La ventaja del B viene sobre todo de sus motores a 11.1 V. Diferencias de 5 o menos vueltas pueden ser casualidad.
+La rejilla nueva deja libre 61 % del orificio, así que conviene medir la succión real. Diferencias de 5 o menos vueltas pueden ser casualidad.
 
 ## Lo que todavía falla
 
@@ -58,7 +63,7 @@ La ventaja del B viene sobre todo de sus motores a 11.1 V. Diferencias de 5 o me
 
 Agarre de la llanta (0.9 supuesto), succión, par de los motores a 7.4 V, resistencia de los motores, ruido de la corriente y vibración sobre el acelerómetro. Si cambian, hay que ajustar de nuevo.
 
-Si el robot no ve nada, se detiene a los 0.5 s.
+Si el robot no ve nada, se detiene a los 0.5 s. Si una llanta se atora, a los 0.8 s.
 
 ## Archivos
 
@@ -66,11 +71,11 @@ Si el robot no ve nada, se detiene a los 0.5 s.
 |---|---|
 | `firmware/core/` | El control, igual en el simulador y en la tarjeta |
 | `firmware/blackpill/` | Programa de la Black Pill |
-| `firmware/robot_a/`, `firmware/robot_b/` | Valores de cada robot. **No intercambiarlos** |
-| `resultados/ajustes_robot_a.json`, `ajustes_robot_b.json` | Los ajustes examinados |
-| `resultados/ajustes_robot_b_15cm.json` | Ajustes del B si la vuelta se anula a los 15 cm |
+| `firmware/robot_a/`, `robot_b1/`, `robot_b2/` | Valores de cada robot. **No intercambiarlos** |
+| `resultados/ajustes_robot_a.json`, `ajustes_robot_b1.json`, `ajustes_robot_b2.json` | Los ajustes examinados. B1 y B2 usan los mismos: afinarlos por separado no mejoró |
+| `resultados/ajustes_robot_b_15cm.json` | Otros ajustes para B1 y B2 si la vuelta se anula a los 15 cm |
 | `resultados/validacion_robot_a.txt`, `validacion_robot_b.txt` | Resultados completos |
-| `resultados/carrera.html` | Carrera en 3D y comparación (necesita internet). También [en línea](https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6), privada |
+| `resultados/carrera.html` | Carrera en 3D de B1 contra B2 y comparación (necesita internet). También [en línea](https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6), privada |
 
 ## Repetir las pruebas
 

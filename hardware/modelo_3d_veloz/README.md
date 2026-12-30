@@ -55,7 +55,7 @@ Son las del programa [`blackpill.ino`](../../sim/veloz/firmware/blackpill/blackp
 
 También se usa su acelerómetro: la corriente dice a qué velocidad giran las llantas, y el acelerómetro cuánto frena el robot de verdad cuando patinan. Por eso importa cómo va montado: **X hacia los sensores, Y a la izquierda**, a 81 mm del eje y 16 mm a la derecha del centro. Con el robot detenido, la letra `g` por Bluetooth muestra las lecturas: al levantar la nariz debe subir "adelante" y al levantar el lado derecho, "derecha". Si no, cambiar `A_ADELANTE` y `A_DERECHA` en `blackpill.ino`. El programa también lo revisa al arrancar y, si no cuadra, corre sin él.
 
-**Batería.** El programa calcula su voltaje mientras corre, con la corriente y el giroscopio, pero solo para medir bien la velocidad: **no avisa ni protege.** Revisarla con multímetro antes de cada carrera y usar la alarma. Después de 40 s de uso ya no arranca y a los 65 s se detiene; al apagar y encender, la cuenta vuelve a cero.
+**Batería.** El programa calcula su voltaje mientras corre, con la corriente y el giroscopio, pero solo para medir bien la velocidad: **no avisa ni protege.** Revisarla con multímetro antes de cada carrera y usar la alarma. Después de 20 s de uso ya no arranca y a los 45 s se detiene; al apagar y encender, la cuenta vuelve a cero.
 
 ## Falta antes de armar
 

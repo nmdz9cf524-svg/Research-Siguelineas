@@ -1,13 +1,13 @@
-/* ROBOT B. No usar en el otro robot: cambian la batería y los motores.
+/* ROBOT B1. No usar en el otro robot: cambian la batería y los motores.
  * Generado por sim/exportar.py. No editar a mano. */
 #ifndef PARAMETROS_H
 #define PARAMETROS_H
-#define ROBOT "B"
+#define ROBOT "B1"
 #define SL_REGLETA16
 #define VIA 0.135f
 #define V_POR_MS 2.292f
 #define V_MOTOR 10.83f
-#define T_MOTOR 0.291f
+#define T_MOTOR 0.302f
 #define A_AGARRE 23.0f
 #define X_ADEL 0.005f
 #define BRAZO 0.152f
@@ -15,8 +15,8 @@
 #define Y_IMU 0.014f
 #define V_LLENA 12.6f
 #define V_SUPUESTA 11.4f
-#define T_ARRANQUE 40
-#define T_BATERIA 65
+#define T_ARRANQUE 20
+#define T_BATERIA 45
 #define V_TURBINA 11.1f
 #define SL_PARAMETROS { \
   0.000000f, /* kp */ \

@@ -13,8 +13,8 @@
 #define BRAZO 0.152f
 #define V_LLENA 8.4f
 #define V_SUPUESTA 7.6f
-#define T_ARRANQUE 40
-#define T_BATERIA 65
+#define T_ARRANQUE 20
+#define T_BATERIA 45
 #define V_TURBINA 7.4f
 #define SL_PARAMETROS { \
   0.000000f, /* kp */ \

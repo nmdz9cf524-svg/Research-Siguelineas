@@ -6,13 +6,18 @@
 #include <cstring>
 #include <deque>
 #include "parametros.h"
+#ifndef R_MOTOR
+#define R_PRUEBA 7.5f
+#else
+#define R_PRUEBA R_MOTOR
+#endif
 enum { PA0, PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA8, PA9, PA10, PA15, PB0, PB1, PB3, PB4, PB5, PB6, PB7, PB8, PB9, PB10, PB12, PB13, PB14, PB15, N_PINES };
 enum { LOW, HIGH, OUTPUT, INPUT_PULLUP, OUTPUT_OPEN_DRAIN };
 struct Mundo {
   uint64_t us = 0, us_k = 0, us_perro = 0, suelta = 0;
   int pwm[N_PINES] = {0}, dig[N_PINES] = {0}, esc = 0;
   float az = 1.0f, ax = 0, ay = 0, gz = 0.5f, negro[16] = {0};
-  bool boton = false, imu = true, congelado = false, latir = true, mover = false;
+  bool boton = false, imu = true, congelado = false, latir = true, mover = false, traba = false;
   std::deque<int> rx;
   void avanza(uint64_t d);
 };
@@ -31,6 +36,7 @@ inline void analogWriteFrequency(int) {}
 inline void analogWriteResolution(int) {}
 inline int analogRead(int p) {
   M.avanza(4);
+  if (M.traba && p == PA6) return (int)(M.pwm[PB7] / 1023.0f * V_SUPUESTA / R_PRUEBA * 1.1f / 3.3f * 4095);   /* llanta izquierda atorada: no gira y toda la corriente pasa */
   if (p == PA6 || p == PA7) return 200;   /* 0.15 A en cada motor */
   if (p != PA0) return 0;
   p = M.dig[PA1] | M.dig[PA2] << 1 | M.dig[PA3] << 2 | M.dig[PA4] << 3;   /* el multiplexor de la regleta */
