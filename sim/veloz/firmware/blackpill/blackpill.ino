@@ -301,7 +301,11 @@ void setup() {
   pinMode(IR_ON, OUTPUT_OPEN_DRAIN);
   digitalWrite(IR_ON, HIGH);
   analogReadResolution(12);
+#ifdef PWM_HZ
+  analogWriteFrequency(PWM_HZ);   /* motor sin núcleo: a 20 kHz la corriente brincaría mucho */
+#else
   analogWriteFrequency(20000);
+#endif
   analogWriteResolution(10);
   esc.attach(ESC, 1000, 2000);
   Serial1.setTx(PA9);

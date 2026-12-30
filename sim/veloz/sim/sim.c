@@ -21,6 +21,9 @@
 #ifndef I0_6V
 #define I0_6V 1.5      /* A trabado a 6 V */
 #endif
+#ifndef J_RUEDA
+#define J_RUEDA 3.5e-6 /* kg m2: rueda más el rotor visto desde la rueda */
+#endif
 #ifndef SALIDA
 #define SALIDA 0.045
 #endif
@@ -125,7 +128,7 @@ static double azar(unsigned long long *s) { /* -1..1, tipo triangular */
 
 /* Corre una vuelta desde parado. traza: x, y, rumbo, v, e, turbina cada 10 ms */
 static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semilla, double limite, double *traza, int filas, int *usadas) {
-    const double DT = 2e-4, R = m->radio, VIA_R = m->via, J = 3.5e-6;
+    const double DT = 2e-4, R = m->radio, VIA_R = m->via, J = J_RUEDA;
     unsigned long long s = semilla * 7919 + 17; int i, k, ci = 0, paso, fila = 0;
     double th = atan2(PY[1] - PY[0], PX[1] - PX[0]);
     /* el sensor arranca sobre la salida */
@@ -207,8 +210,12 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             double kb = 1;
 #endif
             double vl = fmax(-lim, fmin(lim, kb * z.v_izq)), vr = fmax(-lim, fmin(lim, kb * z.v_der));
-            double tl = gl * m->par * (vl / 6 - ol / W0_6V), tr = gr * m->par * (vr / 6 - or_ / W0_6V);
-            { double il = I0_6V * (vl / 6 - ol / W0_6V), ir = I0_6V * (vr / 6 - or_ / W0_6V); i2 += fmax(il * il, ir * ir); il_ += DT / 0.0005 * (il - il_) * 0.3; ir_ += DT / 0.0005 * (ir - ir_) * 0.3; }
+            double il = I0_6V * (vl / 6 - ol / W0_6V), ir = I0_6V * (vr / 6 - or_ / W0_6V);
+#ifdef I_DRIVER   /* el driver recorta la corriente: el motor no da más par que ese */
+            il = fmax(-I_DRIVER, fmin(I_DRIVER, il)); ir = fmax(-I_DRIVER, fmin(I_DRIVER, ir));
+#endif
+            double tl = gl * m->par * il / I0_6V, tr = gr * m->par * ir / I0_6V;
+            { i2 += fmax(il * il, ir * ir); il_ += DT / 0.0005 * (il - il_) * 0.3; ir_ += DT / 0.0005 * (ir - ir_) * 0.3; }
             double lat = v - w * m->com; /* velocidad lateral en el eje */
             /* Cada llanta se parte en 3 franjas a lo largo: al girar, las de los extremos
              * patinan aunque el centro ruede limpio. El deslizamiento tolerado crece con la velocidad. */

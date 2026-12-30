@@ -1,6 +1,6 @@
 # Rueda con engrane sobre un eje fijo
 
-Cómo mover una llanta con un engrane cuando no va montada en el motor. Consulta: 30 de diciembre de 2026. **Es una propuesta calculada: no se ha construido ni modelado en 3D.** La versión para micro ratón está en [su propia carpeta](../micro_raton/README.md).
+Cómo mover una llanta con un engrane cuando no va montada en el motor. Consulta: 30 de diciembre de 2026. **Es una propuesta calculada: no se ha construido.** El [robot B2-E](modelo_3d_robot_b2_e/) ya lleva una versión modelada en 3D, con motores 1020, dos pares de engranes (6.6:1) y un eje de lado a lado. La versión para micro ratón está en [su propia carpeta](../micro_raton/README.md).
 
 ## Respuesta corta
 

@@ -81,6 +81,26 @@ Total con PCB y envíos: **$6,745–7,775**, o **$5,445–6,475** si ya se tiene
 
 El controlador (2S a 5S) y la alarma (2S-3S) sirven igual. **Nunca conectar una 3S a esta turbina.** [Modelo 3D y pendientes](modelo_3d_robot_b2_14k/).
 
+## Variante B2-E (motores 1020 y engranes 6.6:1)
+
+Es la lista del B2-14K con estos cambios:
+
+| Componente | Cant. | Dónde | Precio (MXN) |
+|---|---|---|---|
+| Motor 1020 de 53,000 rpm, 7.4 V, con piñón de 10 dientes: uno **modelo C (CW)** y uno **modelo D (CCW)** | 2 | [Amazon](https://www.amazon.com.mx/KLHRKNDGGO-Coreless-53000RPM-Aircraft-Ultra-High/dp/B0DQW3NG5L), visto el 30 de diciembre de 2026 | $438.31 cada uno, más $80.35 de envío |
+| Balero MR63ZZ, 3 × 6 × 2.5 mm | 4 | en línea, en paquetes de 10 | sin cotizar |
+| Balero MR52ZZ, 2 × 5 × 2.5 mm | 4 | en línea, en paquetes de 10 | sin cotizar |
+| Engrane doble de 33 (módulo 0.3) y 16 dientes (módulo 0.5) | 2 | mandar a hacer en POM, o resina para probar | sin cotizar |
+| Engrane de 32 dientes, módulo 0.5, con barreno de 10 mm | 2 | mandar a hacer en POM, o resina para probar | sin cotizar |
+| Placa de engranes de aluminio de 3 mm (derecha e izquierda) | 2 | maquinado CNC | sin cotizar |
+| Rin y tapón de aluminio | 2 | torno | sin cotizar |
+| Eje de acero 4140 pretemplado, 3 × 159 mm, con rosca M3 en las puntas | 1 | torno | sin cotizar |
+| Tuercas M3 con freno, pernos M2 × 10 de cabeza plana, lainas de 2 × 3 mm, tubo de carbono de 3 × 4 mm | | en línea | sin cotizar |
+
+Salen los dos motores Pololu y sus coples. **Los dos motores nuevos cuestan unos $877 más envío.** Lo caro puede ser el maquinado: hay que cotizarlo antes de decidir. Las ruedas JSumo se siguen comprando, por el silicón.
+
+[Modelo 3D y pendientes](modelo_3d_robot_b2_e/) · [Datos y torque del motor](motor_1020.md)
+
 ## ¿Cuál conviene?
 
 En la pista más complicada, en simulación:

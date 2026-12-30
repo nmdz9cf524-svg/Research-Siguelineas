@@ -880,6 +880,13 @@ static int punta(sl_robot *r, const float v[SL_SENSORES], float suma, float dx) 
 #ifndef R_MOTOR
 #define R_MOTOR 7.5f         /* ohms del motor: 12 V / 1.6 A trabado en el Silverback */
 #endif
+#ifndef Y_ATASCO
+#ifdef I_MAX
+#define Y_ATASCO (0.5f * I_MAX * R_MOTOR)
+#else
+#define Y_ATASCO (0.25f * V_MOTOR)   /* V: con menos no se revisa si está atorada */
+#endif
+#endif
 #ifndef T_FILTRO_I
 #define T_FILTRO_I 0.0017f  /* s: retraso de la medida de corriente, para comparar con el voltaje del mismo momento */
 #endif
@@ -971,7 +978,7 @@ static float velocidad(sl_robot *r, float base, float dt) {
     /* Llanta atorada: casi todo el voltaje se vuelve corriente porque el motor no gira. Si dura, parar todo antes de que se queme. */
     for (i = 0; i < 2; i++) {
         float y = fabsf(r->u_fil[i]) * r->bat;
-        r->t_atasco[i] += y > 0.25f * V_MOTOR && r->corriente[i] * R_MOTOR > ATASCO * y ? dt : -2 * dt;
+        r->t_atasco[i] += y > Y_ATASCO && r->corriente[i] * R_MOTOR > ATASCO * y ? dt : -2 * dt;
         if (r->t_atasco[i] < 0) r->t_atasco[i] = 0;
         if (r->t_atasco[i] > T_ATASCO) r->detenido = r->atasco = 1;
     }
@@ -1269,6 +1276,11 @@ sl_salida sl_paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, floa
             if (++r->rn >= 80) r->rn -= 40;
         }
     }
+#ifdef I_MAX   /* motores sin caja: trabados piden mucho más de lo que aguanta el driver. Se limita el voltaje para no llegar a su recorte,
+               * porque recortando ya no se sabría qué voltaje recibe el motor ni a qué velocidad va */
+    { float a = V_POR_MS * r->v, b = V_POR_MS * VIA / 2 * r->giro, t = I_MAX * R_MOTOR;
+      u.v_izq = lim(u.v_izq, (a + b - t) / r->bat, (a + b + t) / r->bat); u.v_der = lim(u.v_der, (a - b - t) / r->bat, (a - b + t) / r->bat); }
+#endif
     r->u_ant[0] = u.v_izq; r->u_ant[1] = u.v_der;
     return u;
 }
