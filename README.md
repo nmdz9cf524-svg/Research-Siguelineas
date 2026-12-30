@@ -14,12 +14,12 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`research_notes/…/recursos_comunidad.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/recursos_comunidad.md) | Videos, bitácoras de construcción, foros, tutoriales y estrategias para atraer principiantes. |
 | [`research_notes/…/organizacion_evento.md`](research_notes/Competencia%20siguel%C3%ADneas%20de%20velocidad/organizacion_evento.md) | Pistas, cronometraje, formatos, homologación, categorías, calendario, presupuesto, seguridad LiPo y plantillas de reglamento reutilizables. |
 | [`hardware/modelo_3d_veloz/`](hardware/modelo_3d_veloz/) | **Robot A** (220 g de succión): modelo 3D, conexiones y pendientes. Compra: [`lista_robot_veloz.md`](hardware/lista_robot_veloz.md). |
-| [`hardware/modelo_3d_robot_b1/`](hardware/modelo_3d_robot_b1/) y [`b2/`](hardware/modelo_3d_robot_b2/) | **Robots B1** (motores Silverback) **y B2** (motores Pololu, el más ligero y rápido), con 500 g de succión: modelos 3D y pendientes. Compra, unos $7,000 MXN: [`lista_robot_b.md`](hardware/lista_robot_b.md). Robots en que se basan: [`referencias_competencia.md`](hardware/referencias_competencia.md). |
+| [`hardware/modelo_3d_robot_b1/`](hardware/modelo_3d_robot_b1/) y [`b2/`](hardware/modelo_3d_robot_b2/) | **Robots B1** (motores Silverback) **y B2** (motores Pololu, el más rápido en simulación), con 500 g de succión supuestos, y [**B2-14K**](hardware/modelo_3d_robot_b2_14k/), el B2 con turbina de 14,000 KV y batería 2S: modelos 3D y pendientes. Compra, unos $7,000 MXN: [`lista_robot_b.md`](hardware/lista_robot_b.md). Robots en que se basan: [`referencias_competencia.md`](hardware/referencias_competencia.md). |
 | [`hardware/lista_comun.md`](hardware/lista_comun.md) | Piezas menores, herramientas que se comparten y tiendas en Guadalajara. |
 | [`hardware/esquematicos/`](hardware/esquematicos/) | Esquemático de la Black Pill y notas del módulo BMI270. |
 | [`hardware/convertidor_boost.md`](hardware/convertidor_boost.md) | Cómo funciona un boost y si conviene en estos robots. |
 | [`hardware/estudio_succion.md`](hardware/estudio_succion.md) | Cómo estimar y medir la succión de la turbina, y cómo generar más. |
-| [`sim/veloz/`](sim/veloz/) | Simulación de los tres robots, su programa, las pruebas y la carrera en 3D. |
+| [`sim/veloz/`](sim/veloz/) | Simulación de los cuatro robots, su programa, las pruebas y la carrera en 3D. |
 
 Los primeros robots (base, turbina al centro y en la cola) se quitaron; siguen en el historial, hasta el commit `74b6ecc`.
 

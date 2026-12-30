@@ -67,23 +67,37 @@ Si los rines no traen tornillo prisionero, hace falta fijador de retención tipo
 
 El filamento (la rejilla va en **PETG**), el cargador, la bolsa para LiPo y los lentes van aparte porque se comparten: [lista común](lista_comun.md).
 
+## Variante B2-14K
+
+Para quien ya tiene la turbina de 14,000 KV. Es la lista del B2 con estos cambios:
+
+| Componente | En lugar de | Dónde | Precio (MXN) |
+|---|---|---|---|
+| Turbina de 30 mm **14000 KV**, 7.4 V | la de 7000 KV | [E-Robots](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-14000kv/) | $1,300 |
+| LiPo **2S 400 mAh** 65C, 21 g, XT30 | la 3S | [E-Robots](https://e-robots.com.mx/producto/bateria-lipo-7-4v-400mah/) | $340 |
+
+Total con PCB y envíos: **$6,505–7,535**, o **$5,205–6,235** si ya se tiene la turbina. Con segunda batería, $340 más.
+
+El controlador (2S a 5S) y la alarma (2S-3S) sirven igual. **Nunca conectar una 3S a esta turbina.** [Modelo 3D y pendientes](modelo_3d_robot_b2_14k/).
+
 ## ¿Cuál conviene?
 
 En la pista más complicada, en simulación:
 
-| | A | B1 | B2 |
-|---|---|---|---|
-| Termina, de 2000 | 1604 | 1706 | **1723** |
-| Tiempo | 22.3 s | 17.9 s | **17.1 s** |
-| Peso sin alarma ni cables | 229 g | 257 g | **218 g** |
+| | A | B1 | B2 | B2-14K |
+|---|---|---|---|---|
+| Termina, de 2000 | 1604 | 1706 | 1723 | **1769** |
+| Tiempo | 22.3 s | 17.9 s | **17.1 s** | 20.9 s |
+| Peso sin alarma ni cables | 229 g | 260 g | 221 g | **211 g** |
+| Succión que se supuso | 220 g | 500 g | 500 g | unos 200 g |
 
 **El B2 es más ligero y rápido.** A cambio, sus motores trabajan arriba de su voltaje (7.4 V en motores de 6 V), duran menos y dependen de cargar el programa correcto. **El B1 perdona más errores.** [Resultados completos](../sim/veloz/README.md).
 
-Los tiempos son con patín; con la rueda loca que llevan ahora, tardaron 0.2–0.3 s más en una prueba más corta.
+Los tiempos de A, B1 y B2 son de versiones anteriores y los de B1 y B2, con patín; con la rueda loca que llevan ahora, tardaron 0.2–0.3 s más en una prueba más corta.
 
 ## Antes de comprar
 
-- **Los 500 g de succión no están comprobados.** La tienda anuncia 220 g de **empuje** para esta turbina. La succión con faldón es otra cosa (presión por área), pero hay que medirla antes de contar con ella.
+- **Los 500 g de succión no están comprobados.** La ficha de la QF1611 da 220 g de **empuje** a la de 7000 KV (11.2 A) y 215 g a la de 14000 KV (19.3 A): empujan casi igual. La succión con faldón es otra cosa (presión por área), pero hay que medirla antes de contar con ella.
 - **La turbina ya es de 11.1 V, igual que la batería.** Antes era de 7.4 V y dependía de que el programa la limitara.
 - **El Silverback no publica su largo.** En el modelo del B1 es de 40 mm supuestos.
 - **Cargador:** debe estar puesto en **3S**, a 0.4 A, con bolsa para LiPo y alguien vigilando.

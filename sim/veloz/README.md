@@ -1,29 +1,34 @@
-# Simulación de los robots A, B1 y B2
+# Simulación de los robots A, B1, B2 y B2-14K
 
 **Todo esto es simulación. Ningún robot se ha construido ni medido.**
 
 > **No cargar el programa en la tarjeta todavía.** Pasa las pruebas en computadora (`firmware/prueba_pc`), pero nunca ha corrido en una tarjeta real. Alguien con experiencia debe revisarlo antes. Las pruebas pueden no detectar errores.
 
-Los tres usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los motores para calcular la velocidad. **Sin memoria de pista, sin encoders y sin sensor de batería.**
+Los cuatro usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los motores para calcular la velocidad. **Sin memoria de pista, sin encoders y sin sensor de batería.**
 
 - **A:** 220 g de succión, Silverback a 7.4 V.
-- **B1:** 500 g de succión, Silverback a 11.1 V, 266 g con cables.
-- **B2:** 500 g de succión, Pololu 10:1 de 6 V limitados a 7.4 V, 227 g con cables.
+- **B1:** 500 g de succión, Silverback a 11.1 V, 268 g con cables.
+- **B2:** 500 g de succión, Pololu 10:1 de 6 V limitados a 7.4 V, 229 g con cables.
+- **B2-14K:** el B2 con turbina de 14,000 KV y batería 2S. Unos 200 g de succión, motores a 6.8 V, 219 g con cables.
 
 ## Resultados
 
 La mitad de las vueltas son en "mal día": llanta sucia, batería baja, turbina floja y más ruido. El tiempo es el promedio de las vueltas terminadas.
 
-| Prueba | Robot A | Robot B1 | Robot B2 |
-|---|---|---|---|
-| **La más complicada:** figuras que se rodean y que estorban, tramos blancos, punteadas y cruces | **1604 de 2000** (80 %), 22.3 s | **1706 de 2000** (85 %), 17.9 s | **1723 de 2000** (86 %), 17.1 s |
-| Pista de la foto: cruces y punteadas | 498 de 500, 19.4 s | 500 de 500, 15.7 s | 500 de 500, 15.0 s |
-| Pista difícil | 500 de 500, 20.1 s | 500 de 500, 16.9 s | 500 de 500, 16.0 s |
-| Pistas al azar, con huecos cerca de curvas | 134 de 160 | 136 de 160 | 126 de 160 |
+| Prueba | Robot A | Robot B1 | Robot B2 | Robot B2-14K |
+|---|---|---|---|---|
+| **La más complicada:** figuras que se rodean y que estorban, tramos blancos, punteadas y cruces | **1604 de 2000** (80 %), 22.3 s | **1706 de 2000** (85 %), 17.9 s | **1723 de 2000** (86 %), 17.1 s | **1769 de 2000 (88 %)**, 20.9 s |
+| Pista de la foto: cruces y punteadas | 498 de 500, 19.4 s | 500 de 500, 15.7 s | 500 de 500, 15.0 s | 499 de 500, 18.8 s |
+| Pista difícil | 500 de 500, 20.1 s | 500 de 500, 16.9 s | 500 de 500, 16.0 s | 500 de 500, 20.3 s |
+| Pistas al azar, con huecos cerca de curvas | 134 de 160 | 136 de 160 | 126 de 160 | 127 de 160 |
 
 **Ninguno llegó a 2000 de 2000.** Las 500 pistas del examen no se usaron para afinar.
 
-**El examen se hizo con un patín en la nariz.** Los robots ahora llevan rueda loca, que pesa 4.5 g más. En una comparación con las mismas 100 pistas complicadas (400 vueltas), con rueda loca el B1 terminó 343 en 18.1 s y el B2 345 en 17.4 s; con patín, 349 en 17.8 s y 351 en 17.0 s. El examen completo no se repitió.
+**El examen se hizo con un patín en la nariz.** Esto vale para B1 y B2; el del B2-14K ya es con rueda loca. Los robots ahora llevan rueda loca, que pesa 4.5 g más. En una comparación con las mismas 100 pistas complicadas (400 vueltas), con rueda loca el B1 terminó 343 en 18.1 s y el B2 345 en 17.4 s; con patín, 349 en 17.8 s y 351 en 17.0 s. El examen completo no se repitió.
+
+Después se corrigió la jaula de la turbina, que subió unos gramos el peso y la altura. En 160 vueltas el B1 terminó 139 en 18.2 s y el B2 132 en 17.5 s.
+
+**El B2-14K falla menos, pero tarda casi 4 s más que el B2.** Se le supone menos succión y, con 2S, sus motores reciben menos voltaje; por eso su programa va más despacio. Con más succión y el mismo programa no fue más rápido: habría que afinarlo de nuevo. Según la ficha, su turbina empuja casi lo mismo que la del B2 (215 contra 220 g), así que falta medir la succión de las dos.
 
 El B anterior pesaba 287 g con cables: 1689 de 2000 en 18.6 s.
 
@@ -33,7 +38,7 @@ El B anterior pesaba 287 g con cables: 1689 de 2000 en 18.6 s.
 - Ninguna parte del centro del robot, de la nariz al eje, queda a menos de 6 cm del trazo.
 - El robot se detiene o pasan 60 s.
 
-Con 15 cm en vez de 20 terminan menos: A 260 de 400 (65 %), B1 300 de 400 (75 %) en 17.7 s y B2 218 de 400 (54 %) en 16.9 s. Con los ajustes `ajustes_robot_b_15cm.json`: B1 326 de 400 (82 %) en 18.0 s y B2 304 de 400 (76 %) en 17.2 s. Hay que fijarse en este límite al escribir el reglamento.
+Con 15 cm en vez de 20 terminan menos: A 260 de 400 (65 %), B1 300 de 400 (75 %) en 17.7 s, B2 218 de 400 (54 %) en 16.9 s y B2-14K 353 de 400 (88 %) en 20.8 s. Con los ajustes `ajustes_robot_b_15cm.json`: B1 326 de 400 (82 %) en 18.0 s y B2 304 de 400 (76 %) en 17.2 s. Hay que fijarse en este límite al escribir el reglamento.
 
 ### Si la turbina jala menos
 
@@ -47,6 +52,10 @@ Con 15 cm en vez de 20 terminan menos: A 260 de 400 (65 %), B1 300 de 400 (75 %)
 | B2 | 500 g | 138 | 16.9 s |
 | B2 | 350 g | 133 | 17.2 s |
 | B2 | 220 g | 113 | 18.2 s |
+| B2-14K | 490 g | 140 | 20.6 s |
+| B2-14K | 200 g | 151 | 20.8 s |
+| B2-14K | 140 g | 141 | 21.3 s |
+| B2-14K | 100 g | 128 | 21.9 s |
 | A | 220 g | 128 | 22.3 s |
 | A | 154 g | 122 | 22.4 s |
 | A | 110 g | 108 | 22.7 s |
@@ -73,11 +82,12 @@ Si el robot no ve nada, se detiene a los 0.5 s. Si una llanta se atora, a los 0.
 |---|---|
 | `firmware/core/` | El control, igual en el simulador y en la tarjeta |
 | `firmware/blackpill/` | Programa de la Black Pill |
-| `firmware/robot_a/`, `robot_b1/`, `robot_b2/` | Valores de cada robot. **No intercambiarlos** |
+| `firmware/robot_a/`, `robot_b1/`, `robot_b2/`, `robot_b2_14k/` | Valores de cada robot. **No intercambiarlos** |
 | `resultados/ajustes_robot_a.json`, `ajustes_robot_b1.json`, `ajustes_robot_b2.json` | Los ajustes examinados. B1 y B2 usan los mismos: afinarlos por separado no mejoró |
+| `resultados/ajustes_robot_b2_14k.json` | Los del B2-14K, afinados aparte |
 | `resultados/ajustes_robot_b_15cm.json` | Otros ajustes para B1 y B2 si la vuelta se anula a los 15 cm |
-| `resultados/validacion_robot_a.txt`, `validacion_robot_b.txt` | Resultados completos |
-| `resultados/carrera.html` | Carrera en 3D de B1 contra B2 y comparación (necesita internet). También [en línea](https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6), privada |
+| `resultados/validacion_robot_a.txt`, `validacion_robot_b1.txt`, `validacion_robot_b2.txt`, `validacion_robot_b2_14k.txt` | Resultados completos |
+| `resultados/carrera.html` | Carrera en 3D de B1, B2 y B2-14K, y comparación (necesita internet). También [en línea](https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6), privada |
 
 ## Repetir las pruebas
 

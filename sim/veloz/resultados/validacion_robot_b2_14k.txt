@@ -1,0 +1,30 @@
+Robot B2-14K, 219 g con cables y sin alarma, 30 de diciembre de 2026. Simulación, con rueda loca.
+nor = día normal, mal = mal día. El número de cada título es la distancia de salida en metros. succion x1 = hasta 1.93 N (pistas 2900 a 2939).
+todo = 500 pistas que no se usaron para afinar, 4 vueltas en cada una.
+
+== 0.20 todo
+todo                        mal 854/1000 21.70s
+todo                        nor 915/1000 20.10s
+TOTAL 1769 / 2000 20.87s
+== 0.20 foto,dificil
+dificil                     mal 250/250 21.17s
+dificil                     nor 250/250 19.33s
+foto                        mal 249/250 19.58s
+foto                        nor 250/250 18.00s
+TOTAL 999 / 1000 19.52s
+== 0.20 azar
+azar                        mal 63/80 6.27s
+azar                        nor 64/80 5.95s
+TOTAL 127 / 160 6.11s
+== 0.15 todo
+todo                        mal 173/200 21.62s
+todo                        nor 180/200 20.04s
+TOTAL 353 / 400 20.82s
+== succion x1
+TOTAL 151 / 160 20.77s
+== succion x.7
+TOTAL 141 / 160 21.30s
+== succion x.5
+TOTAL 128 / 160 21.85s
+== succion x2.5
+TOTAL 140 / 160 20.59s
