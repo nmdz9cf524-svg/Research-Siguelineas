@@ -1,0 +1,21 @@
+Robot B2 con otras relaciones de engranes, pistas 2900 a 2924, dos vueltas por caso
+== b2
+todo                        mal 45/50 17.92s
+todo                        nor 41/50 16.65s
+TOTAL 86 / 100 17.31s
+== g08
+todo                        mal 43/50 17.90s
+todo                        nor 44/50 16.59s
+TOTAL 87 / 100 17.24s
+== g125
+todo                        mal 41/50 18.46s
+todo                        nor 41/50 17.26s
+TOTAL 82 / 100 17.86s
+== g15
+todo                        mal 43/50 19.19s
+todo                        nor 35/50 17.94s
+TOTAL 78 / 100 18.63s
+== m1717 (motor desnudo de 17 mm, reducción 3.4)
+todo                        mal 39/50 18.25s
+todo                        nor 41/50 17.00s
+TOTAL 80 / 100 17.61s

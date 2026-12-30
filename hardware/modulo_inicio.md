@@ -9,7 +9,7 @@ Es el [módulo que vende E-Robots](https://e-robots.com.mx/producto/modulo-de-in
 | Voltaje y corriente | 3.3 a 5 V, 3 mA |
 | Tamaño y peso | 12.6 × 15.4 × 8 mm, 2 g. La versión de 2026 mide 12.1 × 14.3 mm |
 | Salida | Digital: **0 V detenido, sube al iniciar**. Resistencia de 1 k en serie |
-| Control | **Sony.** E-Robots dice que sirve cualquiera de TV; el fabricante solo asegura los Sony |
+| Control | **Sony.** E-Robots dice que sirve cualquiera de TV; el fabricante solo asegura los Sony. JSumo vende [uno](https://www.jsumo.com/sony-remote-for-microstart-start-module) en US$5.95 más envío |
 | De fábrica | Botón 1 desbloquear, 2 iniciar, 3 detener |
 
 ## Conexión

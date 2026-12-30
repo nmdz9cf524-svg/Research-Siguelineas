@@ -18,6 +18,9 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`hardware/lista_comun.md`](hardware/lista_comun.md) | Piezas menores, herramientas que se comparten y tiendas en Guadalajara. |
 | [`hardware/esquematicos/`](hardware/esquematicos/) | Esquemático de la Black Pill y notas del módulo BMI270. |
 | [`hardware/convertidor_boost.md`](hardware/convertidor_boost.md) | Cómo funciona un boost y si conviene en estos robots. |
+| [`hardware/modulo_inicio.md`](hardware/modulo_inicio.md) | Módulo de arranque infrarrojo del B2-14K: conexión, control y pruebas. |
+| [`hardware/mecanismo_engranes.md`](hardware/mecanismo_engranes.md) | Llanta con engrane sobre un eje fijo: mecanismo, medidas, armado y si conviene. |
+| [`micro_raton/`](micro_raton/) | Aparte: ruedas y engranes en robots micro ratón. |
 | [`hardware/estudio_succion.md`](hardware/estudio_succion.md) | Cómo estimar y medir la succión de la turbina, y cómo generar más. |
 | [`sim/veloz/`](sim/veloz/) | Simulación de los cuatro robots, su programa, las pruebas y la carrera en 3D. |
 
