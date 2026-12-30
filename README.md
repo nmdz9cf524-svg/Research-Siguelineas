@@ -19,6 +19,7 @@ Repositorio **interno de trabajo** del equipo para diseñar la nueva competencia
 | [`hardware/esquematicos/`](hardware/esquematicos/) | Esquemático de la Black Pill y notas del módulo BMI270. |
 | [`hardware/convertidor_boost.md`](hardware/convertidor_boost.md) | Cómo funciona un boost y si conviene en estos robots. |
 | [`hardware/modulo_inicio.md`](hardware/modulo_inicio.md) | Módulo de arranque infrarrojo del B2-14K: conexión, control y pruebas. |
+| [`hardware/modelo_3d_robot_b2_e/`](hardware/modelo_3d_robot_b2_e/), [`motor_1020.md`](hardware/motor_1020.md) y [`estudio_transmision_1020.md`](hardware/estudio_transmision_1020.md) | **Robot B2-E:** el B2-14K con motores 1020 y engranes 6.6:1. Modelo 3D, datos del motor y estudio de la transmisión. |
 | [`hardware/mecanismo_engranes.md`](hardware/mecanismo_engranes.md) | Llanta con engrane sobre un eje fijo: mecanismo, medidas, armado y si conviene. |
 | [`micro_raton/`](micro_raton/) | Aparte: ruedas y engranes en robots micro ratón. |
 | [`hardware/estudio_succion.md`](hardware/estudio_succion.md) | Cómo estimar y medir la succión de la turbina, y cómo generar más. |

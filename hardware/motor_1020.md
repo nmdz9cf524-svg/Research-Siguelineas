@@ -4,6 +4,8 @@ Motor del robot B2-E: [KLHRKNDGGO 1020, 3.7 a 7.4 V, 53,000 rpm, con piñón de 
 
 **El vendedor no publica torque ni corriente de trabado.** Lo de abajo es una estimación con motores del mismo tamaño y velocidad. Varias fichas las leí por el resumen del buscador, no en su página. Hay que medir el motor real antes de confiar en estos números.
 
+Estudio completo, con engranes, arranque y temperatura: [estudio_transmision_1020.md](estudio_transmision_1020.md).
+
 ## Torque aproximado, por motor, a 7.4 V
 
 | Situación | Corriente | Motor solo | En la llanta con 6.6:1 | Empuje con llanta de 20 mm |
