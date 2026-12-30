@@ -75,8 +75,9 @@ Para quien ya tiene la turbina de 14,000 KV. Es la lista del B2 con estos cambio
 |---|---|---|---|
 | Turbina de 30 mm **14000 KV**, 7.4 V | la de 7000 KV | [E-Robots](https://e-robots.com.mx/producto/turbina-30mm-seguidor-de-linea-14000kv/) | $1,300 |
 | LiPo **2S 400 mAh** 65C, 21 g, XT30 | la 3S | [E-Robots](https://e-robots.com.mx/producto/bateria-lipo-7-4v-400mah/) | $340 |
+| Módulo de inicio infrarrojo, 2 g | la llave de corte XT60 (unos $40) | [E-Robots](https://e-robots.com.mx/producto/modulo-de-inicio/), 4 disponibles el 30 de diciembre de 2026 | $280 |
 
-Total con PCB y envíos: **$6,505–7,535**, o **$5,205–6,235** si ya se tiene la turbina. Con segunda batería, $340 más.
+Total con PCB y envíos: **$6,745–7,775**, o **$5,445–6,475** si ya se tiene la turbina. Con segunda batería, $340 más. Hace falta un control infrarrojo **Sony** (sin cotizar). [Guía del módulo](modulo_inicio.md).
 
 El controlador (2S a 5S) y la alarma (2S-3S) sirven igual. **Nunca conectar una 3S a esta turbina.** [Modelo 3D y pendientes](modelo_3d_robot_b2_14k/).
 
@@ -88,7 +89,7 @@ En la pista más complicada, en simulación:
 |---|---|---|---|---|
 | Termina, de 2000 | 1604 | 1706 | 1723 | **1769** |
 | Tiempo | 22.3 s | 17.9 s | **17.1 s** | 20.9 s |
-| Peso sin alarma ni cables | 229 g | 260 g | 221 g | **211 g** |
+| Peso sin alarma ni cables | 229 g | 260 g | 221 g | **198 g** |
 | Succión que se supuso | 220 g | 500 g | 500 g | unos 200 g |
 
 **El B2 es más ligero y rápido.** A cambio, sus motores trabajan arriba de su voltaje (7.4 V en motores de 6 V), duran menos y dependen de cargar el programa correcto. **El B1 perdona más errores.** [Resultados completos](../sim/veloz/README.md).

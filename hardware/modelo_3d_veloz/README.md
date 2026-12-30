@@ -47,6 +47,7 @@ Son las del programa [`blackpill.ino`](../../sim/veloz/firmware/blackpill/blackp
 | PB0 | Señal del ESC de la turbina |
 | PB3 / PB4 / PB5 / PA15 | SCK (SCL) / MISO (SDO) / MOSI (SDA) / CS del BMI270 |
 | PB10 | Botón |
+| PB13 / PB15 | Solo B2-14K: señal / positivo del [módulo de inicio](../modulo_inicio.md) |
 | PA9 / PA10 | TX / RX hacia el Bluetooth |
 
 **Regleta TRACE PRO.** Va a 5 V y se maneja con 6 pines: cuatro eligen el sensor, uno la enciende y uno lee. S0 a S3 y ON llevan una resistencia de 2.2 k a 5 V cada uno, porque la tienda no dice si acepta señales de 3.3 V. **COM nunca va directo:** ese pin no aguanta 5 V. Antes de correr hay que comprobar tres cosas que la tienda no publica: si el canal 0 es el de la izquierda (`VOLTEADA`), si la lectura sube en negro (`NEGRO_ALTO`) y si se enciende con ON en alto. La letra `s` de [`prueba.ino`](../../sim/veloz/firmware/prueba/prueba.ino) muestra las 16 lecturas.

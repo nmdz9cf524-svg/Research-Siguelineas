@@ -8,7 +8,7 @@
 #define VIA 0.117f
 #define V_POR_MS 1.910f
 #define V_MOTOR 6.8f
-#define T_MOTOR 0.159f
+#define T_MOTOR 0.150f
 #define A_AGARRE 16.0f
 #define X_ADEL 0.005f
 #define BRAZO 0.152f
@@ -19,6 +19,7 @@
 #define T_ARRANQUE 20
 #define T_BATERIA 45
 #define V_TURBINA 7.0f
+#define ARRANQUE_IR 1
 #define SL_PARAMETROS { \
   0.000000f, /* kp */ \
   0.000000f, /* kd */ \

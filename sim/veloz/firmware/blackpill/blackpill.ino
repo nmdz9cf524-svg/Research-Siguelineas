@@ -10,6 +10,9 @@
  *
  * Botón: primera pulsación calibra (mover el robot a mano sobre la línea 4 s),
  *        segunda arranca 1 s después, otra detiene.
+ * Robots con ARRANQUE_IR (B2-14K): el botón calibra, prepara el módulo de inicio infrarrojo y detiene, pero
+ *        solo arranca el control. Para cada carrera: botón, desbloquear, iniciar. El módulo no corta la
+ *        corriente: antes de tocar el robot, desconectar la batería.
  * Bluetooth a 9600: el celular debe mandar 'k' cada 0.2 s. Si deja de llegar 0.5 s, o llega
  * cualquier otra letra, todo se detiene. Sin esa señal no arranca.
  *
@@ -19,7 +22,8 @@
  * NO MIDE LA BATERÍA. Revisarla con multímetro antes de conectarla: con la 3S en el robot A o en el B2-14K la
  * turbina recibiría hasta 11 V y podría reventar. Para no vaciar la LiPo, después de T_ARRANQUE segundos de
  * carrera ya no arranca, y a los T_BATERIA se detiene: cargarla y volver a encender.
- * El rotor tarda en parar: esto no sustituye sacar la llave roja antes de tocar el robot.
+ * El rotor tarda en parar: esto no sustituye sacar la llave roja, o desconectar la batería en el B2-14K, antes
+ * de tocar el robot.
  *
  * Antes de usar este programa, probar motores y turbina con ../prueba/prueba.ino.
  */
@@ -49,6 +53,14 @@ const int IMU_CS = PA15, IMU_SCK = PB3, IMU_MISO = PB4, IMU_MOSI = PB5;
 #endif
 const float TURBINA_MAX = TURBINA_PRUEBA; /* subir solo tras medir empuje, corriente y temperatura */
 
+/* Módulo de inicio infrarrojo JSumo MicroStart. Según su manual da 1 al iniciar y 0 al detener, y después de detener
+ * hay que quitarle la corriente para volver a usarlo. Por eso su positivo va a un pin: gasta 3 mA y el programa lo
+ * reinicia con el botón. Si se suelta un cable, la señal queda en 0 y el robot se detiene. */
+#ifndef ARRANQUE_IR
+#define ARRANQUE_IR 0
+#endif
+const int IR_INICIO = PB13, IR_VCC = PB15;
+
 const bool PARO_REMOTO = true;  /* false solo si el reglamento prohíbe Bluetooth */
 
 Servo esc;
@@ -58,6 +70,7 @@ float sMin[16], sMax[16];
 float sumaA = 0, sumaL = 0; bool ejesBien = true, verEjes = false;  /* revisan en marcha que el BMI270 no esté montado al revés */
 float sesgo = 0, sesgoX = 0, sesgoY = 0, usado = 0, tInclinado = 0;    /* usado: segundos de carrera desde que se encendió */
 int fallas = 0;
+bool irListo = false;   /* el botón ya preparó el módulo: el siguiente inicio sí cuenta */
 bool calibrado = false, corriendo = false, imuListo = false;
 uint32_t antes, latido = 0;
 
@@ -207,6 +220,33 @@ bool esperar(uint32_t ms) {
   return true;
 }
 
+/* true si la señal de iniciar se mantiene ms milisegundos seguidos */
+bool irActivo(uint32_t ms) {
+  uint32_t t = millis();
+  do {
+    IWatchdog.reload();
+    if (!digitalRead(IR_INICIO)) return false;
+  } while (millis() - t < ms);
+  return true;
+}
+
+/* Quita y regresa la corriente al módulo: queda esperando desbloquear e iniciar. */
+void irPrepara() {
+  for (int k = 0; k < 2; k++) {
+    digitalWrite(IR_VCC, k);
+    for (uint32_t t = millis(); millis() - t < 400;) IWatchdog.reload();
+  }
+  irListo = !digitalRead(IR_INICIO);           /* si sigue en 1 después de reiniciarlo, algo está mal conectado */
+  Serial1.println(irListo ? "con el control: desbloquear e iniciar" : "revisar el modulo de inicio");
+}
+
+/* true una vez por cada inicio del control. Sin prepararlo antes con el botón, no cuenta. */
+bool irPide() {
+  if (!irListo || !irActivo(30)) return false;
+  irListo = false;
+  return true;
+}
+
 bool pulsado() {
   if (digitalRead(BOTON)) return false;
   delay(20);
@@ -256,6 +296,7 @@ void setup() {
   digitalWrite(STBY, LOW);
   for (int p : {PH_DER, PH_IZQ, PWM_DER, PWM_IZQ}) pinMode(p, OUTPUT);
   pinMode(BOTON, INPUT_PULLUP);
+  if (ARRANQUE_IR) { pinMode(IR_INICIO, INPUT_PULLDOWN); pinMode(IR_VCC, OUTPUT); digitalWrite(IR_VCC, HIGH); }
   for (int p : SEL) pinMode(p, OUTPUT_OPEN_DRAIN);
   pinMode(IR_ON, OUTPUT_OPEN_DRAIN);
   digitalWrite(IR_ON, HIGH);
@@ -297,14 +338,18 @@ void loop() {
       Serial1.print((int)(y * 100));
       Serial1.println(" (al levantar la nariz sube adelante; al levantar el lado derecho sube derecha)");
     }
-    if (!pulsado()) return;
-    if (!calibrado) { calibrar(); return; }
-    if (!sigue || !esperar(1000)) { Serial1.println("sin enlace"); return; }
+    bool pide = ARRANQUE_IR && irPide(), boton = pulsado();
+    if (boton && !calibrado) { calibrar(); if (ARRANQUE_IR && calibrado) irPrepara(); return; }
+    if (ARRANQUE_IR && boton) { irPrepara(); return; }
+    if (ARRANQUE_IR ? !pide : !boton) return;
+    if (!calibrado) { Serial1.println("falta calibrar"); return; }
+    if (!sigue || (!ARRANQUE_IR && !esperar(1000))) { Serial1.println("sin enlace"); return; }
     if (usado > T_ARRANQUE) { Serial1.println("cargar bateria y reencender"); return; }
     if (!imuListo) imuListo = imuInicia();                          /* por si se conectó después */
     if (!imuListo) { Serial1.println("no responde el BMI270"); return; }
     if (!cero()) { Serial1.println("giroscopio: dejarlo quieto y plano"); return; }
     if (!enlace()) { Serial1.println("sin enlace"); return; }
+    if (ARRANQUE_IR && !irActivo(0)) return;                        /* pidieron detener mientras se preparaba */
     sl_iniciar(&robot, &par, SL_GIRO);
     tInclinado = sumaA = sumaL = 0;
     ejesBien = true;
@@ -319,6 +364,11 @@ void loop() {
     while (!digitalRead(BOTON)) IWatchdog.reload();
     delay(50);
     return;
+  }
+  if (ARRANQUE_IR) {
+    static uint32_t irVisto = 0;                                    /* 5 ms seguidos sin señal: un pico de ruido no lo para */
+    if (robot.t == 0 || digitalRead(IR_INICIO)) irVisto = millis();
+    else if (millis() - irVisto > 5) { detener(); Serial1.println("detenido con el control"); return; }
   }
   if (micros() - antes < 1000) return; /* 1 kHz */
   float dt = (micros() - antes) * 1e-6f;
@@ -353,7 +403,7 @@ void loop() {
   robot.mide_i = 1;
   sl_regleta(&robot, crudo, linea, dt);
   sl_salida u = sl_paso(&robot, linea, 0, 0, dt);
-  if (robot.detenido) { detener(); if (robot.atasco) Serial1.println("llanta atorada: sacar la llave y revisar"); return; }
+  if (robot.detenido) { detener(); if (robot.atasco) Serial1.println("llanta atorada: cortar la corriente y revisar"); return; }
   motor(PWM_IZQ, PH_IZQ, u.v_izq);
   motor(PWM_DER, PH_DER, u.v_der);
   esc.writeMicroseconds(pulsoTurbina(u.turbina));

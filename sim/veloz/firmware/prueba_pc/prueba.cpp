@@ -7,6 +7,7 @@ static bool colgado = false;
 void Mundo::avanza(uint64_t d) {
   us += d;
   if (boton && us > suelta) boton = false;
+  if (ir && us > ir_baja) ir = false, ir_baja = ~0ull;
   if (latir && us - us_k > 200000) { us_k = us; rx.push_back('k'); }
   if (us_perro && us - us_perro > 200000) colgado = true;
 }
@@ -25,13 +26,28 @@ static void blanca(float c) {   /* tramo invertido: línea blanca con bordes neg
   linea(c); for (int i = 0; i < 16; i++) M.negro[i] = fabsf(mm(i) - (c - 3.5f) * 9.525f) > 39.5f ? 0 : 1 - M.negro[i];
 }
 static void aprieta() { M.boton = true; M.suelta = M.us + 60000; }
-static void toca() { aprieta(); loop(); }
+static void toca() {   /* pide arrancar: con el control si el robot lo usa; si no, con el botón */
+  if (!ARRANQUE_IR) { aprieta(); loop(); return; }
+  aprieta(); loop(); M.ir = true; loop();
+}
+static void calibra() { aprieta(); loop(); }
 int main() {
   linea(3.5f); setup();
   revisa("enciende apagado", apagado());
   revisa("el BMI270 acepta su configuración", imuListo);
-  M.mover = true; toca(); M.mover = false;
+  M.mover = true; if (ARRANQUE_IR) { M.ir = irListo = true; correr(0.5f); revisa("sin calibrar, el control no arranca", !corriendo && !calibrado && apagado()); irListo = false; } calibra(); M.mover = false;
   revisa("calibra", calibrado);
+  if (ARRANQUE_IR) {
+    M.ir = true; irListo = false; correr(0.3f); revisa("sin prepararlo con el botón, el control no arranca", !corriendo && apagado());
+    M.ir = false; correr(0.1f); aprieta(); correr(0.3f); revisa("el botón no lo arranca", !corriendo && apagado());
+    { bool nunca = true; M.ir = true; M.ir_baja = M.us + 10000; for (uint64_t a = M.us; M.us - a < 1000000;) { loop(); nunca = nunca && !corriendo; } revisa("un pico de ruido de 10 ms no lo arranca", nunca && apagado()); }
+    { bool nunca = true; M.ir = true; M.ir_baja = M.us + 300000; for (uint64_t a = M.us; M.us - a < 1500000;) { loop(); nunca = nunca && !corriendo; } revisa("si se pide detener mientras se prepara, no arranca", nunca && apagado()); }
+    toca(); correr(0.7f); bool iba = corriendo; uint64_t a = M.us; M.ir = false; while (corriendo && M.us - a < 1000000) loop();
+    char b[120]; snprintf(b, sizeof b, "para con el control o si se suelta su cable: %.3f s", (M.us - a) * 1e-6f); revisa(b, iba && apagado() && M.us - a < 20000);
+    M.ir = true; correr(0.5f); revisa("después de parar, iniciar sin el botón no arranca", !corriendo && apagado());
+    toca(); correr(0.7f); iba = corriendo; M.ir = false; { uint64_t c = M.us; while (M.us - c < 2000) loop(); } M.ir = true; correr(0.1f); revisa("un pico de ruido de 2 ms no lo para", iba && corriendo);
+    aprieta(); correr(1.0f); revisa("tras parar con el botón no vuelve a arrancar solo", !corriendo && apagado()); correr(0.3f);
+  }
   M.latir = false; M.rx.clear(); correr(0.6f); toca(); revisa("sin Bluetooth no arranca", !corriendo && apagado()); M.latir = true; correr(0.5f);
   M.az = 0.5f; toca(); revisa("inclinado no arranca", !corriendo && apagado()); M.az = 1;
   M.imu = false; toca(); revisa("sin giroscopio no arranca", !corriendo && apagado()); M.imu = true;

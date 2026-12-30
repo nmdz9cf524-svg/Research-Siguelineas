@@ -9,7 +9,7 @@ Los cuatro usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de 
 - **A:** 220 g de succión, Silverback a 7.4 V.
 - **B1:** 500 g de succión, Silverback a 11.1 V, 268 g con cables.
 - **B2:** 500 g de succión, Pololu 10:1 de 6 V limitados a 7.4 V, 229 g con cables.
-- **B2-14K:** el B2 con turbina de 14,000 KV y batería 2S. Unos 200 g de succión, motores a 6.8 V, 219 g con cables.
+- **B2-14K:** el B2 con turbina de 14,000 KV y batería 2S. Unos 200 g de succión, motores a 6.8 V, 206 g con cables (219 g en el examen). Arranca con [control infrarrojo](../../hardware/modulo_inicio.md).
 
 ## Resultados
 
@@ -27,6 +27,8 @@ La mitad de las vueltas son en "mal día": llanta sucia, batería baja, turbina 
 **El examen se hizo con un patín en la nariz.** Esto vale para B1 y B2; el del B2-14K ya es con rueda loca. Los robots ahora llevan rueda loca, que pesa 4.5 g más. En una comparación con las mismas 100 pistas complicadas (400 vueltas), con rueda loca el B1 terminó 343 en 18.1 s y el B2 345 en 17.4 s; con patín, 349 en 17.8 s y 351 en 17.0 s. El examen completo no se repitió.
 
 Después se corrigió la jaula de la turbina, que subió unos gramos el peso y la altura. En 160 vueltas el B1 terminó 139 en 18.2 s y el B2 132 en 17.5 s.
+
+El B2-14K después cambió la llave de corte por un módulo infrarrojo y bajó 13 g. En 160 vueltas de esa pista terminó 141 en 21.0 s: igual que en el examen, dentro del azar.
 
 **El B2-14K falla menos, pero tarda casi 4 s más que el B2.** Se le supone menos succión y, con 2S, sus motores reciben menos voltaje; por eso su programa va más despacio. Con más succión y el mismo programa no fue más rápido: habría que afinarlo de nuevo. Según la ficha, su turbina empuja casi lo mismo que la del B2 (215 contra 220 g), así que falta medir la succión de las dos.
 

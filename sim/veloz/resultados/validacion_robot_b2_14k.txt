@@ -28,3 +28,8 @@ TOTAL 141 / 160 21.30s
 TOTAL 128 / 160 21.85s
 == succion x2.5
 TOTAL 140 / 160 20.59s
+
+== Después de cambiar la llave por el módulo infrarrojo (206 g con cables), pistas 1200 a 1239
+todo                        mal 71/80 21.77s
+todo                        nor 70/80 20.20s
+TOTAL 141 / 160 20.99s
