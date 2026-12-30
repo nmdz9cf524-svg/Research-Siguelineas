@@ -2,7 +2,8 @@
  * SIN PROBAR EN HARDWARE: primero con las ruedas al aire y la turbina apagada.
  *
  * Copiar aquí ../core/siguelineas.h y .c, y el parametros.h DE ESTE ROBOT: ../robot_a, ../robot_b1
- * (Silverback) o ../robot_b2 (Pololu de 6 V). No mezclarlos: cambian la batería, el límite de la turbina y los
+ * (Silverback), ../robot_b2 (Pololu de 6 V, batería 3S) o ../robot_b2_14k (Pololu de 6 V, turbina de 14,000 KV
+ * y batería 2S). No mezclarlos: cambian la batería, el límite de la turbina y los
  * motores. Con el de B1, los motores del B2 recibirían casi 11 V y se quemarían. En el IDE,
  * parametros.h trae también las medidas del robot: el núcleo lo incluye solo.
  * Sin memoria de pista ni encoders. Usa un giroscopio BMI270 por SPI (bmi270_config.h va en esta carpeta).
@@ -15,8 +16,8 @@
  * También se detiene si: se levanta o pierde la línea, se inclina más de 25 grados,
  * no responde el giroscopio, el programa se traba o una llanta se atora 0.8 s.
  *
- * NO MIDE LA BATERÍA. Revisarla con multímetro antes de conectarla: con la 3S en el robot A la turbina
- * recibiría hasta 11 V y podría reventar. Para no vaciar la LiPo, después de T_ARRANQUE segundos de
+ * NO MIDE LA BATERÍA. Revisarla con multímetro antes de conectarla: con la 3S en el robot A o en el B2-14K la
+ * turbina recibiría hasta 11 V y podría reventar. Para no vaciar la LiPo, después de T_ARRANQUE segundos de
  * carrera ya no arranca, y a los T_BATERIA se detiene: cargarla y volver a encender.
  * El rotor tarda en parar: esto no sustituye sacar la llave roja antes de tocar el robot.
  *

@@ -1,4 +1,4 @@
-# validar_todo.py a|b1|b2 ajustes.json grupos desde hasta vueltas [fallas.json] : pruebas en paralelo. X= opciones extra al compilar, N= procesos
+# validar_todo.py a|b1|b2|b2_14k ajustes.json grupos desde hasta vueltas [fallas.json] : pruebas en paralelo. X= opciones extra al compilar, N= procesos
 # todo = la pista más complicada: figuras que se rodean y que estorban, tramos blancos, punteadas y cruces
 # ejemplo: python3 validar_todo.py a ../resultados/ajustes_robot_a.json todo 1200 1700 2
 # grupos: foto dificil azar recta curva fig figinv (o fig:rombo, figinv:rombo)

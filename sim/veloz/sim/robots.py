@@ -1,5 +1,5 @@
-"""Medidas de los dos robots. Cada uno tiene su propia simulación, sus ajustes y su programa.
-Uso en la terminal: eval "$(python3 robots.py a)"   (o b1, b2) antes de correr una prueba."""
+"""Medidas de los robots. Cada uno tiene su propia simulación, sus ajustes y su programa.
+Uso en la terminal: eval "$(python3 robots.py a)"   (o b1, b2, b2_14k) antes de correr una prueba."""
 import sys
 
 ROBOTS = {
@@ -8,13 +8,17 @@ ROBOTS = {
               c=dict(VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.2f", T_MOTOR=f"{.196 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f"), sim="-DI0_6V=1.6",
               placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.4f")),
     "b1": dict(cuerpo="b1", par=.0113, volt=11.1,
-              c=dict(VIA="0.135f", V_POR_MS="2.292f", V_MOTOR="10.83f", T_MOTOR=f"{.2655 * 1e-4 * 261.8 / (2 * .0113):.3f}f", A_AGARRE="23.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
+              c=dict(VIA="0.135f", V_POR_MS="2.292f", V_MOTOR="10.83f", T_MOTOR=f"{.2675 * 1e-4 * 261.8 / (2 * .0113):.3f}f", A_AGARRE="23.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
               sim="-DW0_6V=261.8 -DI0_6V=0.8",
               placa=dict(V_LLENA="12.6f", V_SUPUESTA="11.4f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="11.1f")),
     "b2": dict(cuerpo="b2", par=.0216, volt=11.1,
-              c=dict(R_MOTOR="3.75f", VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.4f", T_MOTOR=f"{.2265 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="25.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
+              c=dict(R_MOTOR="3.75f", VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.4f", T_MOTOR=f"{.2289 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="25.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
               sim="-DI0_6V=1.6",
               placa=dict(V_LLENA="12.6f", V_SUPUESTA="11.4f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="11.1f")),
+    "b2_14k": dict(cuerpo="b2_14k", par=.0216, volt=7.2,
+              c=dict(R_MOTOR="3.75f", VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="6.8f", T_MOTOR=f"{.2193 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
+              sim="-DI0_6V=1.6",
+              placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.0f")),
     "c": dict(cuerpo="c", par=.0216, volt=11.1,
               c=dict(VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.4f", T_MOTOR=f"{.212 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="23.0f", X_ADEL="0.005f", BRAZO="0.152f"), sim="-DI0_6V=1.6",
               placa=dict(V_LLENA="12.6f", V_SUPUESTA="11.4f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="11.1f")),

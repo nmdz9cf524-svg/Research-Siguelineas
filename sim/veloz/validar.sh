@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# validar.sh a|b1|b2 [ajustes.json] : prueba ese robot; resume en la pantalla cuántas vueltas termina y en cuánto tiempo
+# validar.sh a|b1|b2|b2_14k [ajustes.json] : prueba ese robot; resume en la pantalla cuántas vueltas termina y en cuánto tiempo
 r=$1; a=$(realpath "${2:-$(dirname "$0")/resultados/ajustes_robot_$r.json}"); cd "$(dirname "$0")/sim"
 eval "$(python3 robots.py "$r")"
 export T=$(mktemp -d)

@@ -4,6 +4,8 @@
 
 > **Todavía no se arma.** Nada se ha construido ni medido. Alguien con experiencia debe revisar el diseño antes de fabricarlo o usarlo.
 
+> **No imprimir todavía la jaula ni colocar la turbina como sale aquí.** La ficha de la QF1611 dice 50 mm de largo total y este modelo la supone de unos 28 mm: el motor no cabe en la jaula. En los robots B ya se corrigió; en el A falta. Además, a 7.4 V la turbina pide 19.3 A y la ficha permite 20 A solo por 10 segundos: probarla por debajo del tope.
+
 Modelo interactivo (privado): <https://claude.ai/artifact/SuxBkTbkjFGxoYL6F4GiuJ>. Lista de compra: [`lista_robot_veloz.md`](../lista_robot_veloz.md).
 
 ## Qué trae
