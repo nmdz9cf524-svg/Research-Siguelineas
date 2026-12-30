@@ -12,7 +12,14 @@ Modelo interactivo: <https://claude.ai/artifact/3V9FB7cUZAMP14p5R79vG1> (privado
 
 ## Resultado en simulación
 
-**Provisional: se sigue afinando.** En las mismas pistas complicadas, el B2-E terminó 98 de 120 vueltas en 21.0 s y el B2-14K 107 de 120 en 20.9 s. Hasta ahora no es mejor.
+| 2000 vueltas en la pista más complicada | B2-14K | B2-E |
+|---|---|---|
+| Termina | 1769 (88 %) | 1769 (88 %) |
+| Tiempo promedio | **20.9 s** | 21.5 s |
+
+**No es mejor: termina igual y tarda 0.7 s más.** Acelera más en rectas, pero la pista se decide en las curvas, donde manda el agarre, y pesa 16 g más. [Resultados completos](../../sim/veloz/README.md).
+
+El torque del motor es estimado. La simulación usa el valor típico, no el peor caso.
 
 ## El mecanismo
 
@@ -114,6 +121,12 @@ No se calculó cuánto aguantan los dientes ni cuánto se desgastan.
 6. **PWM de 80 kHz.** Está dentro de lo que recomienda el driver (hasta 100 kHz), pero no se ha probado. Con 20 kHz la corriente de estos motores brinca más.
 7. **Polvo.** Los engranes van descubiertos y pegados al piso. Limpiarlos cada pocas carreras.
 8. **Turbina, batería, fusible, jaula y paros:** los mismos pendientes del [B2-14K](../modelo_3d_robot_b2_14k/README.md#falta-antes-de-encender). La corriente de motores se suma a la de la turbina en el fusible de 20 A.
+
+## Riesgos que siguen abiertos
+
+1. **El robot no mide la batería.** Con una 3S por error, la turbina podría girar al doble y reventar. Si se corre sin alarma, la batería puede bajar de más y dañarse. Medirla con multímetro antes de cada conexión: entre 7.0 y 8.4 V.
+2. **Engranes descubiertos a 1 cm del conector XT30.** Pueden atrapar dedos, la cinta para jalar o el cable, que en ese tramo no tiene fusible. Propuesta: una cubierta impresa por lado y amarrar el cable.
+3. **La batería es la parte de atrás.** Un choque en reversa le pega casi directo; la tapa mide 0.6 mm. Propuesta: una costilla detrás de la batería, unos 2 g. Falta calcular ese golpe. No volver a usar una batería golpeada, abollada o inflada.
 
 Los engranes van descubiertos: no acercar dedos, pelo ni cables. Desconectar el XT30 antes de tocar el robot.
 

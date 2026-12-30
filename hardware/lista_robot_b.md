@@ -105,14 +105,14 @@ Salen los dos motores Pololu y sus coples. **Los dos motores nuevos cuestan unos
 
 En la pista más complicada, en simulación:
 
-| | A | B1 | B2 | B2-14K |
-|---|---|---|---|---|
-| Termina, de 2000 | 1604 | 1706 | 1723 | **1769** |
-| Tiempo | 22.3 s | 17.9 s | **17.1 s** | 20.9 s |
-| Peso sin alarma ni cables | 229 g | 260 g | 221 g | **198 g** |
-| Succión que se supuso | 220 g | 500 g | 500 g | unos 200 g |
+| | A | B1 | B2 | B2-14K | B2-E |
+|---|---|---|---|---|---|
+| Termina, de 2000 | 1604 | 1706 | 1723 | **1769** | **1769** |
+| Tiempo | 22.3 s | 17.9 s | **17.1 s** | 20.9 s | 21.5 s |
+| Peso sin alarma ni cables | 229 g | 260 g | 221 g | **198 g** | 214 g |
+| Succión que se supuso | 220 g | 500 g | 500 g | unos 200 g | unos 200 g |
 
-**El B2 es más ligero y rápido.** A cambio, sus motores trabajan arriba de su voltaje (7.4 V en motores de 6 V), duran menos y dependen de cargar el programa correcto. **El B1 perdona más errores.** [Resultados completos](../sim/veloz/README.md).
+**El B2 es más ligero y rápido.** A cambio, sus motores trabajan arriba de su voltaje (7.4 V en motores de 6 V), duran menos y dependen de cargar el programa correcto. **El B1 perdona más errores.** **El B2-E no mejora al B2-14K** y pide más maquinado: por ahora no conviene comprarlo. [Resultados completos](../sim/veloz/README.md).
 
 Los tiempos de A, B1 y B2 son de versiones anteriores y los de B1 y B2, con patín; con la rueda loca que llevan ahora, tardaron 0.2–0.3 s más en una prueba más corta.
 
