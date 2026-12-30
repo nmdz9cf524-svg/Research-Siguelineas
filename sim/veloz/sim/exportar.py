@@ -1,5 +1,5 @@
 """Pasa los ajustes y medidas de un robot a C.
-Uso: python3 exportar.py a|b   ->  ../firmware/robot_a|b/parametros.h (desde ../resultados/ajustes_robot_a|b.json)"""
+Uso: python3 exportar.py a|b1|b2   ->  ../firmware/robot_a|b/parametros.h (desde ../resultados/ajustes_robot_a|b.json)"""
 import json
 import os
 import sys
