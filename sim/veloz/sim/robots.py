@@ -29,7 +29,7 @@ ROBOTS = {
     # PISTA_COMUN: es para pista de velocista normal, con pocos cruces y sin figuras.
     # par: la tienda no lo publica. Supuesto: 1.2 A de bloqueo, 0.0170 N·m/A y caja de 83 %. Entre .0072 y .0099 según la caja: medirlo.
     "siguetetas": dict(cuerpo="siguetetas", par=.0085, volt=7.2,
-              c=dict(SL_XLINE16="1", PISTA_COMUN="1", R_MOTOR="10.0f", VIA="0.135f", V_POR_MS="1.942f", V_MOTOR="6.8f", T_MOTOR=f"{.2457 * 1e-4 * 308.9 / (2 * .0085):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
+              c=dict(SL_XLINE16="1", PISTA_COMUN="1", R_MOTOR="10.0f", VIA="0.135f", V_POR_MS="1.942f", V_MOTOR="6.8f", T_MOTOR=f"{.2460 * 1e-4 * 308.9 / (2 * .0085):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
               sim="-DW0_6V=308.9 -DI0_6V=0.6",
               placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.0f", ARRANQUE_IR="1")),
     "c": dict(cuerpo="c", par=.0216, volt=11.1,

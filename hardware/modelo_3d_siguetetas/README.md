@@ -21,7 +21,7 @@ Usa las piezas elegidas por el equipo. Modelo interactivo: @LINK@ (privado hasta
 | ESC | 35 A |
 | Arranque | [Módulo infrarrojo MicroStart](../modulo_inicio.md) |
 | Control | Black Pill, BMI270, 2 DRV8874, Bluetooth |
-| Peso | **245 g** con alarma, **236 g** sin ella. La simulación suma 8 g supuestos de cables |
+| Peso | **247 g** con alarma, **238 g** sin ella. La simulación suma 8 g supuestos de cables |
 | Ancho y largo | 177 × 214 mm con la regleta a 152 mm del eje |
 
 La placa es la misma del [B2-14K](../modelo_3d_robot_b2_14k/).
@@ -43,8 +43,8 @@ El margen pedido es 2. Son cálculos: la impresión real puede aguantar mucho me
 |---|---|
 | Dedo que empuja la rejilla con 30 N | 2.39 |
 | Golpe en la nariz, 20 N hacia atrás y 20 N hacia arriba | 2.12 |
-| Golpe por atrás, 20 N | 2.13 |
-| Golpe en el módulo de inicio, 20 N de lado y 20 N hacia arriba | 3.59 |
+| Golpe por atrás, 20 N | 2.11 |
+| Golpe en el módulo de inicio, 20 N de lado y 20 N hacia arriba | 3.13 |
 | Golpe en la jaula, 20 N de lado y 20 N desde arriba | 2.63 |
 | Choques entre piezas | Ninguno |
 
