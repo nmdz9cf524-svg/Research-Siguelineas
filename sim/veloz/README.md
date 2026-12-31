@@ -1,18 +1,36 @@
-# Simulación de los robots A, B1, B2, B2-14K y B2-E
+# Simulación de los robots A, B1, B2, B2-14K, B2-E y Siguetetas
 
 **Todo esto es simulación. Ningún robot se ha construido ni medido.**
 
 > **No cargar el programa en la tarjeta todavía.** Pasa las pruebas en computadora (`firmware/prueba_pc`), pero nunca ha corrido en una tarjeta real. Alguien con experiencia debe revisarlo antes. Las pruebas pueden no detectar errores.
 
-Los cuatro usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los motores para calcular la velocidad. **Sin memoria de pista, sin encoders y sin sensor de batería.**
+Todos usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los motores para calcular la velocidad. **Sin memoria de pista, sin encoders y sin sensor de batería.**
 
 - **A:** 220 g de succión, Silverback a 7.4 V.
 - **B1:** 500 g de succión, Silverback a 11.1 V, 268 g con cables.
 - **B2:** 500 g de succión, Pololu 10:1 de 6 V limitados a 7.4 V, 229 g con cables.
 - **B2-14K:** el B2 con turbina de 14,000 KV y batería 2S. Unos 200 g de succión, motores a 6.8 V, 206 g con cables (219 g en el examen). Arranca con [control infrarrojo](../../hardware/modulo_inicio.md).
 - **B2-E:** el B2-14K con motores 1020 de 7.4 V y engranes 6.6:1. Corriente limitada a 2.4 A por motor, 222 g con cables. [Modelo](../../hardware/modelo_3d_robot_b2_e/).
+- **Siguetetas:** motores JSumo ProFast, regleta XLINE 16 y turbina de 14,000 KV con batería 2S. 246 g con cables. **Solo para pista común.** [Modelo](../../hardware/modelo_3d_siguetetas/).
+
+## Siguetetas, pista común
+
+Línea negra continua, curvas de 15 a 40 cm y de 0 a 2 cruces. Son 1000 vueltas en 500 pistas que no se usaron para afinar, y 1000 en una misma pista de 15.65 m.
+
+| | Siguetetas | B2-14K |
+|---|---|---|
+| 500 pistas al azar | 999 de 1000, **7.0 s** | 1000 de 1000, 8.0 s |
+| Pista de 15.65 m | 997 de 1000, **10.6 s** | 1000 de 1000, 12.4 s |
+
+Los ajustes del B2-14K son para la pista complicada: afinado para esta también podría bajar su tiempo. En otras 200 pistas nuevas, el Siguetetas terminó 400 de 400.
+
+El torque de los motores y la succión son supuestos. Con 15 % menos o 16 % más torque terminó 200 de 200, igual que con 30 % menos succión. Con la mitad de succión terminó 197 de 200.
+
+Va casi siempre a 1.65 m/s. Con un tope de 1.73 m/s era 0.2 s más rápido, pero terminó 1953 de 2000. No sirve para pistas con figuras, tramos punteados o colores al revés.
 
 ## Resultados
+
+Los demás robots, en la pista complicada.
 
 La mitad de las vueltas son en "mal día": llanta sucia, batería baja, turbina floja y más ruido. El tiempo es el promedio de las vueltas terminadas.
 
@@ -87,10 +105,11 @@ Si el robot no ve nada, se detiene a los 0.5 s. Si una llanta se atora, a los 0.
 |---|---|
 | `firmware/core/` | El control, igual en el simulador y en la tarjeta |
 | `firmware/blackpill/` | Programa de la Black Pill |
-| `firmware/robot_a/`, `robot_b1/`, `robot_b2/`, `robot_b2_14k/`, `robot_b2_e/` | Valores de cada robot. **No intercambiarlos** |
+| `firmware/robot_a/`, `robot_b1/`, `robot_b2/`, `robot_b2_14k/`, `robot_b2_e/`, `robot_siguetetas/` | Valores de cada robot. **No intercambiarlos** |
 | `resultados/ajustes_robot_a.json`, `ajustes_robot_b1.json`, `ajustes_robot_b2.json` | Los ajustes examinados. B1 y B2 usan los mismos: afinarlos por separado no mejoró |
 | `resultados/ajustes_robot_b2_14k.json` | Los del B2-14K, afinados aparte |
 | `resultados/ajustes_robot_b2_e.json` | Los del B2-E, afinados aparte |
+| `resultados/ajustes_robot_siguetetas.json`, `validacion_robot_siguetetas.txt` | Ajustes y examen del Siguetetas |
 | `resultados/ajustes_robot_b_15cm.json` | Otros ajustes para B1 y B2 si la vuelta se anula a los 15 cm |
 | `resultados/validacion_robot_a.txt`, `validacion_robot_b1.txt`, `validacion_robot_b2.txt`, `validacion_robot_b2_14k.txt`, `validacion_robot_b2_e.txt` | Resultados completos |
 | `resultados/carrera.html` | Carrera en 3D de B1, B2 y B2-14K, y comparación (necesita internet). También [en línea](https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6), privada |

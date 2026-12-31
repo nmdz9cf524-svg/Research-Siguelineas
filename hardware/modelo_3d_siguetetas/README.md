@@ -6,7 +6,7 @@
 
 Robot para **pista común de velocista**: línea negra continua, curvas de 15 a 40 cm y de 0 a 2 cruces. No lee figuras, tramos punteados ni colores al revés: si se acaba la línea, se detiene.
 
-Usa las piezas elegidas por el equipo. Modelo interactivo: @LINK@ (privado hasta que se comparta). **Build it** trae el armado paso a paso y **Try it** repite una vuelta típica del simulador (@VUELTA@ s). Lista de compra: [`lista_siguetetas.md`](../lista_siguetetas.md).
+Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM> (privado hasta que se comparta). **Build it** trae el armado paso a paso y **Try it** repite una vuelta típica del simulador (10.5 s). Lista de compra: [`lista_siguetetas.md`](../lista_siguetetas.md).
 
 > **Nunca conectar una batería 3S.** La turbina es de 7.4 V y podría reventar. El programa no puede detectarlo: no hay sensor de batería.
 

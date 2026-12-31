@@ -1,0 +1,31 @@
+Siguetetas, 246 g con cables y sin alarma, 31 de diciembre de 2026. Simulación.
+nor = día normal, mal = mal día. Pistas comunes de velocista: línea continua, curvas de 15 a 40 cm, de 0 a 2 cruces. Distancia de salida: 20 cm.
+vel = 500 pistas al azar que no se usaron para afinar. sencilla = siempre la misma pista de 15.65 m, con otros robots.
+El tope de velocidad se bajó de 1.73 a 1.65 m/s después de un primer examen (1953 de 2000), con otras vueltas. Las pistas nuevas no se habían usado.
+
+== vel y sencilla
+sencilla                    mal 497/500 10.83s
+sencilla                    nor 500/500 10.42s
+vel                         mal 499/500 7.13s
+vel                         nor 500/500 6.84s
+TOTAL 1996 / 2000 8.80s
+vel vel:1600 mal 0 0 1.352 1.82m m2
+sencilla sencilla mal 0 0 6.774 9.43m m2
+sencilla sencilla mal 0 0 6.576 9.43m m2
+== pistas nuevas
+TOTAL 400 / 400 6.76s
+== torque .0072
+TOTAL 200 / 200 6.88s
+== torque .0099
+TOTAL 200 / 200 6.54s
+== succion x.7 (1.35 N)
+TOTAL 200 / 200 6.70s
+== succion x.5 (0.96 N)
+TOTAL 197 / 200 6.74s
+
+== B2-14K en las mismas vueltas de vel y sencilla (sus ajustes son para la pista complicada)
+sencilla                    mal 500/500 12.70s
+sencilla                    nor 500/500 12.09s
+vel                         mal 500/500 8.23s
+vel                         nor 500/500 7.84s
+TOTAL 2000 / 2000 10.22s
