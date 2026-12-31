@@ -282,6 +282,43 @@ def desviar(pts, ok, L, rod):
     return A, B, K, len(A) * paso
 
 
+# Pista de la imagen acotada que mandó el equipo ("reto:110" o "reto:150"). Centro de la línea, en cm; x a la derecha, y hacia arriba.
+# Cotas escritas: 60, 40, 30, 20, 60 y radios de 15 y 20. Medido sobre la imagen (4.12 px/cm) y redondeado a 5 cm: lo demás.
+# ZONA es el tramo vertical del centro. La imagen dice 150, pero a la escala de las otras cotas mide 109. Con 110 el dibujo cuadra.
+# El medio círculo (radio 15) sale de la recta en esquina de 90 grados: la primera tiene hueco, la segunda no.
+def reto(zona=110):
+    """Devuelve puntos cada 2 mm (m), pintado, largo y la lista de tramos (tipo, largo m, radio m con signo, s inicial)."""
+    Z = zona; m = (Z - 30) / 2                       # recta antes y después del medio círculo: iguales (40.1 y 38.5 medidos)
+    # desde INICIO hacia arriba. ("r", largo) recta; ("a", radio, grados) + izquierda; ("e", grados) esquina
+    ini = 18.5                                       # cm de la salida a la curva de abajo (medido)
+    T = [("r", Z - ini), ("a", 20, -180), ("a", 15, 180), ("r", 30), ("a", 15, 90), ("r", 60), ("a", 15, 90), ("r", 20), ("a", 15, -180), ("r", 20),
+         ("a", 15, 90), ("r", 60), ("a", 15, 180), ("r", 40), ("a", 15, -90), ("r", m), ("e", -90), ("a", 15, 180), ("e", -90), ("r", m), ("a", 20, -180),
+         ("a", 15, 180), ("r", 30), ("a", 15, 90), ("r", 60), ("a", 15, 90), ("r", 20), ("a", 15, -180), ("r", 20), ("a", 15, 90), ("r", 60), ("a", 15, 180),
+         ("r", 40), ("a", 15, -90), ("r", ini)]
+    x, y, th, s = 140.0, 45.0 + ini, np.pi / 2, 0.0; P = []; tr = []
+    for t in T:
+        if t[0] == "e": th += np.radians(t[1]); tr.append(("esquina", 0.0, 0.0, s / 100)); continue
+        if t[0] == "r": L, k = t[1], 0.0
+        else: L, k = t[1] * np.radians(abs(t[2])), np.sign(t[2]) / t[1]
+        tr.append(("recta" if k == 0 else "curva", L / 100, 0.0 if k == 0 else 1 / k / 100, s / 100))
+        n = max(2, int(round(L / .2))); u = np.arange(n) * L / n
+        P.append(np.c_[x + u * np.cos(th), y + u * np.sin(th)] if k == 0 else np.c_[x + (np.sin(th + k * u) - np.sin(th)) / k, y - (np.cos(th + k * u) - np.cos(th)) / k])
+        if k == 0: x += L * np.cos(th); y += L * np.sin(th)
+        else: x += (np.sin(th + k * L) - np.sin(th)) / k; y -= (np.cos(th + k * L) - np.cos(th)) / k; th += k * L
+        s += L
+    pts = np.concatenate(P) / 100; assert np.hypot(x - 140, y - 45 - ini) < 1e-6 and abs(np.cos(th)) < 1e-9, (x, y, th)
+    ok = np.ones(len(pts), np.int32); L = s / 100
+    # huecos: centro medido en la imagen, 2 cm (el máximo que dice la nota)
+    alto = 90 + Z
+    for hx, hy in HUECOS_RETO(Z, alto): ok[np.hypot(pts[:, 0] - hx / 100, pts[:, 1] - hy / 100) < .010] = 0
+    return pts, ok, L, tr
+
+
+def HUECOS_RETO(Z, alto):
+    c, m = 15 * np.cos(np.pi / 4), (Z - 30) / 2
+    return [(195 + 15 * np.cos(.75), alto - 15 + 15 * np.sin(.75)), (120, alto - 34.5), (19, alto), (70 - 1.0, alto - 45 - m - .1), (70, 47.6), (0, 30), (105, 50)]
+
+
 def preparar(cual):
     """'dificil', 'foto' o un número (semilla al azar) -> puntos, pintado, largo.
     Con "inv:" adelante agrega dos tramos invertidos (línea blanca con bordes negros, valor 2).
@@ -297,6 +334,8 @@ def preparar(cual):
         pts, L = trazar(SENCILLA)[::2] if cual == "sencilla" else velocista(int(cual[4:])); return pts, np.ones(len(pts), np.int32), L
     if str(cual).startswith("abierta:"):
         pts, L = abierta(int(cual[8:])); return pts, np.ones(len(pts), np.int32), L
+    if str(cual).startswith("reto:"):
+        return reto(float(cual[5:]))[:3]
     if cual == "dificil":
         pts, _, L = trazar(VERTICES); return pts, np.ones(len(pts), np.int32), L
     if cual == "foto":

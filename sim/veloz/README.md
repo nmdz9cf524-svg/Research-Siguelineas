@@ -23,6 +23,8 @@ El programa trae dos juegos de ajustes. Se elige con `PISTA_ABIERTA` en [`parame
 | La de 15.65 m, con una curva de 15 cm | normal (`0`) | **1000 de 1000** | **10.2 s** | 10.65 s, 998 |
 | 500 abiertas de unos 18 m, curvas de 40 a 60 cm | abierta (`1`) | 999 de 1000 | **9.0 s** | 11.7 s, 200 de 200 |
 
+**Pista acotada del equipo** (`PISTA_EQUIPO` en `1`): 9.7 s, 1989 de 2000 vueltas. [Informe, límites y sensibilidad](pista_equipo/).
+
 **Nunca usar el ajuste abierto en una pista común:** solo terminó 17 de 200. Úsenlo solo si todas las curvas tienen 40 cm de radio o más.
 
 La mitad de las vueltas son "malos días": llanta sucia, menos succión y más ruido.

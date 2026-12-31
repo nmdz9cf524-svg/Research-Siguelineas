@@ -23,6 +23,10 @@
 #define V_TURBINA 7.4f
 #define ARRANQUE_IR 1
 /* PISTA_ABIERTA 1: solo si TODAS las curvas tienen 40 cm de radio o más. En una pista común se sale. */
+/* PISTA_EQUIPO 1: la pista acotada del equipo (curvas de 15 y 20 cm, dos esquinas de 90 grados, huecos de 2 cm). No sirve con barras ni figuras. */
+#ifndef PISTA_EQUIPO
+#define PISTA_EQUIPO 0
+#endif
 #ifndef PISTA_ABIERTA
 #define PISTA_ABIERTA 0
 #endif
@@ -68,6 +72,51 @@
   0.083889f, /* x_g */ \
   0.324272f, /* vb2 */ \
   0.135501f, /* vg2 */ \
+  0.309581f, /* vf */ \
+}
+#elif PISTA_EQUIPO
+#define SIN_REVERSA 1   /* en las esquinas de 90 grados gira avanzando */
+#define SL_PARAMETROS { \
+  0.000000f, /* kp */ \
+  0.000000f, /* kd */ \
+  0.113942f, /* filtro */ \
+  1.000000f, /* v_recta */ \
+  1.000000f, /* v_curva */ \
+  10.000000f, /* e_freno */ \
+  0.300000f, /* t_acel */ \
+  1.000000f, /* turbina */ \
+  60.000000f, /* a_lat */ \
+  86.785588f, /* a_acel */ \
+  10.940631f, /* a_freno */ \
+  1.722440f, /* v_max */ \
+  6.884306f, /* kv */ \
+  0.000000f, /* adelanto */ \
+  0.000000f, /* giro */ \
+  0.000000f, /* ad_giro */ \
+  0.096958f, /* ke */ \
+  0.021258f, /* kde */ \
+  5.111426f, /* kw */ \
+  0.288528f, /* ce */ \
+  0.015978f, /* t_k */ \
+  0.042318f, /* t_h */ \
+  0.031522f, /* cd */ \
+  1.377753f, /* v_h */ \
+  0.099622f, /* kg */ \
+  0.013713f, /* kq */ \
+  0.000386f, /* ka */ \
+  0.000709f, /* t_g */ \
+  7.124062f, /* wg */ \
+  -0.390327f, /* vg */ \
+  1.438811f, /* vb */ \
+  0.000000f, /* v_r */ \
+  1.663785f, /* d_r */ \
+  17.401978f, /* g_r */ \
+  5.807095f, /* e_r */ \
+  0.604063f, /* rp */ \
+  0.513131f, /* v_at */ \
+  0.083889f, /* x_g */ \
+  0.439701f, /* vb2 */ \
+  0.239275f, /* vg2 */ \
   0.309581f, /* vf */ \
 }
 #else

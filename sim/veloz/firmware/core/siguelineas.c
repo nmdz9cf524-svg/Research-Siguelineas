@@ -234,6 +234,9 @@
 #ifndef X_FIN
 #define X_FIN 0.12f         /* m de avance sobre la ruta: la figura más chica mide más */
 #endif
+#ifndef SIN_REVERSA
+#define SIN_REVERSA 0
+#endif
 #ifndef PISTA_COMUN
 #define PISTA_COMUN 0       /* 1: pista de velocista sin figuras ni colores al revés. Si se acaba la línea sigue derecho y se detiene: no regresa a buscarla */
 #endif
@@ -750,6 +753,10 @@ static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nu
         }
         /* Rodeando de lado, paralelo a la ruta: la figura siempre regresa hacia la ruta */
         if (r->fig && fabsf(r->y) > 0.05f && (r->y > 0 ? dif : -dif) < 0.45f) { der = r->y < 0; izq = !der; }
+        if (SIN_REVERSA && !r->fig && izq && der) {    /* pista sin barras ni figuras: la linea se fue por donde se vio al ultimo */
+            float a0 = r->d_or0 < r->d_or7 ? r->d_or0 : r->d_or7, q = a0 < D_RAMA ? r->d_or0 - r->d_or7 : r->d_izq - r->d_der;
+            der = q > 0 || (q == 0 && r->lado > 0); izq = !der;
+        }
         r->barra = izq && der;
         if (r->fig && r->d_fig > 0.10f && fabsf(dif) > 0.3f && r->y * (float)lado > -0.02f) { der = lado > 0; izq = !der; }   /* ya venía de regreso a la ruta: la salida */
         if (izq && der) {
@@ -774,6 +781,7 @@ static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nu
         r->e = r->e_ant = *nuevo = c; *firme = 1; r->d_izq = r->d_der = 1; r->d_sin = r->d_ancha = 0; r->lado = c > 0 ? 1 : -1;
         return 0;
     }
+    if (SIN_REVERSA && !r->fig && !(izq && der)) curva = 1;   /* esquina de 90 grados: frenar y girar avanzando, sin regresar a buscarla */
     if (r->forz) { r->dos = 0; r->esquina = !curva; r->atras = !curva && !(r->sal && S_ATRAS); r->x_pasa = 0; r->th_f = r->th; r->t_forz = 0; r->d_izq = r->d_der = 1; r->lado = r->forz; }
     return r->forz != 0;
 }
@@ -1257,6 +1265,13 @@ static sl_salida paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, 
         r->v_meta = v > r->v_meta + sube ? r->v_meta + sube : fmaxf(v, r->v_meta - p->a_freno * r->agarre * dt);
         base = r->v_meta * V_POR_MS + p->kv * (r->v_meta - r->v);
         dif = V_POR_MS * VIA / 2 * w + p->kw * (w - r->giro) + previo;
+#ifdef SL_PID   /* PID clásico sobre el error de línea, para comparar: el giroscopio no dirige. kp V/mm, kd V s/mm, ki V/(mm s) (usa el lugar de adelanto, que aquí no sirve) */
+        if (!ciego) r->pid_i += r->e * dt;
+        if (r->pid_i * r->e < 0 && fabsf(r->e) > 3) r->pid_i *= 1 - lim(dt / 0.02f, 0, 1);           /* al cruzar la línea, olvidar lo acumulado */
+        if (p->adelanto > 0) r->pid_i = lim(r->pid_i, -0.5f * V_MOTOR / p->adelanto, 0.5f * V_MOTOR / p->adelanto);
+        r->pid[0] = p->kp * r->e; r->pid[1] = p->adelanto * r->pid_i; r->pid[2] = p->kd * r->de;
+        dif = r->pid[0] + r->pid[1] + r->pid[2];
+#endif
         if (r->v > v + 0.25f) {                          /* viene demasiado rápido: primero frenar */
             dif = lim(dif, -p->rp * V_MOTOR, p->rp * V_MOTOR); base = -V_MOTOR; r->v_meta = v;
         }

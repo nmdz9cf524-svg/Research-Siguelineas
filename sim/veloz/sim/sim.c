@@ -7,11 +7,17 @@
 #ifndef Y_IMU
 #define Y_IMU 0.016
 #endif
+#ifndef V_POR_MS
+#define V_POR_MS 1.194f
+#endif
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
+#ifndef PWM_MAX
+#define PWM_MAX 0.95
+#endif
 #ifndef PASO_S
 #define PASO_S 0.009525
 #endif
@@ -128,6 +134,12 @@ static double azar(unsigned long long *s) { /* -1..1, tipo triangular */
     return r;
 }
 
+/* Registro detallado de una vuelta, una fila por milisegundo (solo para estudiar: no cambia nada). Columnas en pista_equipo/det.py */
+#define NDET 41
+static double *DET; static int DETN, DETI;
+void sim_detalle(double *b, int filas) { DET = b; DETN = filas; DETI = 0; }
+int sim_detalle_n(void) { return DETI; }
+
 /* Corre una vuelta desde parado. traza: x, y, rumbo, v, e, turbina cada 10 ms */
 static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semilla, double limite, double *traza, int filas, int *usadas) {
     const double DT = 2e-4, R = m->radio, VIA_R = m->via, J = J_RUEDA;
@@ -140,6 +152,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
     double gl = 1 + m->desajuste * azar(&s), gr = 1 + m->desajuste * azar(&s), gan[16];
     sim_res q = {0}; double i2 = 0; int pat = 0; double aire = 0;
     double gir = 0, gesc = 1 + 0.02 * azar(&s), gsesgo = 0.02 * azar(&s); int ENCODER = c->modo != SL_GIRO || m->encoder > 0.5;
+    double D_[13] = {0};
     double sax = 0, say = 0, ac1 = 0.4 * azar(&s), acb = 1 + 0.02 * azar(&s), ac0 = 0.4 * azar(&s), il_ = 0, ir_ = 0, cg[2] = {1 + 0.075 * azar(&s), 1 + 0.075 * azar(&s)}, cz[2] = {0.03 * azar(&s), 0.03 * azar(&s)};
     for (i = 0; i < 16; i++) gan[i] = 1; for (i = 0; i < SL_SENSORES; i++) ant[i] = 0;
 #ifdef SL_REGLETA16
@@ -191,6 +204,15 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
 #ifdef DEPURA
             { fprintf(stderr, "%6.2fm %5d e%6.1f real%5.1f hue%.3f per%.3f v%.2f/%.2f g%6.1f fig%d fz%2d th%6.2f th0%6.2f y%.2f dI%.2f dD%.2f inv%d |", av, paso / 5, c->e, mej * 1000, c->hueco, c->t_perdida, u, c->v, w, c->fig, c->forz, c->th, c->th0, c->y, c->d_izq, c->d_der, c->invertido); fprintf(stderr, " at%d ba%d sa%d tf%.2f do%d cex%.0f es%d", c->atras, c->barra, c->sal, c->t_forz, c->dos, c->c_ex, c->esquina); fprintf(stderr, " lat%.2f/%.2f ag%.2f arco%d visto%d x%.2f Y%.3f wa%.1f va%.2f bat%.2f/%.2f uL%.1f uR%.1f iL%.2f iR%.2f cL%.2f cR%.2f wL%.2f wR%.2f |", c->v_lat, -(v - w * m->com), c->agarre, c->arco, c->visto, c->x, c->y, c->w_arco, c->v_arco, c->bat, m->volt / V_SUPUESTA, c->u_ant[0], c->u_ant[1], il_, ir_, c->corriente[0], c->corriente[1], ol * R, or_ * R); for (i = 0; i < SL_SENSORES; i++) fprintf(stderr, " %.1f", ant[i]); fprintf(stderr, "\n"); }
 #endif
+            if (DET && DETI < DETN) { double *q_ = DET + NDET * DETI++; double z_[NDET] = {paso * DT, av, x - m->com * cos(th), y - m->com * sin(th), th, u, v, w, mej,
+                D_[0], D_[1], ol, or_, D_[2], D_[3], D_[4], D_[5], D_[6], D_[7], D_[8], D_[9], D_[10], D_[11], D_[12], c->v, c->v_meta, c->k_freno, c->w_ref, c->e, c->de, c->k_guia, c->giro,
+                z.v_izq, z.v_der, c->hueco, c->t_perdida, z.turbina,
+#ifdef SL_PID
+                c->pid[0], c->pid[1], c->pid[2],
+#else
+                V_POR_MS * m->via / 2 * c->w_ref, c->p.kw * (c->w_ref - c->giro), 0,
+#endif
+                c->agarre}; memcpy(q_, z_, sizeof z_); }
             memcpy(ant, adc, sizeof adc); dl = dr = 0;
         }
         {
@@ -205,7 +227,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             nl = nr = 0.5 * (P + F - nc);
             dn = m->masa * u * w * m->altura / VIA_R; /* carga hacia la llanta de afuera */
             nl -= dn; nr += dn; if (nl < 0) nl = 0; if (nr < 0) nr = 0;
-            double lim = 0.95 * m->volt;  /* PWM de 95 % como máximo, para poder medir la corriente al frenar */
+            double lim = PWM_MAX * m->volt;  /* PWM de 95 % como máximo, para poder medir la corriente al frenar */
 #ifdef V_SUPUESTA      /* el programa no mide la batería: supone este voltaje */
             double kb = m->volt / V_SUPUESTA;
 #else
@@ -241,6 +263,8 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             ol += DT * (tl - XL * R) / J; or_ += DT * (tr - XR * R) / J;
             ax += DT / 0.005 * (X / m->masa - ax);
             double du = X / m->masa + v * w, dv = Y / m->masa - u * w;
+            if (DET) { double k_ = m->mu * nl + 1e-9, r_ = m->mu * nr + 1e-9; D_[0] = vl; D_[1] = vr; D_[2] = il; D_[3] = ir; D_[4] = hl; D_[5] = hr; D_[6] = nl; D_[7] = nr; D_[8] = nc;
+                D_[9] = X / m->masa; D_[10] = Y / m->masa; D_[11] = hypot(XL, YT * nl / (nl + nr + 1e-9)) / k_; D_[12] = hypot(XR, YT * nr / (nl + nr + 1e-9)) / r_; }
             sax += X / m->masa - (X_IMU - m->com) * w * w + Y_IMU * M / m->inercia; say += Y / m->masa + (X_IMU - m->com) * M / m->inercia + Y_IMU * w * w;   /* w es positivo a la izquierda */
             u += DT * du; v += DT * dv; w += DT * M / m->inercia;
             x += DT * (u * cos(th) - v * sin(th)); y += DT * (u * sin(th) + v * cos(th)); th += DT * w;

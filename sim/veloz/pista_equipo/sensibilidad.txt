@@ -1,0 +1,42 @@
+base (10.149166666666668, 1.72243951314807, 60, 1.6369712712610047)
+-1.41 12 V + 500 g | t 8.74 tope 1.85 ok 60 vmax 1.75
+-0.54 Masa -20% | t 9.61 tope 1.85 ok 57 vmax 1.77
+-0.42 Voltaje de bateria +10% | t 9.73 tope 1.72 ok 59 vmax 1.82
+-0.40 Friccion 0.9 -> 1.1 | t 9.75 tope 1.85 ok 60 vmax 1.75
+-0.37 Centro de masa 8 mm atras y llanta de 25 mm | t 9.78 tope 1.85 ok 60 vmax 1.76
+-0.30 Centro de masa 10 mm atras | t 9.85 tope 1.85 ok 60 vmax 1.76
+-0.29 Regleta a 165 mm | t 9.86 tope 1.72 ok 60 vmax 1.64
+-0.25 Succion 220 -> 330 g | t 9.90 tope 1.85 ok 60 vmax 1.73
+-0.25 Inercia -20% | t 9.90 tope 1.85 ok 59 vmax 1.75
+-0.24 Masa -10% | t 9.91 tope 1.85 ok 57 vmax 1.76
+-0.24 Succion 220 -> 500 g | t 9.91 tope 1.85 ok 60 vmax 1.71
+-0.23 Torque del motor +16% | t 9.92 tope 1.72 ok 60 vmax 1.66
+-0.19 Reduccion 12:1 -> 14.4:1 | t 9.96 tope 1.72 ok 60 vmax 1.66
+-0.18 Solo motores +10% V | t 9.97 tope 1.72 ok 60 vmax 1.64
+-0.13 Ruedas a 210 mm | t 10.02 tope 1.72 ok 60 vmax 1.64
+-0.13 PWM 100% en vez de 95% | t 10.02 tope 1.72 ok 58 vmax 1.63
+-0.12 Llanta 40 -> 25 mm de largo | t 10.03 tope 1.72 ok 60 vmax 1.64
+-0.12 Motores a 12 V (elevador) | t 10.03 tope 1.72 ok 59 vmax 1.67
+-0.02 Rueda 20 -> 18 mm | t 10.13 tope 1.72 ok 60 vmax 1.65
+-0.02 Freno a_freno x2 | t 10.13 tope 1.72 ok 60 vmax 1.64
+-0.01 Roce del faldon a la mitad | t 10.14 tope 1.72 ok 59 vmax 1.65
+-0.00 Aceleracion pedida 60 -> 20 | t 10.15 tope 1.72 ok 60 vmax 1.64
++0.00 base | t 10.15 tope 1.72 ok 60 vmax 1.64
++0.01 Ganancia kw +30% | t 10.16 tope 1.72 ok 60 vmax 1.64
++0.02 Freno a_freno x0.5 | t 10.17 tope 1.72 ok 60 vmax 1.64
++0.06 Rueda 20 -> 22 mm | t 10.21 tope 1.72 ok 59 vmax 1.63
++0.10 Ganancia kw -30% | t 10.25 tope 1.72 ok 59 vmax 1.63
++0.14 Ganancia ke +30% | t 10.29 tope 1.72 ok 60 vmax 1.63
++0.19 Ruedas a 160 mm | t 10.33 tope 1.72 ok 59 vmax 1.63
++0.20 Masa +10% | t 10.35 tope 1.72 ok 59 vmax 1.63
++0.21 Caida electrica 5% (DRV8874, cables y bateria) | t 10.36 tope 1.72 ok 60 vmax 1.57
++0.29 Inercia +20% | t 10.44 tope 1.72 ok 59 vmax 1.63
++0.34 Regleta a 138 mm | t 10.49 tope 1.72 ok 57 vmax 1.64
++0.48 Voltaje de bateria -10% | t 10.63 tope 1.72 ok 59 vmax 1.53
++0.48 Torque del motor -15% | t 10.63 tope 1.72 ok 59 vmax 1.61
++0.58 Succion 220 -> 110 g | t 10.73 tope 1.50 ok 59 vmax 1.46
++0.63 Reduccion 12:1 -> 10:1 | t 10.78 tope 1.72 ok 58 vmax 1.61
++0.77 PWM 80% | t 10.92 tope 1.72 ok 60 vmax 1.62
++0.99 Ganancia ke -30% | t 11.14 tope 1.72 ok 60 vmax 1.63
++1.06 Friccion 0.9 -> 0.7 | t 11.21 tope 1.50 ok 60 vmax 1.43
+[]

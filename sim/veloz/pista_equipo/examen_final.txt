@@ -1,0 +1,4 @@
+op_A.json reto:110 normal 499/500 media 9.68 mejor 9.04 vmax 1.67 v 1.34 fallas [(np.float64(3.6), 1)]
+op_A.json reto:110 malo 496/500 media 10.45 mejor 9.13 vmax 1.62 v 1.24 fallas [(np.float64(6.7), 2), (np.float64(8.7), 1), (np.float64(8.6), 1)]
+op_A.json reto:150 normal 500/500 media 10.17 mejor 9.48 vmax 1.68 v 1.35 fallas []
+op_A.json reto:150 malo 494/500 media 11.05 mejor 9.60 vmax 1.62 v 1.24 fallas [(np.float64(9.5), 2), (np.float64(7.4), 2), (np.float64(7.3), 1), (np.float64(9.4), 1)]

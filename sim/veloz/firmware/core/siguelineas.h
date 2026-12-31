@@ -101,6 +101,9 @@ typedef struct {
     float todo[SL_SENSORES + 4];  /* la fila completa: dos lugares más por lado que linea[] */
 #endif
     int invertido;            /* 1: la línea es blanca entre bordes negros */
+#ifdef SL_PID
+    float pid_i, pid[3];      /* suma del error (mm s) y partes P, I y D en volts */
+#endif
     float curva[SL_MAPA];     /* curvatura de la vuelta aprendida (1/m) */
     float veloc[SL_MAPA];     /* velocidad planeada (m/s) */
 } sl_robot;

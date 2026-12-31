@@ -12,6 +12,7 @@ p = json.load(open(f"{AQUI}/../resultados/ajustes_robot_{k}.json"))
 D = f"{AQUI}/../firmware/robot_{k}"
 os.makedirs(D, exist_ok=True)
 otra = f"{AQUI}/../resultados/ajustes_robot_{k}_abierta.json"      # segundo juego, para pistas de curvas amplias
+equipo = f"{AQUI}/../resultados/ajustes_robot_{k}_equipo.json"    # tercer juego, para la pista acotada del equipo
 
 
 def lista(q):
@@ -24,7 +25,9 @@ with open(f"{D}/parametros.h", "w") as f:
     f.write("".join(f"#define {n} {v}\n" for g in ("c", "placa") for n, v in ROBOTS[k][g].items()))
     if os.path.exists(otra):
         f.write("/* PISTA_ABIERTA 1: solo si TODAS las curvas tienen 40 cm de radio o más. En una pista común se sale. */\n"
-                "#ifndef PISTA_ABIERTA\n#define PISTA_ABIERTA 0\n#endif\n#if PISTA_ABIERTA\n" + lista(json.load(open(otra))) + "#else\n" + lista(p) + "#endif\n")
+                "/* PISTA_EQUIPO 1: la pista acotada del equipo (curvas de 15 y 20 cm, dos esquinas de 90 grados, huecos de 2 cm). No sirve con barras ni figuras. */\n"
+                "#ifndef PISTA_EQUIPO\n#define PISTA_EQUIPO 0\n#endif\n#ifndef PISTA_ABIERTA\n#define PISTA_ABIERTA 0\n#endif\n#if PISTA_ABIERTA\n" + lista(json.load(open(otra))) + (
+                    "#elif PISTA_EQUIPO\n#define SIN_REVERSA 1   /* en las esquinas de 90 grados gira avanzando */\n" + lista(json.load(open(equipo))) if os.path.exists(equipo) else "") + "#else\n" + lista(p) + "#endif\n")
     else:
         f.write(lista(p))
     f.write("#endif\n")
