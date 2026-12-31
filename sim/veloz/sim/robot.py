@@ -91,7 +91,7 @@ CUERPOS = {
     # B2-14K: turbina de 14000 KV (215 a 220 g a 7.4 V) con batería 2S. El programa la deja en 7.0 V como máximo: 220 g x (7.0/7.4)^2
     "b2_14k": dict(masa=0.2060, com=0.0259, altura=0.0141, inercia=0.00072, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=1.93, ancho=0.04, via=0.117),
     "b2_e": dict(masa=0.2220, com=0.0244, altura=0.0144, inercia=0.00077, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=1.93, ancho=0.04, via=0.117),
-    "siguetetas": dict(masa=0.2447, com=0.0228, altura=0.0135, inercia=0.00085, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=1.93, ancho=0.04, via=0.135),
+    "siguetetas": dict(masa=0.2457, com=0.0228, altura=0.0135, inercia=0.00085, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=1.93, ancho=0.04, via=0.135),
     "d": dict(masa=0.2410, com=0.0204, altura=0.0115, inercia=0.00074, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
     "a": dict(masa=0.2350, com=0.0209, altura=0.0115, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
     "c": dict(masa=0.2120, com=0.0238, altura=0.0115, inercia=0.00076, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.117),
