@@ -1,31 +1,39 @@
-Siguetetas, 246 g con cables y sin alarma, 31 de diciembre de 2026. Simulación.
-nor = día normal, mal = mal día. Pistas comunes de velocista: línea continua, curvas de 15 a 40 cm, de 0 a 2 cruces. Distancia de salida: 20 cm.
-vel = 500 pistas al azar que no se usaron para afinar. sencilla = siempre la misma pista de 15.65 m, con otros robots.
-El tope de velocidad se bajó de 1.73 a 1.65 m/s después de un primer examen (1953 de 2000), con otras vueltas. Las pistas nuevas no se habían usado.
+Siguetetas con ruedas a 185 mm, 258 g con cables y sin alarma, 31 de diciembre de 2026. Simulación.
+nor = día normal, mal = mal día. vel = pistas al azar, curvas de 15 a 40 cm. sencilla = la misma pista de 15.65 m con otros robots. abierta = curvas de 40 a 60 cm, unos 18 m.
+Las vueltas del examen no se usaron para afinar. El tope se bajó de 1.76 a 1.71 m/s después de un primer examen (1984 de 2000), y el de la pista abierta de 2.45 a 2.28 (969 de 1000); por eso se repitieron con vueltas nuevas.
 
-== vel y sencilla
-sencilla                    mal 497/500 10.83s
-sencilla                    nor 500/500 10.42s
-vel                         mal 499/500 7.13s
-vel                         nor 500/500 6.84s
-TOTAL 1996 / 2000 8.80s
-vel vel:1600 mal 0 0 1.352 1.82m m2
-sencilla sencilla mal 0 0 6.774 9.43m m2
-sencilla sencilla mal 0 0 6.576 9.43m m2
-== pistas nuevas
-TOTAL 400 / 400 6.76s
-== torque .0072
-TOTAL 200 / 200 6.88s
-== torque .0099
-TOTAL 200 / 200 6.54s
-== succion x.7 (1.35 N)
-TOTAL 200 / 200 6.70s
-== succion x.5 (0.96 N)
-TOTAL 197 / 200 6.74s
+== Ajuste normal: vel y sencilla, 2200 a 2699. TOTAL 2000 / 2000
+vel                         mal 250/250 6.90s
+vel                         nor 250/250 6.60s
+TOTAL 500 / 500 6.75s
+vel                         mal 250/250 6.80s
+vel                         nor 250/250 6.49s
+TOTAL 500 / 500 6.64s
+sencilla                    mal 250/250 10.42s
+sencilla                    nor 250/250 9.98s
+TOTAL 500 / 500 10.20s
+sencilla                    mal 250/250 10.44s
+sencilla                    nor 250/250 9.98s
+TOTAL 500 / 500 10.21s
 
-== B2-14K en las mismas vueltas de vel y sencilla (sus ajustes son para la pista complicada)
-sencilla                    mal 500/500 12.70s
-sencilla                    nor 500/500 12.09s
-vel                         mal 500/500 8.23s
-vel                         nor 500/500 7.84s
-TOTAL 2000 / 2000 10.22s
+== Ajuste abierto: abierta, 3200 a 3699. TOTAL 999 / 1000, 8.96 s
+   (125 pistas por parte: 249/250 8.95s, 250/250 8.94s, 250/250 8.95s, 250/250 8.99s)
+
+== Comparaciones y supuestos (t72, t99: torque .0072 y .0099 N·m; s7, s5: succión x.7 y x.5)
+"anterior" es el robot con ruedas a 135 mm. Las líneas "_ajuste_abierto" y "_abierta" son del tope de 2.45 m/s, antes de bajarlo.
+abierta_ajuste_normal | abierta mal 100/100 11.37s;abierta nor 100/100 11.18s;TOTAL 200 / 200 11.28s;
+abierta_robot_anterior | abierta mal 100/100 11.83s;abierta nor 100/100 11.66s;TOTAL 200 / 200 11.74s;
+vel_ajuste_abierto | vel mal 4/100 5.04s;vel nor 13/100 4.78s;TOTAL 17 / 200 4.84s;
+t72 | vel mal 100/100 7.06s;vel nor 100/100 6.78s;TOTAL 200 / 200 6.92s;
+anterior | vel mal 499/500 7.14s;vel nor 500/500 6.86s;TOTAL 999 / 1000 7.00s;
+t72 | sencilla mal 48/50 10.89s;sencilla nor 50/50 10.48s;TOTAL 98 / 100 10.68s;
+anterior | sencilla mal 498/500 10.86s;sencilla nor 500/500 10.43s;TOTAL 998 / 1000 10.65s;
+t99 | vel mal 100/100 6.72s;vel nor 100/100 6.39s;TOTAL 200 / 200 6.56s;
+t99 | sencilla mal 50/50 10.28s;sencilla nor 50/50 9.83s;TOTAL 100 / 100 10.06s;
+s7 | sencilla mal 48/50 10.62s;sencilla nor 50/50 10.04s;TOTAL 98 / 100 10.33s;
+s7 | vel mal 99/100 6.95s;vel nor 100/100 6.55s;TOTAL 199 / 200 6.75s;
+abierta_ajuste_abierto | abierta mal 469/500 8.99s;abierta nor 500/500 8.42s;TOTAL 969 / 1000 8.70s;
+s5 | vel mal 94/100 6.99s;vel nor 100/100 6.61s;TOTAL 194 / 200 6.79s;
+s5 | sencilla mal 41/50 10.67s;sencilla nor 50/50 10.15s;TOTAL 91 / 100 10.38s;
+t72_abierta | abierta mal 89/100 9.20s;abierta nor 100/100 8.68s;TOTAL 189 / 200 8.93s;
+s7_abierta | abierta mal 79/100 9.15s;abierta nor 100/100 8.51s;TOTAL 179 / 200 8.79s;

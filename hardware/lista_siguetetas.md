@@ -27,7 +27,7 @@ Robot para **pista común de velocista**: pocos cruces, sin figuras. [Modelo 3D 
 | BMI270 | 1 | ver [lista del A](lista_robot_veloz.md) | $90 |
 | Bluetooth, regulador de 5 V, botón, cables | 1 | [lista común](lista_comun.md) | $241–315 |
 | Alarma de voltaje LiPo | 1 | [E-Robots](https://e-robots.com.mx/producto/alarma-de-bajo-voltaje-lipo-2s-3s/) | $260 |
-| Tornillos M2 y M3 de aluminio, 1 de M3 × 25, 2 de M3 × 12 de acero, M2 × 6 de nylon | 1 juego | ver [lista del A](lista_robot_veloz.md) | $300 |
+| Tornillos M2 y M3 de aluminio, **2 de M3 × 25**, 2 de M3 × 12 de acero, M2 × 6 de nylon | 1 juego | ver [lista del A](lista_robot_veloz.md) | $300 |
 | Cinta americana y resistencias: 4 de 2.2 k, 1 de 10 k, 1 de 15 k | 1 | Tienda local | $77–107 |
 | Tubo de carbono de 4 mm (se usa uno; sobran 4) | 5 | [Amazon MX](https://www.amazon.com.mx/LUKYO-Cuadric%C3%B3ptero-Multicoptor-Aterrizaje-Impresora/dp/B08H1TZWSY) | $300 |
 | Portafusible de 20 A, fusibles de 20 A y de 5 A | 1 juego | [Mercado Libre](https://listado.mercadolibre.com.mx/fusible-reforzado) | $126–167 |

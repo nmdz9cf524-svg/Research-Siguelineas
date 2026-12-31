@@ -11,22 +11,36 @@ Todos usan una regleta de 16 sensores, giroscopio BMI270 y la corriente de los m
 - **B2:** 500 g de succión, Pololu 10:1 de 6 V limitados a 7.4 V, 229 g con cables.
 - **B2-14K:** el B2 con turbina de 14,000 KV y batería 2S. Unos 200 g de succión, motores a 6.8 V, 206 g con cables (219 g en el examen). Arranca con [control infrarrojo](../../hardware/modulo_inicio.md).
 - **B2-E:** el B2-14K con motores 1020 de 7.4 V y engranes 6.6:1. Corriente limitada a 2.4 A por motor, 222 g con cables. [Modelo](../../hardware/modelo_3d_robot_b2_e/).
-- **Siguetetas:** motores JSumo ProFast, regleta XLINE 16 y turbina de 14,000 KV con batería 2S. 246 g con cables. **Solo para pista común.** [Modelo](../../hardware/modelo_3d_siguetetas/).
+- **Siguetetas:** motores JSumo ProFast, regleta XLINE 16 y turbina de 14,000 KV con batería 2S. 258 g con cables. **Solo para pista común.** [Modelo](../../hardware/modelo_3d_siguetetas/).
 
 ## Siguetetas, pista común
 
-Línea negra continua, curvas de 15 a 40 cm y de 0 a 2 cruces. Son 1000 vueltas en 500 pistas que no se usaron para afinar, y 1000 en una misma pista de 15.65 m.
+El programa trae dos juegos de ajustes. Se elige con `PISTA_ABIERTA` en [`parametros.h`](firmware/robot_siguetetas/parametros.h).
 
-| | Siguetetas | B2-14K |
-|---|---|---|
-| 500 pistas al azar | 999 de 1000, **7.0 s** | 1000 de 1000, 8.0 s |
-| Pista de 15.65 m | 997 de 1000, **10.6 s** | 1000 de 1000, 12.4 s |
+| Pista | Ajuste | Terminadas | Tiempo | Versión anterior |
+|---|---|---|---|---|
+| 500 al azar, curvas de 15 a 40 cm | normal (`0`) | **1000 de 1000** | **6.7 s** | 7.0 s, 999 |
+| La de 15.65 m, con una curva de 15 cm | normal (`0`) | **1000 de 1000** | **10.2 s** | 10.65 s, 998 |
+| 500 abiertas de unos 18 m, curvas de 40 a 60 cm | abierta (`1`) | 999 de 1000 | **9.0 s** | 11.7 s, 200 de 200 |
 
-Los ajustes del B2-14K son para la pista complicada: afinado para esta también podría bajar su tiempo. En otras 200 pistas nuevas, el Siguetetas terminó 400 de 400.
+**Nunca usar el ajuste abierto en una pista común:** solo terminó 17 de 200. Úsenlo solo si todas las curvas tienen 40 cm de radio o más.
 
-El torque de los motores y la succión son supuestos. Con 15 % menos o 16 % más torque terminó 200 de 200, igual que con 30 % menos succión. Con la mitad de succión terminó 197 de 200.
+La mitad de las vueltas son "malos días": llanta sucia, menos succión y más ruido.
 
-Va casi siempre a 1.65 m/s. Con un tope de 1.73 m/s era 0.2 s más rápido, pero terminó 1953 de 2000. No sirve para pistas con figuras, tramos punteados o colores al revés.
+**Qué cambió:** ruedas a 185 mm entre centros en vez de 135, turbina a 7.4 V en vez de 7.0, motores hasta 7.4 V en vez de 6.8 y ajustes nuevos. Las piezas compradas son las mismas.
+
+**Qué lo limita:** fuerza para girar y agarre, no las revoluciones. El tope es de 1.71 m/s en la pista común y 2.28 en la abierta. Con 1.76 m/s en la pista común terminó 1984 de 2000.
+
+**El torque y la succión son supuestos.** Con otros valores, sin cambiar los ajustes de la pista común:
+
+| Si en realidad… | Terminadas |
+|---|---|
+| el torque es 15 % menor | 298 de 300 |
+| el torque es 16 % mayor | 300 de 300 |
+| la succión es 30 % menor | 297 de 300 |
+| la succión es la mitad | 285 de 300 |
+
+Si la succión real sale baja, reducir `v_max`. No sirve para pistas con figuras, tramos punteados o colores al revés.
 
 ## Resultados
 
@@ -109,7 +123,7 @@ Si el robot no ve nada, se detiene a los 0.5 s. Si una llanta se atora, a los 0.
 | `resultados/ajustes_robot_a.json`, `ajustes_robot_b1.json`, `ajustes_robot_b2.json` | Los ajustes examinados. B1 y B2 usan los mismos: afinarlos por separado no mejoró |
 | `resultados/ajustes_robot_b2_14k.json` | Los del B2-14K, afinados aparte |
 | `resultados/ajustes_robot_b2_e.json` | Los del B2-E, afinados aparte |
-| `resultados/ajustes_robot_siguetetas.json`, `validacion_robot_siguetetas.txt` | Ajustes y examen del Siguetetas |
+| `resultados/ajustes_robot_siguetetas.json`, `ajustes_robot_siguetetas_abierta.json`, `validacion_robot_siguetetas.txt` | Ajustes y examen del Siguetetas |
 | `resultados/ajustes_robot_b_15cm.json` | Otros ajustes para B1 y B2 si la vuelta se anula a los 15 cm |
 | `resultados/validacion_robot_a.txt`, `validacion_robot_b1.txt`, `validacion_robot_b2.txt`, `validacion_robot_b2_14k.txt`, `validacion_robot_b2_e.txt` | Resultados completos |
 | `resultados/carrera.html` | Carrera en 3D de B1, B2 y B2-14K, y comparación (necesita internet). También [en línea](https://claude.ai/artifact/HeeGrdxsTf5qrNU1B6k1C6), privada |

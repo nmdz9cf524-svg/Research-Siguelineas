@@ -7,10 +7,10 @@
 #define SL_XLINE16 1
 #define PISTA_COMUN 1
 #define R_MOTOR 10.0f
-#define VIA 0.135f
+#define VIA 0.185f
 #define V_POR_MS 1.942f
-#define V_MOTOR 6.8f
-#define T_MOTOR 0.447f
+#define V_MOTOR 7.4f
+#define T_MOTOR 0.469f
 #define A_AGARRE 16.0f
 #define X_ADEL 0.005f
 #define BRAZO 0.152f
@@ -20,49 +20,99 @@
 #define V_SUPUESTA 7.6f
 #define T_ARRANQUE 20
 #define T_BATERIA 45
-#define V_TURBINA 7.0f
+#define V_TURBINA 7.4f
 #define ARRANQUE_IR 1
+/* PISTA_ABIERTA 1: solo si TODAS las curvas tienen 40 cm de radio o más. En una pista común se sale. */
+#ifndef PISTA_ABIERTA
+#define PISTA_ABIERTA 0
+#endif
+#if PISTA_ABIERTA
 #define SL_PARAMETROS { \
   0.000000f, /* kp */ \
   0.000000f, /* kd */ \
-  0.033633f, /* filtro */ \
+  0.144914f, /* filtro */ \
   1.000000f, /* v_recta */ \
   1.000000f, /* v_curva */ \
   10.000000f, /* e_freno */ \
   0.300000f, /* t_acel */ \
   1.000000f, /* turbina */ \
   40.000000f, /* a_lat */ \
-  27.735886f, /* a_acel */ \
-  120.000000f, /* a_freno */ \
-  1.650000f, /* v_max */ \
-  15.000000f, /* kv */ \
+  16.967233f, /* a_acel */ \
+  78.648950f, /* a_freno */ \
+  2.284444f, /* v_max */ \
+  13.938047f, /* kv */ \
   0.000000f, /* adelanto */ \
   0.000000f, /* giro */ \
   0.000000f, /* ad_giro */ \
-  0.140009f, /* ke */ \
-  0.002950f, /* kde */ \
-  7.174315f, /* kw */ \
-  0.424634f, /* ce */ \
-  0.095077f, /* t_k */ \
+  0.102668f, /* ke */ \
+  0.004476f, /* kde */ \
+  4.854850f, /* kw */ \
+  0.151088f, /* ce */ \
+  0.063670f, /* t_k */ \
   0.008061f, /* t_h */ \
-  0.001699f, /* cd */ \
+  0.010907f, /* cd */ \
   1.614514f, /* v_h */ \
-  0.412420f, /* kg */ \
-  0.076924f, /* kq */ \
-  0.003584f, /* ka */ \
-  0.002717f, /* t_g */ \
+  0.043354f, /* kg */ \
+  0.080617f, /* kq */ \
+  0.001344f, /* ka */ \
+  0.000664f, /* t_g */ \
   30.000000f, /* wg */ \
   -0.390327f, /* vg */ \
   1.438811f, /* vb */ \
-  0.124808f, /* v_r */ \
-  0.047562f, /* d_r */ \
-  27.615163f, /* g_r */ \
-  51.764050f, /* e_r */ \
-  0.141380f, /* rp */ \
+  1.766990f, /* v_r */ \
+  1.234026f, /* d_r */ \
+  15.188405f, /* g_r */ \
+  1.039194f, /* e_r */ \
+  0.339110f, /* rp */ \
   0.513131f, /* v_at */ \
   0.083889f, /* x_g */ \
   0.324272f, /* vb2 */ \
   0.135501f, /* vg2 */ \
   0.309581f, /* vf */ \
 }
+#else
+#define SL_PARAMETROS { \
+  0.000000f, /* kp */ \
+  0.000000f, /* kd */ \
+  0.146874f, /* filtro */ \
+  1.000000f, /* v_recta */ \
+  1.000000f, /* v_curva */ \
+  10.000000f, /* e_freno */ \
+  0.300000f, /* t_acel */ \
+  1.000000f, /* turbina */ \
+  40.000000f, /* a_lat */ \
+  60.000000f, /* a_acel */ \
+  13.592837f, /* a_freno */ \
+  1.710000f, /* v_max */ \
+  15.000000f, /* kv */ \
+  0.000000f, /* adelanto */ \
+  0.000000f, /* giro */ \
+  0.000000f, /* ad_giro */ \
+  0.210616f, /* ke */ \
+  0.003992f, /* kde */ \
+  5.864543f, /* kw */ \
+  0.246771f, /* ce */ \
+  0.068862f, /* t_k */ \
+  0.008061f, /* t_h */ \
+  0.042018f, /* cd */ \
+  1.614514f, /* v_h */ \
+  0.045206f, /* kg */ \
+  0.023082f, /* kq */ \
+  0.000999f, /* ka */ \
+  0.000756f, /* t_g */ \
+  30.000000f, /* wg */ \
+  -0.390327f, /* vg */ \
+  1.438811f, /* vb */ \
+  1.379438f, /* v_r */ \
+  1.663785f, /* d_r */ \
+  17.401978f, /* g_r */ \
+  5.807095f, /* e_r */ \
+  0.489998f, /* rp */ \
+  0.513131f, /* v_at */ \
+  0.083889f, /* x_g */ \
+  0.324272f, /* vb2 */ \
+  0.135501f, /* vg2 */ \
+  0.309581f, /* vf */ \
+}
+#endif
 #endif

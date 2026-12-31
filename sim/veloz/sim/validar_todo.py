@@ -14,6 +14,7 @@ def pistas(g,a,b):
     if g=='azar':return[(g,str(s),s) for s in range(a,b)]
     if g=='todo':return[(g,f'fig:inv:foto:{1000+s if s%2 else s}:{s}',s) for s in range(a,b)]   # figuras que se rodean y que estorban, blancos, punteadas y cruces
     if g=='sencilla':return[(g,g,s) for s in range(a,b)]
+    if g=='abierta':return[(g,f'abierta:{s}',s) for s in range(a,b)]  # curvas de 40 a 60 cm, 6.0 x 3.5 m
     if g=='vel':return[(g,f'vel:{s}',s) for s in range(a,b)]         # pistas comunes de velocista: de 0 a 2 cruces y nada más
     if g=='recta':return[(g,f'inv:foto:{1000+s}',s) for s in range(a,b)]
     if g=='curva':return[(g,f'inv:foto:{s}',s) for s in range(a,b)]

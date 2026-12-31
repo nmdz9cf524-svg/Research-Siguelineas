@@ -6,7 +6,7 @@
 
 Robot para **pista común de velocista**: línea negra continua, curvas de 15 a 40 cm y de 0 a 2 cruces. No lee figuras, tramos punteados ni colores al revés: si se acaba la línea, se detiene.
 
-Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM> (privado hasta que se comparta). **Build it** trae el armado paso a paso y **Try it** repite una vuelta típica del simulador (10.5 s). Lista de compra: [`lista_siguetetas.md`](../lista_siguetetas.md).
+Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM> (privado hasta que se comparta). **Build it** trae el armado paso a paso y **Try it** repite una vuelta típica del simulador (10.0 s). Lista de compra: [`lista_siguetetas.md`](../lista_siguetetas.md).
 
 > **Nunca conectar una batería 3S.** La turbina es de 7.4 V y podría reventar. El programa no puede detectarlo: no hay sensor de batería.
 
@@ -14,21 +14,21 @@ Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/ar
 
 | | |
 |---|---|
-| Motores | 2 JSumo ProFast 12 V, 5900 rpm, 28 g. Con 2S y el tope de 6.8 V dan unas 3,300 rpm sin carga |
+| Motores | 2 JSumo ProFast 12 V, 5900 rpm, 28 g. Con 2S dan unas 3,600 rpm sin carga: 3.8 m/s con la rueda al aire |
 | Regleta | JSumo XLINE 16 V2, 8 g |
-| Turbina | 30 mm, 14,000 KV, a 7.0 V como máximo |
+| Turbina | 30 mm, 14,000 KV, a 7.4 V como máximo |
 | Batería | LiPo 2S 400 mAh 65C, 21 g |
 | ESC | 35 A |
 | Arranque | [Módulo infrarrojo MicroStart](../modulo_inicio.md) |
 | Control | Black Pill, BMI270, 2 DRV8874, Bluetooth |
-| Peso | **247 g** con alarma, **238 g** sin ella. La simulación suma 8 g supuestos de cables |
-| Ancho y largo | 177 × 214 mm con la regleta a 152 mm del eje |
+| Peso | **258 g** con alarma, **249 g** sin ella. La simulación suma 8 g supuestos de cables |
+| Ancho y largo | 227 × 214 mm con la regleta a 152 mm del eje |
 
 La placa es la misma del [B2-14K](../modelo_3d_robot_b2_14k/).
 
 ## Qué cambia contra el B2-14K
 
-- **Motores más grandes** (cuerpo de 15 × 15 mm, 40.4 mm de largo). La cuna es nueva y las ruedas quedan más separadas: 135 mm entre centros.
+- **Motores más grandes** (cuerpo de 15 × 15 mm, 40.4 mm de largo). La cuna es nueva y las ruedas quedan más separadas: **185 mm entre centros**. Así los mismos motores giran el robot con más palanca.
 - **Regleta en V.** Quince sensores van adelante y uno atrás, cerca de la cola. El de atrás se lee y se calibra, pero no dirige.
 - **Defensa trasera nueva** para que un golpe por atrás no llegue a la batería.
 - **Faldón** con otro doblez atrás, para librar los motores.
@@ -43,8 +43,9 @@ El margen pedido es 2. Son cálculos: la impresión real puede aguantar mucho me
 |---|---|
 | Dedo que empuja la rejilla con 30 N | 2.39 |
 | Golpe en la nariz, 20 N hacia atrás y 20 N hacia arriba | 2.12 |
-| Golpe por atrás, 20 N | 2.11 |
-| Golpe en el módulo de inicio, 20 N de lado y 20 N hacia arriba | 3.13 |
+| Golpe por atrás, 20 N | 3.55 |
+| Golpe en el módulo de inicio, 20 N de lado y 20 N hacia arriba | 2.02 |
+| Golpe en una rueda, 20 N hacia atrás y 10 N hacia arriba | 2.37 |
 | Golpe en la jaula, 20 N de lado y 20 N desde arriba | 2.63 |
 | Choques entre piezas | Ninguno |
 
@@ -68,7 +69,7 @@ Estas medidas salieron de fotos o se supusieron:
 3. **Grabar botones propios** en el módulo de inicio. Con los de fábrica, el control de otro equipo podría arrancar el robot.
 4. **El celular es obligatorio:** el programa no arranca si no recibe `k` cada 0.2 s por Bluetooth. No desactivar `PARO_REMOTO`.
 5. **USB solo con la batería desconectada.**
-6. **Turbina limitada a 30 %** hasta medir corriente y temperatura. La ficha marca 19.3 A a 7.4 V, y el fusible es de 20 A. No poner uno mayor.
+6. **Turbina limitada a 30 %** hasta medir corriente y temperatura. La ficha marca 19.3 A a 7.4 V, casi lo mismo que el fusible de 20 A. Si se calienta o se funde, bajar `V_TURBINA` a 7.0. No poner uno mayor.
 7. **Jaula.** No está demostrado que detenga un aspa rota.
 8. **Motores a 2.5 mm del piso.** Revisar que la pista no tenga bordes.
 9. **Programa sin probar en hardware.** Marcar robot, Black Pill y batería como **Siguetetas** y no intercambiar programas.
@@ -81,6 +82,8 @@ Estas medidas salieron de fotos o se supusieron:
 - Programa: [`firmware/robot_siguetetas/parametros.h`](../../sim/veloz/firmware/robot_siguetetas/parametros.h).
 
 ![Siguetetas en la base de banco](siguetetas_en_base_banco.png)
+
+La imagen es de la versión anterior, con las ruedas más juntas. La base es la misma.
 
 Fijar la base a la mesa y el robot a la base antes de encender la turbina. Lentes, protección para los oídos y nadie a la altura del rotor.
 

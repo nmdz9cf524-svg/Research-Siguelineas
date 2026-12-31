@@ -83,6 +83,20 @@ DOS_CRUCES = [(.3, 1.25), (3.7, 1.25), (3.7, 2.2), (2.6, 2.2), (2.6, .3), (1.4, 
 SIN_CRUCES = [(.3, .3), (3.7, .3), (3.7, 2.2), (2.9, 2.2), (2.9, .9), (2.1, .9), (2.1, 2.2), (1.3, 2.2), (1.3, .9), (.3, .9)]
 
 
+ABIERTA = [(.3, .3, .6), (5.7, .3, .6), (5.7, 3.2, .6), (4.2, 3.2, .6), (4.2, 1.6, .5), (1.8, 1.6, .5), (1.8, 3.2, .6), (.3, 3.2, .6)]
+
+
+def abierta(semilla):
+    """Pista de velocista en 6.0 x 3.5 m con curvas de 40 a 60 cm. Con 0, la de base."""
+    if not semilla: return trazar(ABIERTA)[::2]
+    g = np.random.default_rng(semilla + 70000)
+    while True:
+        v = [(x + g.uniform(-.12, .12), y + g.uniform(-.12, .12), g.uniform(.4, .6)) for x, y, _ in ABIERTA]
+        if semilla & 1: v = [(6 - x, y, r) for x, y, r in v]
+        try: return trazar(v)[::2]
+        except ValueError: continue
+
+
 def velocista(semilla):
     """Pista común de velocista en 4.0 x 2.5 m: línea continua, curvas de 15 a 40 cm y de 0 a 2 cruces casi derechos.
     Sin figuras, tramos punteados ni colores al revés. La mitad son variaciones de tres trazos; la otra mitad, al azar."""
@@ -281,6 +295,8 @@ def preparar(cual):
         return pts, invertir(pts, ok, L, borde(cual), k, 2 if c.isdigit() else 3, k >= 1000), L
     if cual == "sencilla" or str(cual).startswith("vel:"):          # "vel:12": pista común de velocista, número 12
         pts, L = trazar(SENCILLA)[::2] if cual == "sencilla" else velocista(int(cual[4:])); return pts, np.ones(len(pts), np.int32), L
+    if str(cual).startswith("abierta:"):
+        pts, L = abierta(int(cual[8:])); return pts, np.ones(len(pts), np.int32), L
     if cual == "dificil":
         pts, _, L = trazar(VERTICES); return pts, np.ones(len(pts), np.int32), L
     if cual == "foto":
