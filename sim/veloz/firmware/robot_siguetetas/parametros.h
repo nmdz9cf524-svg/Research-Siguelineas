@@ -76,47 +76,54 @@
 }
 #elif PISTA_EQUIPO
 #define SIN_REVERSA 1   /* en las esquinas de 90 grados gira avanzando */
+#define PWM_LLENO       /* 100 % de PWM al empujar, 95 % al frenar */
+#undef BRAZO
+#define BRAZO 0.165f    /* regleta a 165 mm del eje, con tubos de 87 mm */
+#undef V_SUPUESTA
+#define V_SUPUESTA 8.0f /* bateria recien cargada */
+#undef V_MOTOR
+#define V_MOTOR 8.0f
 #define SL_PARAMETROS { \
   0.000000f, /* kp */ \
   0.000000f, /* kd */ \
-  0.113942f, /* filtro */ \
+  0.102325f, /* filtro */ \
   1.000000f, /* v_recta */ \
   1.000000f, /* v_curva */ \
   10.000000f, /* e_freno */ \
   0.300000f, /* t_acel */ \
   1.000000f, /* turbina */ \
-  60.000000f, /* a_lat */ \
-  86.785588f, /* a_acel */ \
-  10.940631f, /* a_freno */ \
-  1.722440f, /* v_max */ \
-  6.884306f, /* kv */ \
+  27.972880f, /* a_lat */ \
+  100.000000f, /* a_acel */ \
+  113.792905f, /* a_freno */ \
+  1.754976f, /* v_max */ \
+  12.816415f, /* kv */ \
   0.000000f, /* adelanto */ \
   0.000000f, /* giro */ \
   0.000000f, /* ad_giro */ \
-  0.096958f, /* ke */ \
-  0.021258f, /* kde */ \
-  5.111426f, /* kw */ \
-  0.288528f, /* ce */ \
-  0.015978f, /* t_k */ \
-  0.042318f, /* t_h */ \
-  0.031522f, /* cd */ \
-  1.377753f, /* v_h */ \
-  0.099622f, /* kg */ \
-  0.013713f, /* kq */ \
-  0.000386f, /* ka */ \
-  0.000709f, /* t_g */ \
-  7.124062f, /* wg */ \
+  0.090775f, /* ke */ \
+  0.017184f, /* kde */ \
+  6.378816f, /* kw */ \
+  0.183783f, /* ce */ \
+  0.020707f, /* t_k */ \
+  0.175575f, /* t_h */ \
+  0.018922f, /* cd */ \
+  1.305251f, /* v_h */ \
+  0.208320f, /* kg */ \
+  0.012124f, /* kq */ \
+  0.000171f, /* ka */ \
+  0.000300f, /* t_g */ \
+  8.815205f, /* wg */ \
   -0.390327f, /* vg */ \
   1.438811f, /* vb */ \
   0.000000f, /* v_r */ \
   1.663785f, /* d_r */ \
   17.401978f, /* g_r */ \
   5.807095f, /* e_r */ \
-  0.604063f, /* rp */ \
+  0.501478f, /* rp */ \
   0.513131f, /* v_at */ \
   0.083889f, /* x_g */ \
-  0.439701f, /* vb2 */ \
-  0.239275f, /* vg2 */ \
+  0.522763f, /* vb2 */ \
+  0.118758f, /* vg2 */ \
   0.309581f, /* vf */ \
 }
 #else

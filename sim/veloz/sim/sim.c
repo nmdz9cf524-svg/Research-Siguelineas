@@ -227,13 +227,18 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             nl = nr = 0.5 * (P + F - nc);
             dn = m->masa * u * w * m->altura / VIA_R; /* carga hacia la llanta de afuera */
             nl -= dn; nr += dn; if (nl < 0) nl = 0; if (nr < 0) nr = 0;
-            double lim = PWM_MAX * m->volt;  /* PWM de 95 % como máximo, para poder medir la corriente al frenar */
+            double lim = PWM_MAX * m->volt, li, ld;  /* PWM de 95 % como máximo, para poder medir la corriente al frenar */
 #ifdef V_SUPUESTA      /* el programa no mide la batería: supone este voltaje */
             double kb = m->volt / V_SUPUESTA;
 #else
             double kb = 1;
 #endif
-            double vl = fmax(-lim, fmin(lim, kb * z.v_izq)), vr = fmax(-lim, fmin(lim, kb * z.v_der));
+            li = ld = lim;
+#ifdef PWM_LLENO       /* 100 % al empujar; el tope de 95 % solo al frenar */
+            if (z.v_izq * ol > 0) li = m->volt;
+            if (z.v_der * or_ > 0) ld = m->volt;
+#endif
+            double vl = fmax(-li, fmin(li, kb * z.v_izq)), vr = fmax(-ld, fmin(ld, kb * z.v_der));
             double il = I0_6V * (vl / 6 - ol / W0_6V), ir = I0_6V * (vr / 6 - or_ / W0_6V);
 #ifdef I_DRIVER   /* el driver recorta la corriente: el motor no da más par que ese */
             il = fmax(-I_DRIVER, fmin(I_DRIVER, il)); ir = fmax(-I_DRIVER, fmin(I_DRIVER, ir));

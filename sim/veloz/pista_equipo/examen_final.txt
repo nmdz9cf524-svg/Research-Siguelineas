@@ -1,4 +1,14 @@
-op_A.json reto:110 normal 499/500 media 9.68 mejor 9.04 vmax 1.67 v 1.34 fallas [(np.float64(3.6), 1)]
-op_A.json reto:110 malo 496/500 media 10.45 mejor 9.13 vmax 1.62 v 1.24 fallas [(np.float64(6.7), 2), (np.float64(8.7), 1), (np.float64(8.6), 1)]
+Ajustes al maximo (sensores a 165 mm, bateria recien cargada), semilla 92
+op_bM2.json reto:110 normal 499/500 media 9.19 mejor 8.77 vmax 1.72 v 1.41 fallas [(6.7, 1)]
+op_bM2.json reto:110 malo 499/500 media 10.02 mejor 8.81 vmax 1.72 v 1.29 fallas [(3.6, 1)]
+op_bM2.json reto:150 normal 498/500 media 9.67 mejor 9.26 vmax 1.72 v 1.42 fallas [(7.4, 1), (4.0, 1)]
+op_bM2.json reto:150 malo 498/500 media 10.49 mejor 9.28 vmax 1.72 v 1.31 fallas [(7.3, 1), (9.4, 1)]
+Mismos ajustes con la bateria entre 7.2 y 8.06 V, semilla 95
+reto:110 normal 250/250 media 9.37 | malo 247/250 media 10.12
+reto:150 normal 248/250 media 9.85 | malo 248/250 media 10.64
+
+Version anterior (sensores a 152 mm, bateria entre 7.2 y 8.06 V), semilla 91
+op_A.json reto:110 normal 499/500 media 9.68 mejor 9.04 vmax 1.67 v 1.34 fallas [(3.6, 1)]
+op_A.json reto:110 malo 496/500 media 10.45 mejor 9.13 vmax 1.62 v 1.24 fallas [(6.7, 2), (8.7, 1), (8.6, 1)]
 op_A.json reto:150 normal 500/500 media 10.17 mejor 9.48 vmax 1.68 v 1.35 fallas []
-op_A.json reto:150 malo 494/500 media 11.05 mejor 9.60 vmax 1.62 v 1.24 fallas [(np.float64(9.5), 2), (np.float64(7.4), 2), (np.float64(7.3), 1), (np.float64(9.4), 1)]
+op_A.json reto:150 malo 494/500 media 11.05 mejor 9.60 vmax 1.62 v 1.24 fallas [(9.5, 2), (7.4, 2), (7.3, 1), (9.4, 1)]

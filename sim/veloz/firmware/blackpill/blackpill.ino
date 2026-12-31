@@ -81,10 +81,14 @@ bool irListo = false;   /* el botón ya preparó el módulo: el siguiente inicio
 bool calibrado = false, corriendo = false, imuListo = false;
 uint32_t antes, latido = 0;
 
-void motor(int pwm, int ph, float v) {
+/* rueda: m/s a los que va esa rueda, según el programa */
+void motor(int pwm, int ph, float v, float rueda) {
   digitalWrite(ph, v > 0);
-  float d = fabsf(v) / V_SUPUESTA;
-  analogWrite(pwm, (int)(1023.0f * (d > 0.95f ? 0.95f : d)));   /* nunca 100 %: al frenar también se mide la corriente */
+  float d = fabsf(v) / V_SUPUESTA, tope = 0.95f;   /* al frenar nunca 100 %: también se mide la corriente */
+#ifdef PWM_LLENO
+  if (v * rueda > 0) tope = 1;                     /* al empujar sí */
+#endif
+  analogWrite(pwm, (int)(1023.0f * (d > tope ? tope : d)));
 }
 
 /* Corriente promedio de cada motor durante un ciclo de PWM (50 us) */
@@ -415,7 +419,7 @@ void loop() {
   sl_regleta(&robot, crudo, linea, dt);
   sl_salida u = sl_paso(&robot, linea, 0, 0, dt);
   if (robot.detenido) { detener(); if (robot.atasco) Serial1.println("llanta atorada: cortar la corriente y revisar"); return; }
-  motor(PWM_IZQ, PH_IZQ, u.v_izq);
-  motor(PWM_DER, PH_DER, u.v_der);
+  motor(PWM_IZQ, PH_IZQ, u.v_izq, robot.v + VIA / 2 * robot.giro);
+  motor(PWM_DER, PH_DER, u.v_der, robot.v - VIA / 2 * robot.giro);
   esc.writeMicroseconds(pulsoTurbina(u.turbina));
 }

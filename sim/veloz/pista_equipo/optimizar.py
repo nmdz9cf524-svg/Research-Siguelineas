@@ -3,6 +3,11 @@ import sys,os,json,time,re;sys.path.insert(0,os.path.dirname(os.path.abspath(__f
 D=os.path.dirname(os.path.abspath(__file__));nom,SEG,SEM,INI=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 BR=float(os.environ.get('BRAZO_MM',152))/1000;PIDC='SL_PID' in os.environ.get('X','')
 lib.prep('-DSIN_REVERSA=1 '+os.environ.get('X',''));os.environ['DEFS']=re.sub(r'-DBRAZO=\S+',f'-DBRAZO={BR}f',os.environ['DEFS'])
+# CARGA=1: bateria recien cargada (7.9 a 8.06 V con carga) y PWM completo al empujar. USADA=1: mismos ajustes con la bateria entre 7.2 y 8.06 V.
+CARGA=os.environ.get('CARGA')
+if CARGA:
+    for k_ in('V_SUPUESTA','V_MOTOR'):os.environ['DEFS']=re.sub(rf'-D{k_}=\S+',f'-D{k_}=8.0f',os.environ['DEFS'])
+    os.environ['DEFS']+=' -DPWM_LLENO'
 import robot as R,numpy as np,cma
 C=dict(R.CUERPOS['siguetetas'],sensor=BR);C.update(json.loads(os.environ.get('CU','{}')));R.CUERPOS['sx']=C
 N="ce t_k t_h cd v_h a_lat a_acel a_freno v_max kv filtro wg vg2 vb2 rp".split()+(["kp","adelanto","kd"] if PIDC else "ke kde kw kg kq ka t_g".split())
@@ -15,7 +20,10 @@ def dic(z):
     p=dict(ini)
     for n,v in zip(N,z):p[n]=float(min(max(ini[n],1e-4)*np.exp(v),TOPE.get(n,1e9)))
     return p
-def lap(l,p,i,duro):return R.correr(l,p,3,None,(R.duro if duro else R.variado)(i,lib.PAR,'sx'),i%9973+1)
+def lap(l,p,i,duro):
+    r=(R.duro if duro else R.variado)(i,lib.PAR,'sx')
+    if CARGA and 'USADA' not in os.environ:v=8.4*(.94+.02*((i*7919)%1000)/1000);r.empuje*=(v/r.volt)**2;r.volt=v
+    return R.correr(l,p,3,None,r,i%9973+1)
 def ev(z,g):
     p=dic(z);o=[]
     for k,(l,L) in enumerate(LB):

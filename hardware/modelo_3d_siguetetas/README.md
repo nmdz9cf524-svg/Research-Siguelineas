@@ -6,7 +6,7 @@
 
 Robot para **pista común de velocista**: línea negra continua, curvas de 15 a 40 cm y de 0 a 2 cruces. No lee figuras, tramos punteados ni colores al revés: si se acaba la línea, se detiene.
 
-Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM> (privado hasta que se comparta). **Build it** trae el armado paso a paso y **Try it** repite una vuelta típica del simulador (10.0 s). Lista de compra: [`lista_siguetetas.md`](../lista_siguetetas.md).
+Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM> (privado hasta que se comparta). **Build it** trae el armado paso a paso y **Try it** repite una vuelta del simulador en la pista acotada del equipo (9.1 s). Lista de compra: [`lista_siguetetas.md`](../lista_siguetetas.md).
 
 > **Nunca conectar una batería 3S.** La turbina es de 7.4 V y podría reventar. El programa no puede detectarlo: no hay sensor de batería.
 
@@ -22,7 +22,7 @@ Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/ar
 | Arranque | [Módulo infrarrojo MicroStart](../modulo_inicio.md) |
 | Control | Black Pill, BMI270, 2 DRV8874, Bluetooth |
 | Peso | **258 g** con alarma, **249 g** sin ella. La simulación suma 8 g supuestos de cables |
-| Ancho y largo | 227 × 214 mm con la regleta a 152 mm del eje |
+| Ancho y largo | 227 × 227 mm con la regleta a 165 mm del eje, para la pista del equipo. **Para los otros ajustes va a 152 mm** |
 
 La placa es la misma del [B2-14K](../modelo_3d_robot_b2_14k/).
 
