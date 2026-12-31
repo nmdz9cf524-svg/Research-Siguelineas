@@ -5,7 +5,7 @@
  * t = turbina de 10 a 30 %, un escalón de 10 % cada segundo, y se apaga
  * s = lee los 16 sensores (0 a 4095), de canal 0 a 15. Sirve para comprobar VOLTEADA y NEGRO_ALTO
  *     de blackpill.ino: con el robot en el piso, tapar un extremo y luego poner la línea debajo.
- * m = dice 1 si el módulo de inicio infrarrojo está en iniciar y 0 si está en detener (robot B2-14K, pin PB13).
+ * m = dice 1 si el módulo de inicio infrarrojo está en iniciar y 0 si está en detener (robots B2-14K y Siguetetas, pin PB13).
  *     Con su cable suelto debe decir 0. Después de detener hay que reiniciarlo con la letra n (pin PB15).
  * Cualquier letra durante una prueba la detiene.
  */

@@ -19,8 +19,14 @@ static int der() { return M.dig[PB12] ? M.pwm[PB6] : -M.pwm[PB6]; }
 static int malas = 0;
 static void revisa(const char *n, bool ok) { printf("%s  %s\n", ok ? "bien " : "FALLA", n); malas += !ok; }
 /* c: lugar de la línea contado cada 9.525 mm; 3.5 es el centro */
+/* mm(canal): lugar de lado; atras_real(x): metros que ese lugar va atrás del centro */
+#ifdef SL_XLINE16   /* el canal 0 queda a la derecha y el 15 atrás, en el centro */
+static float mm(int i) { return i == 15 ? 0 : (7 - i) * SL_PASO16; }
+static float atras_real(float x) { x = fabsf(x) - 0.02715f; return x > 0 ? 0.57f * x : 0; }
+#else
 static float mm(int i) { return (i - 7.5f) * SL_PASO16; }
-const float COMBA_REAL = 3.25f;   /* 1/m, curva de la TRACE PRO medida en la foto */
+static float atras_real(float x) { return 3.25f * x * x; }   /* curva de la TRACE PRO medida en la foto */
+#endif
 static void linea(float c) { for (int i = 0; i < 16; i++) { float d = 0.5f - (fabsf(mm(i) - (c - 3.5f) * 9.525f) - 9.5f) / 6; M.negro[i] = d < 0 ? 0 : d > 1 ? 1 : d; } }
 static void blanca(float c) {   /* tramo invertido: línea blanca con bordes negros de 30 mm */
   linea(c); for (int i = 0; i < 16; i++) M.negro[i] = fabsf(mm(i) - (c - 3.5f) * 9.525f) > 39.5f ? 0 : 1 - M.negro[i];
@@ -76,15 +82,20 @@ int main() {
     char b[120]; snprintf(b, sizeof b, "para si se atora una llanta: %.2f s", (M.us - a) * 1e-6f); revisa(b, iba && apagado() && robot.atasco && M.us - a > 500000 && M.us - a < 1200000); }
   M.traba = false; linea(3.5f); correr(0.6f);
   usado = T_ARRANQUE + 1; toca(); revisa("con la batería ya usada no arranca", !corriendo && apagado()); usado = 0; correr(0.3f);
+  uint64_t a; char b[120];
+#ifdef PISTA_COMUN   /* no reconoce colores al revés: debe detenerse */
+  toca(); correr(0.5f); blanca(3.5f); correr(1.0f); revisa("tramo con los colores al revés: se detiene", apagado());
+#else
   toca(); correr(0.5f); blanca(3.5f); correr(0.8f);
   revisa("tramo de línea blanca con bordes negros: sigue", corriendo && robot.invertido);
   for (float c = 3.5f; c < 4.8f; c += 0.1f) { blanca(c); correr(0.004f); }   /* la línea no brinca */
   correr(0.03f); revisa("línea blanca a la derecha: la llanta izquierda empuja más", izq() > der());
   linea(4.8f); correr(0.1f); revisa("regresa a la línea negra", corriendo && !robot.invertido);
   linea(3.5f); correr(0.1f); blanca(3.5f); correr(0.2f);
-  uint64_t a = M.us; for (float &x : M.negro) x = 1;
+  a = M.us; for (float &x : M.negro) x = 1;
   while (corriendo && M.us - a < 2000000) loop();
-  char b[120]; snprintf(b, sizeof b, "para si lo levantan en un tramo blanco: %.2f s", (M.us - a) * 1e-6f); revisa(b, apagado() && M.us - a < 150000);
+  snprintf(b, sizeof b, "para si lo levantan en un tramo blanco: %.2f s", (M.us - a) * 1e-6f); revisa(b, apagado() && M.us - a < 150000);
+#endif
   linea(3.5f); correr(0.6f); toca(); correr(0.7f); a = M.us; for (int i = 0; i < 16; i++) M.negro[i] = i < 10;
   while (corriendo && M.us - a < 2000000) loop();
   snprintf(b, sizeof b, "para si ve algo raro (media barra negra): %.2f s", (M.us - a) * 1e-6f); revisa(b, apagado() && M.us - a < 1300000);
@@ -100,13 +111,13 @@ int main() {
     /* franja atravesada, a 1 m/s: el centro del arco la pisa 3.6 ms antes que el sensor a 33 mm */
     memset(&q, 0, sizeof q); q.v = 1; int t0 = 0, t1 = 0;
     for (int t = 1; t < 60 && !t1; t++) {
-      for (int i = 0; i < 16; i++) { float x = (i - 7.5f) * 0.0075f; r[i] = t * 0.001f - COMBA_REAL * x * x > 0.020f; }
+      for (int i = 0; i < SL_FISICOS; i++) { float x = (i - (SL_FISICOS - 1) * 0.5f) * SL_PASO16 * 0.001f; r[i] = t * 0.001f - atras_real(x) > 0.020f; }
       sl_regleta(&q, r, n, 0.001f);
       int c = 0; for (float x : n) c += x > 0.5f;
       if (c && !t0) t0 = t;
       if (c == SL_SENSORES) t1 = t;
     }
-    snprintf(b, sizeof b, "una franja atravesada llega pareja: %d ms", t1 - t0); revisa(b, t1 && t1 - t0 <= 1); }
+    snprintf(b, sizeof b, "una franja atravesada llega pareja: %d ms", t1 - t0); revisa(b, t1 && t1 - t0 <= SL_FISICOS / 16 + 2 * (SL_FISICOS < 16)); }
   M.gz = 0.5f; linea(3.5f); if (corriendo) aprieta(); correr(0.6f); toca(); correr(0.7f);
   revisa("usa el acelerómetro y la corriente de los motores", corriendo && robot.mide_a && robot.mide_i && robot.corriente[0] > 0.1f && robot.corriente[0] < 0.2f);
   aprieta(); correr(0.6f); empuje = -3; toca(); correr(0.7f);

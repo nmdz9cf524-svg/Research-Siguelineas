@@ -13,7 +13,12 @@
 #define SL_VIRTUALES 8
 #endif
 #define SL_SENSORES SL_VIRTUALES
+#ifdef SL_XLINE16         /* JSumo XLINE 16 V2: 15 sensores al frente en forma de V y el 16 atrás, en el centro. Ese no guía */
+#define SL_FISICOS 15
+#define SL_PASO16 9.05f   /* mm entre sensores, a lo ancho: medido en la foto, a escala de sus 138.75 mm */
+#else
 #define SL_FISICOS 16
+#endif
 #define SL_COLA 32           /* lecturas guardadas: a 1 kHz, 32 ms */
 #ifndef SL_PASO16
 #define SL_PASO16 7.5f    /* mm entre sensores, medido en la foto de la tienda */

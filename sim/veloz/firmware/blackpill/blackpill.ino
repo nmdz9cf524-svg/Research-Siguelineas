@@ -2,15 +2,15 @@
  * SIN PROBAR EN HARDWARE: primero con las ruedas al aire y la turbina apagada.
  *
  * Copiar aquí ../core/siguelineas.h y .c, y el parametros.h DE ESTE ROBOT: ../robot_a, ../robot_b1
- * (Silverback), ../robot_b2 (Pololu de 6 V, batería 3S) o ../robot_b2_14k (Pololu de 6 V, turbina de 14,000 KV
- * y batería 2S). No mezclarlos: cambian la batería, el límite de la turbina y los
+ * (Silverback), ../robot_b2 (Pololu de 6 V, batería 3S), ../robot_b2_14k (Pololu de 6 V, turbina de 14,000 KV
+ * y batería 2S) o ../robot_siguetetas (JSumo ProFast, regleta XLINE 16 V2, turbina de 14,000 KV y batería 2S). No mezclarlos: cambian la batería, el límite de la turbina y los
  * motores. Con el de B1, los motores del B2 recibirían casi 11 V y se quemarían. En el IDE,
  * parametros.h trae también las medidas del robot: el núcleo lo incluye solo.
  * Sin memoria de pista ni encoders. Usa un giroscopio BMI270 por SPI (bmi270_config.h va en esta carpeta).
  *
  * Botón: primera pulsación calibra (mover el robot a mano sobre la línea 4 s),
  *        segunda arranca 1 s después, otra detiene.
- * Robots con ARRANQUE_IR (B2-14K): el botón calibra, prepara el módulo de inicio infrarrojo y detiene, pero
+ * Robots con ARRANQUE_IR (B2-14K, Siguetetas): el botón calibra, prepara el módulo de inicio infrarrojo y detiene, pero
  *        solo arranca el control. Para cada carrera: botón, desbloquear, iniciar. El módulo no corta la
  *        corriente: antes de tocar el robot, desconectar la batería.
  * Bluetooth a 9600: el celular debe mandar 'k' cada 0.2 s. Si deja de llegar 0.5 s, o llega
@@ -19,10 +19,11 @@
  * También se detiene si: se levanta o pierde la línea, se inclina más de 25 grados,
  * no responde el giroscopio, el programa se traba o una llanta se atora 0.8 s.
  *
- * NO MIDE LA BATERÍA. Revisarla con multímetro antes de conectarla: con la 3S en el robot A o en el B2-14K la
+ * NO MIDE LA BATERÍA. Revisarla con multímetro antes de conectarla: con la 3S en el robot A o en el B2-14K o el Siguetetas la
  * turbina recibiría hasta 11 V y podría reventar. Para no vaciar la LiPo, después de T_ARRANQUE segundos de
  * carrera ya no arranca, y a los T_BATERIA se detiene: cargarla y volver a encender.
- * El rotor tarda en parar: esto no sustituye sacar la llave roja, o desconectar la batería en el B2-14K, antes
+ * Esa cuenta se borra al desconectar la batería: NO basta para cuidarla. Medirla después de cada carrera.
+ * El rotor tarda en parar: esto no sustituye sacar la llave roja, o desconectar la batería en el B2-14K y el Siguetetas, antes
  * de tocar el robot.
  *
  * Antes de usar este programa, probar motores y turbina con ../prueba/prueba.ino.
@@ -39,7 +40,13 @@ extern "C" {
 /* Regleta TRACE PRO a 5 V. S0..S3 y ON: salidas de drenaje abierto con resistencia de 2.2 k a 5 V.
  * COM pasa por un divisor de 10 k y 15 k: los pines no aguantan 5 V en modo analógico. */
 const int SEL[4] = {PA1, PA2, PA3, PA4}, IR_ON = PA5, COM = PA0;
+#ifdef SL_XLINE16
+/* Regleta XLINE 16 V2: OUT2 (analógica, 0 a 5 V) va a PA0 con el mismo divisor. No tiene ON ni usa OUT1. Vista desde arriba,
+ * su sensor 0 queda a la derecha. Gasta 240 mA siempre. El sensor 15 va atrás, en el centro: no guía. */
+const bool VOLTEADA = true;
+#else
 const bool VOLTEADA = false;     /* true si el canal 0 queda a la derecha: comprobarlo tapando un sensor */
+#endif
 const bool NEGRO_ALTO = true;    /* true si COM sube en negro: comprobarlo al calibrar */
 /* Dos DRV8874 de Pololu en modo PH/EN (PMODE a tierra): EN = PWM, PH = sentido, SLEEP de los dos a STBY.
  * CS da 1.1 V por cada ampere: con esa corriente el programa calcula la velocidad, sin encoders. */
@@ -90,7 +97,7 @@ void leerCorriente(float *i) {
 /* Lee los 16 sensores, de izquierda a derecha. Tarda unos 0.3 ms. */
 void leerRegleta(float *x) {
   for (int i = 0; i < 16; i++) {
-    int c = VOLTEADA ? 15 - i : i;
+    int c = VOLTEADA && i < SL_FISICOS ? SL_FISICOS - 1 - i : i;
     for (int b = 0; b < 4; b++) digitalWrite(SEL[b], c >> b & 1);
     delayMicroseconds(8);                      /* que se asiente la señal */
     int a = analogRead(COM);

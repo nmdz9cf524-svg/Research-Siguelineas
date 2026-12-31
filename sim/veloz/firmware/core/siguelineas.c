@@ -234,6 +234,9 @@
 #ifndef X_FIN
 #define X_FIN 0.12f         /* m de avance sobre la ruta: la figura más chica mide más */
 #endif
+#ifndef PISTA_COMUN
+#define PISTA_COMUN 0       /* 1: pista de velocista sin figuras ni colores al revés. Si se acaba la línea sigue derecho y se detiene: no regresa a buscarla */
+#endif
 #ifndef D_HUECO
 #define D_HUECO 0.16f       /* m sin línea: más que cualquier hueco permitido (13 cm). No era un punteado: regresar y buscar */
 #endif
@@ -779,6 +782,15 @@ static int rodear(sl_robot *r, float p_xg, const float *v, float suma, float *nu
 #ifndef COMBA
 #define COMBA 3.25f          /* 1/m: el sensor a x metros del centro queda COMBA*x*x más atrás */
 #endif
+/* Metros que queda atrás del centro lo que se ve a x metros de lado */
+static float atras(float x) {
+#ifdef SL_XLINE16
+    x = fabsf(x) - 0.02715f;             /* siete sensores en fila recta y luego dos brazos inclinados */
+    return x > 0 ? 0.570f * x : 0;
+#else
+    return COMBA * x * x;
+#endif
+}
 #ifndef T_COLA
 #define T_COLA 0.030f        /* s: lectura más vieja que se usa */
 #endif
@@ -797,7 +809,7 @@ void sl_regleta(sl_robot *r, const float leido[SL_FISICOS], float linea[SL_SENSO
     for (i = -2; i < SL_SENSORES + 2; i++) {      /* las orillas ya van atrás: usan la lectura de ahora */
         float x = ((float)i - CENTRO) * PASO_MM * 0.001f, f, mejor = 1e9f;
         /* lugar que hay que mirar: de frente, donde van las orillas; en reversa, donde va el centro */
-        float meta = r->reg_x[b] + COMBA * x * x - (r->v >= 0 ? COMBA * x0 * x0 : 0);
+        float meta = r->reg_x[b] + atras(x) - (r->v >= 0 ? atras(x0) : 0);
         for (k = 0, j = c = b; k <= n; k++, c = (c + SL_COLA - 1) % SL_COLA) {
             f = fabsf(r->reg_x[c] - meta);
             if (f < mejor - 1e-5f) { mejor = f; j = c; }
@@ -1020,7 +1032,7 @@ static sl_salida paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, 
         /* Una barra atravesada llena toda la regleta; la punta de una figura, nunca. Al salir de la barra de lado, lo último que se ve en una orilla no es otra línea. */
         r->d_llena = suma > LLENA_S * SL_SENSORES ? D_LLENA : r->d_llena - dx;
         if (r->d_llena > 0 && fmaxf(leido[0], leido[1]) > 0.5f && fmaxf(leido[SL_SENSORES - 1], leido[SL_SENSORES - 2]) > 0.5f && leido[SL_SENSORES / 2] < UMBRAL && leido[SL_SENSORES / 2 - 1] < UMBRAL) r->d_llena = 0;   /* un arco de frente sí se abre, a los dos lados */
-        r->abre = r->forz || r->d_llena > 0 ? 0 : punta(r, leido, suma, dx);
+        r->abre = PISTA_COMUN || r->forz || r->d_llena > 0 ? 0 : punta(r, leido, suma, dx);
         /* Al acabar un tramo blanco hay un instante en que casi no se ve negro: eso no es el lado de una figura */
         r->d_tras = r->invertido ? D_TRAS : r->d_tras - dx;
         if (suma < 0.3f || r->abre) r->invertido = 0;                 /* todo blanco: hueco normal */
@@ -1028,12 +1040,13 @@ static sl_salida paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, 
          * cambia nada de lo que ya funciona en una pista normal. */
         for (i = 0, j = 0; i < SL_SENSORES; i++) j += leido[i] > 0.4f && (i == 0 || leido[i - 1] <= 0.4f);
         r->d_indicio = j > 1 || suma > NEGRO ? D_INDICIO : r->d_indicio - dx;
+        if (PISTA_COMUN == 1) r->d_indicio = 0;
         /* La línea iba en la orilla de la regleta y "brincó" hacia el centro: una línea no hace eso. Es el borde de un tramo
          * blanco, y la línea blanca sigue donde iba la negra. e_l es e con el brinco recortado. */
         if (r->invertido || r->fig || r->forz || r->abre || r->v < 0.3f) { r->e_l = r->e; r->d_l = r->d_vac = 0; }
         else if (suma < 0.3f || r->t_perdida > 0 || r->hueco > 0) { r->d_vac += dx; if (r->d_vac > D_VAC) { r->e_l = r->e; r->d_l = 0; } }   /* en el cambio de color hay un instante sin negro */
         else { r->d_vac = 0; r->d_l += dx; if (r->d_l < 0.02f) r->e_l = r->e; else r->e_l += lim(r->e - r->e_l, -SUBE_E * dx, SUBE_E * dx); }
-        if (BORDE_B > 0 && r->d_l > 0.02f && !r->invertido && !r->fig && !r->forz && !r->abre && fabsf(r->e_l) > 15 && (r->e_l - r->e) * (r->e_l > 0 ? 1.0f : -1.0f) > BORDE_B
+        if (!PISTA_COMUN && BORDE_B > 0 && r->d_l > 0.02f && !r->invertido && !r->fig && !r->forz && !r->abre && fabsf(r->e_l) > 15 && (r->e_l - r->e) * (r->e_l > 0 ? 1.0f : -1.0f) > BORDE_B
             && suma > 0.8f && molde(leido, 1, 0, r->e_l, 7, &q) < ENCAJA) {
 #ifdef DEPURA
             fprintf(stderr, "BRINCA e%.0f el%.0f q%.0f v%.2f mac%.3f jun%.3f anc%.3f dfig%.2f dl%.2f |", (double)r->e, (double)r->e_l, (double)q, (double)r->v, (double)r->d_maciza, (double)r->d_junta, (double)r->d_ancha, (double)r->d_fig, (double)r->d_l); for (i = 0; i < SL_SENSORES; i++) fprintf(stderr, "%2.0f ", (double)leido[i] * 10); fprintf(stderr, "\n");
@@ -1166,11 +1179,11 @@ static sl_salida paso(sl_robot *r, const float leido[SL_SENSORES], float d_izq, 
         r->e *= 1 - lim(dt / 0.03f, 0, 1);
         r->e_ant = r->e;
         r->d_hueco += r->v * dt;
-        if (r->modo == SL_GIRO && r->d_hueco > r->l_hueco && !r->busca && !r->regresa) {   /* no era un punteado sino una esquina: regresar a donde se acabó la línea y girar */
+        if (!PISTA_COMUN && r->modo == SL_GIRO && r->d_hueco > r->l_hueco && !r->busca && !r->regresa) {   /* no era un punteado sino una esquina: regresar a donde se acabó la línea y girar */
             r->forz = r->lado; r->sal = 2; r->g_min = GIRO_MIN; r->barra = r->dos = 0; r->esquina = r->atras = r->regresa = 1;
             r->x_pasa = r->d_hueco; r->th_f = r->th; r->t_forz = r->hueco = 0; r->d_izq = r->d_der = 1;
             if (!r->fig) { r->fig = 1; r->d_fig = r->d_alin = 0; ruta(r); }
-        } else if (r->hueco > (r->modo == SL_GIRO ? 0.6f : T_HUECO)) r->detenido = 1;
+        } else if (r->hueco > (r->modo == SL_GIRO && !PISTA_COMUN ? 0.6f : T_HUECO)) r->detenido = 1;
     } else {
         r->e = (CENTRO * PASO_MM + 5) * (float)r->lado;   /* recordar por dónde se fue */
         r->t_perdida += dt;

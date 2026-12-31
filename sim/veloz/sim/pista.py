@@ -74,6 +74,57 @@ def azar(semilla):
         return vs, rect[:2]
 
 
+# competencia/pistas: la pista sencilla, de 4.0 x 2.5 m, con un cruce
+SENCILLA = [(.3, .3, .35), (3.7, .3, .35), (3.7, 2.2, .4), (2.9, 2.2, .4), (2.9, 1.25, .25), (1.2, 1.25, .3), (1.2, 2.2, .4), (2.1, 2.2, .4),
+            (2.1, .75, .15), (.7, .75, .2), (.7, 2.2, .2), (.3, 2.2, .2)]
+
+
+DOS_CRUCES = [(.3, 1.25), (3.7, 1.25), (3.7, 2.2), (2.6, 2.2), (2.6, .3), (1.4, .3), (1.4, 2.2), (.3, 2.2)]
+SIN_CRUCES = [(.3, .3), (3.7, .3), (3.7, 2.2), (2.9, 2.2), (2.9, .9), (2.1, .9), (2.1, 2.2), (1.3, 2.2), (1.3, .9), (.3, .9)]
+
+
+def velocista(semilla):
+    """Pista común de velocista en 4.0 x 2.5 m: línea continua, curvas de 15 a 40 cm y de 0 a 2 cruces casi derechos.
+    Sin figuras, tramos punteados ni colores al revés. La mitad son variaciones de tres trazos; la otra mitad, al azar."""
+    g = np.random.default_rng(semilla + 40000); caso = int(g.integers(6))
+    while True:
+        if caso < 3:
+            v = np.array([w[:2] for w in (SENCILLA, DOS_CRUCES, SIN_CRUCES)[caso]]); v = v + g.uniform(-.14, .14, v.shape)
+            v = np.c_[np.clip(v[:, 0], .2, 3.8), np.clip(v[:, 1], .2, 2.3)]
+            if semilla & 1: v[:, 0] = 4 - v[:, 0]
+            if g.random() < .5: v[:, 1] = 2.5 - v[:, 1]
+        else:
+            n = int(g.integers(7, 12)); a = 2 * np.pi * (np.arange(n) + g.uniform(-.3, .3, n)) / n; f = g.uniform(.3, 1.0, n)
+            v = np.c_[2.0 + 1.75 * f * np.cos(a), 1.25 + 1.0 * f * np.sin(a)]
+            if semilla & 1: v = v[::-1]
+        n = len(v); b = np.roll(v, -1, 0) - v; th = np.arctan2(b[:, 1], b[:, 0])
+        giro = np.abs((th - np.roll(th, 1) + np.pi) % (2 * np.pi) - np.pi)
+        if giro.max() > np.radians(150) or np.hypot(*b[0]) < .8:
+            continue
+        try:
+            vs = [(x, y, r) for (x, y), r in zip(v, g.uniform(.15, .40, n))]; pts, _, L = trazar(vs, .02)      # burda: solo para revisar
+        except ValueError:
+            continue
+        if not 7 < L < 20 or separacion(np.repeat(pts, 10, 0), L) < .20:
+            continue
+        nc = cruces(np.repeat(pts, 10, 0), L)
+        if len(nc) <= 2 and all(c > np.radians(60) for c in nc):
+            return trazar(vs)[::2]
+
+
+def cruces(pts, L):
+    """Ángulo de cada cruce de la línea consigo misma."""
+    q = pts[::10]; k = len(q); t = np.roll(q, -1, 0) - q; o = []
+    for i in range(k):
+        r = q[i + 5:k - (5 if i < 5 else 0)] - q[i]; u = t[i + 5:k - (5 if i < 5 else 0)]
+        den = t[i, 0] * u[:, 1] - t[i, 1] * u[:, 0]
+        with np.errstate(divide="ignore", invalid="ignore"):
+            s = (r[:, 0] * u[:, 1] - r[:, 1] * u[:, 0]) / den; w = (r[:, 0] * t[i, 1] - r[:, 1] * t[i, 0]) / den
+        for j in np.flatnonzero((s >= 0) & (s < 1) & (w >= 0) & (w < 1)):
+            o.append(float(np.arcsin(min(1, abs(den[j]) / np.hypot(*t[i]) / np.hypot(*u[j])))))
+    return o
+
+
 def separacion(pts, L):
     """Menor distancia entre tramos que no se cruzan: dos líneas casi paralelas y juntas confunden a cualquiera."""
     q = pts[::10]; k = len(q); t = np.roll(q, -1, 0) - q; t /= np.hypot(*t.T)[:, None]
@@ -228,6 +279,8 @@ def preparar(cual):
         pts, ok, L = preparar(int(c) if c.isdigit() else c)
         k = int(k or (c if c.isdigit() else 1))
         return pts, invertir(pts, ok, L, borde(cual), k, 2 if c.isdigit() else 3, k >= 1000), L
+    if cual == "sencilla" or str(cual).startswith("vel:"):          # "vel:12": pista común de velocista, número 12
+        pts, L = trazar(SENCILLA)[::2] if cual == "sencilla" else velocista(int(cual[4:])); return pts, np.ones(len(pts), np.int32), L
     if cual == "dificil":
         pts, _, L = trazar(VERTICES); return pts, np.ones(len(pts), np.int32), L
     if cual == "foto":

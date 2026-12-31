@@ -114,7 +114,9 @@ double sim_ver(double x, double y) { return negro(x, y); }   /* para dibujar la 
 #ifndef CURVA
 #define CURVA 1.0
 #endif
-#ifdef SL_REGLETA16      /* TRACE PRO: posiciones medidas en la foto de la tienda, a escala de sus 135 mm */
+#ifdef SL_XLINE16        /* XLINE 16 V2: medida en la foto de la tienda (error de 1 pixel), a escala de sus 138.75 x 36.75 mm. Del centro a la orilla */
+static const double SX_[8] = {0, .00905, .0181, .02715, .0362, .04525, .0543, .06335}, SY_[8] = {0, 0, 0, 0, .00515, .0103, .01545, .0206};
+#elif defined(SL_REGLETA16)      /* TRACE PRO: posiciones medidas en la foto de la tienda, a escala de sus 135 mm */
 static const double SX_[8] = {.0036, .0109, .0186, .0258, .0334, .0410, .0489, .0563}, SY_[8] = {.0001, .0005, .0012, .0023, .0037, .0054, .0078, .0103};
 #endif
 #ifndef VIBRA
@@ -148,9 +150,9 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
         if (paso % 5 == 0) {
             double sx = x + (m->sensor - m->com) * cos(th), sy = y + (m->sensor - m->com) * sin(th), mej = 1e9; int bi = ci;
 #ifdef SL_REGLETA16
-            float f16[16];
-            for (i = 0; i < 16; i++) { /* izquierda a derecha; las puntas del arco quedan atrás */
-                int h = i < 8 ? 7 - i : i - 8; double o = i < 8 ? -SX_[h] : SX_[h], b = -SY_[h] * CURVA;
+            float f16[SL_FISICOS];
+            for (i = 0; i < SL_FISICOS; i++) { /* izquierda a derecha; las puntas del arco quedan atrás */
+                int h = i < 8 ? 7 - i : i - SL_FISICOS / 2; double o = i < 8 ? -SX_[h] : SX_[h], b = -SY_[h] * CURVA;
                 f16[i] = (float)fmin(1, fmax(0, gan[i] * negro(sx + b * cos(th) + o * sin(th), sy + b * sin(th) - o * cos(th)) + m->ruido * azar(&s)));
             }
             sl_regleta(c, f16, adc, 0.001f);

@@ -25,6 +25,13 @@ ROBOTS = {
               c=dict(R_MOTOR="0.70f", I_MAX="2.4f", VIA="0.117f", V_POR_MS="0.906f", V_MOTOR="6.8f", T_MOTOR=f"{.2220 * 1e-4 * 662.5 / (2 * .0674):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
               sim="-DW0_6V=662.5 -DI0_6V=8.57 -DI_DRIVER=2.9 -DJ_RUEDA=2.6e-6",
               placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.0f", ARRANQUE_IR="1", PWM_HZ="80000")),
+    # Siguetetas: B2-14K con motores JSumo ProFast de 12 V y 5900 rpm (a 7.4 V, unas 3,600) y regleta XLINE 16 V2. R = 12 V / 1.2 A.
+    # PISTA_COMUN: es para pista de velocista normal, con pocos cruces y sin figuras.
+    # par: la tienda no lo publica. Supuesto: 1.2 A de bloqueo, 0.0170 N·m/A y caja de 83 %. Entre .0072 y .0099 según la caja: medirlo.
+    "siguetetas": dict(cuerpo="siguetetas", par=.0085, volt=7.2,
+              c=dict(SL_XLINE16="1", PISTA_COMUN="1", R_MOTOR="10.0f", VIA="0.135f", V_POR_MS="1.942f", V_MOTOR="6.8f", T_MOTOR=f"{.2447 * 1e-4 * 308.9 / (2 * .0085):.3f}f", A_AGARRE="16.0f", X_ADEL="0.005f", BRAZO="0.152f", X_IMU="0.086f", Y_IMU="0.014f"),
+              sim="-DW0_6V=308.9 -DI0_6V=0.6",
+              placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.0f", ARRANQUE_IR="1")),
     "c": dict(cuerpo="c", par=.0216, volt=11.1,
               c=dict(VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.4f", T_MOTOR=f"{.212 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="23.0f", X_ADEL="0.005f", BRAZO="0.152f"), sim="-DI0_6V=1.6",
               placa=dict(V_LLENA="12.6f", V_SUPUESTA="11.4f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="11.1f")),
