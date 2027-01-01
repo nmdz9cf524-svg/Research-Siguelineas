@@ -45,7 +45,7 @@ ROBOTS = {
               placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.4f", ARRANQUE_IR="1")),
     # Siguetetas v5: turbina sobre el eje y batería atrás, mismas piezas, solo para la pista acotada del equipo. ProFast con hoja de JSumo; eficiencia 0.88 supuesta (ultraligero/modelo.py).
     "siguetetas_v5": dict(cuerpo="siguetetas_v5", par=.00897, volt=7.6,
-              c=dict(SL_XLINE16="1", PISTA_COMUN="1", SIN_REVERSA="1", PWM_LLENO="1", R_MOTOR="10.0f", VIA="0.190f", V_POR_MS="1.699f", V_MOTOR="7.6f", T_MOTOR="0.638f", A_AGARRE="18.0f", X_ADEL="0.005f", BRAZO="0.180f", X_IMU="0.033f", Y_IMU="-0.009f"),
+              c=dict(SL_XLINE16="1", PISTA_COMUN="1", SIN_REVERSA="1", PWM_LLENO="1", R_MOTOR="10.0f", VIA="0.190f", V_POR_MS="1.699f", V_MOTOR="7.6f", T_MOTOR="0.638f", A_AGARRE="18.0f", X_ADEL="0.005f", BRAZO="0.180f", X_IMU="0.033f", Y_IMU="-0.009f", ATASCO_CLARO="0.92f", ATASCO_DUDA="0.4f"),
               sim="-DW0_6V=353.1 -DI0_6V=0.6 -DJ_RUEDA=5.465e-6 -DROCE=0.00224 -DR_BAT=0.06",
               placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.4f", ARRANQUE_IR="1")),
     "c": dict(cuerpo="c", par=.0216, volt=11.1,

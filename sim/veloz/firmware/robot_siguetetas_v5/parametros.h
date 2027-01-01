@@ -18,6 +18,8 @@
 #define BRAZO 0.180f
 #define X_IMU 0.033f
 #define Y_IMU -0.009f
+#define ATASCO_CLARO 0.92f
+#define ATASCO_DUDA 0.4f
 #define V_LLENA 8.4f
 #define V_SUPUESTA 7.6f
 #define T_ARRANQUE 20

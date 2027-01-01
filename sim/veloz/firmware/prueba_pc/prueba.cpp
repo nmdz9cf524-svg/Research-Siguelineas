@@ -81,6 +81,9 @@ int main() {
   toca(); correr(0.7f); M.traba = true; { bool iba = corriendo; uint64_t a = M.us; while (corriendo && M.us - a < 3000000) loop();
     char b[120]; snprintf(b, sizeof b, "para si se atora una llanta: %.2f s", (M.us - a) * 1e-6f); revisa(b, iba && apagado() && robot.atasco && M.us - a > 500000 && M.us - a < 1200000); }
   M.traba = false; linea(3.5f); correr(0.6f);
+  toca(); correr(0.7f); M.traba = true; M.lee = 0.84f; { bool iba = corriendo; uint64_t a = M.us; while (corriendo && M.us - a < 3000000) loop();   /* el driver mide hasta 7.5 % de menos, y la batería puede venir baja */
+    char b[120]; snprintf(b, sizeof b, "también si el driver mide 16 %% de menos: %.2f s", (M.us - a) * 1e-6f); revisa(b, iba && apagado() && robot.atasco && M.us - a < 2300000); }
+  M.traba = false; M.lee = 1; linea(3.5f); correr(0.6f);
   usado = T_ARRANQUE + 1; toca(); revisa("con la batería ya usada no arranca", !corriendo && apagado()); usado = 0; correr(0.3f);
   uint64_t a; char b[120];
 #ifdef PISTA_COMUN   /* no reconoce colores al revés: debe detenerse */

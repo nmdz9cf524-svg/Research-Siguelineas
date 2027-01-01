@@ -897,6 +897,14 @@ static int punta(sl_robot *r, const float v[SL_SENSORES], float suma, float dx) 
 #ifndef T_ATASCO
 #define T_ATASCO 0.8f        /* s atorada antes de parar */
 #endif
+/* Entre ATASCO y ATASCO_CLARO puede ser una llanta atorada o solo un robot lento empujando a fondo, como al salir de
+ * una esquina: ahí el reloj corre más despacio. 0.4 = para en 2 s en vez de 0.8 s. De fábrica las dos zonas cuentan igual. */
+#ifndef ATASCO_CLARO
+#define ATASCO_CLARO ATASCO
+#endif
+#ifndef ATASCO_DUDA
+#define ATASCO_DUDA 1.0f
+#endif
 #ifndef R_MOTOR
 #define R_MOTOR 7.5f         /* ohms del motor: 12 V / 1.6 A trabado en el Silverback */
 #endif
@@ -998,7 +1006,8 @@ static float velocidad(sl_robot *r, float base, float dt) {
     /* Llanta atorada: casi todo el voltaje se vuelve corriente porque el motor no gira. Si dura, parar todo antes de que se queme. */
     for (i = 0; i < 2; i++) {
         float y = fabsf(r->u_fil[i]) * r->bat;
-        r->t_atasco[i] += y > Y_ATASCO && r->corriente[i] * R_MOTOR > ATASCO * y ? dt : -2 * dt;
+        float z = r->corriente[i] * R_MOTOR;
+        r->t_atasco[i] += y > Y_ATASCO && z > ATASCO * y ? (z > ATASCO_CLARO * y ? dt : ATASCO_DUDA * dt) : -2 * dt;
         if (r->t_atasco[i] < 0) r->t_atasco[i] = 0;
         if (r->t_atasco[i] > T_ATASCO) r->detenido = r->atasco = 1;
     }

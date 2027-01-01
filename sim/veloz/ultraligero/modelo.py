@@ -35,6 +35,7 @@ def preparar(d, pistas=('reto:150',), extra=''):
              T_MOTOR=f"{(d['masa'] * rad**2 + 2 * m['J']) * w6 / (2 * par):.3f}f", A_AGARRE=f"{1.25 * agarre:.1f}f", X_ADEL='0.005f',
              BRAZO=f"{d['sensor']:.3f}f", X_IMU=f'{xi:.3f}f', Y_IMU=f'{yi:.3f}f',
              W0_6V=f'{w6:.1f}', I0_6V=f"{m['i6']:.3f}", J_RUEDA=f"{d.get('J', m['J']):.3g}", ROCE=f"{m['roce']:.5f}", R_BAT=R_BAT)
+    if d.get('atasco'): D |= dict(ATASCO_CLARO=f"{d['atasco'][0]:.2f}f", ATASCO_DUDA=f"{d['atasco'][1]:.2f}f")
     os.environ['DEFS'] = ' '.join(f'-D{k}={v}' for k, v in D.items()) + ' ' + extra
     for k in ('LLENA', 'FIJO', 'VOLT'): os.environ.pop(k, None)
     os.chdir(SIM)
