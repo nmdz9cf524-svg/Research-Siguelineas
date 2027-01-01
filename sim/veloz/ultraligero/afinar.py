@@ -17,7 +17,7 @@ def ev(z, g, n=8):
             r = vuelta(R, l, p, par, 10**6 * (sem + 1) + 1000 * g + 50 * k + j, j & 1)
             o.append(r.tiempo if r.completo else 16 + 30 * (1 - .5 * max(0, r.avance)))
     return np.mean(o)
-es = cma.CMAEvolutionStrategy([0] * len(N), .25, dict(popsize=14, verbose=-9, seed=sem)); t0 = time.time(); g = 0
+es = cma.CMAEvolutionStrategy([0] * len(N), float(os.environ.get('SIG', .25)), dict(popsize=14, verbose=-9, seed=sem)); t0 = time.time(); g = 0
 while time.time() - t0 < seg:
     z = es.ask(); es.tell(z, [ev(x, g) for x in z]); g += 1
 # se elige entre la media final y el inicio con semillas aparte

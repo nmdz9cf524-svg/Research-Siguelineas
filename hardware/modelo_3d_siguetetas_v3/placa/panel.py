@@ -11,7 +11,7 @@ def pone(r, ang, x, y, tabs):
     q = translate(rotate(r, ang, origin=(0, 0)), x, y); assert q.distance(unary_union(todo)) > 1.5, (x, y, q.distance(unary_union(todo))); todo.append(q); pos.append([x, y, ang]); return q
 # los cinco van parados junto a los brazos, dentro del rectángulo que ya ocupa la placa: no agrandan el pedido
 cols = []; 
-x0 = 39.0
+x0 = 43.5
 q1 = pone(rf[0], -90, x0, -121.9, 0); q2 = pone(rf[1], -90, x0 + 9.2, -118, 0); q3 = pone(rf[2], -90, x0 + 18.4, -108, 0)
 q4 = pone(rf[3], -90, -39.5, -100.0, 0); q5 = pone(rf[4], -90, -48.7, -98, 0)
 def une(a, b, y, w=3.0):

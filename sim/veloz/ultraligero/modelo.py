@@ -25,7 +25,7 @@ EMPUJE84 = 2.157          # N a 8.4 V; 220 g a 7.4 V en el modelo, baja con V^2
 
 def preparar(d, pistas=('reto:150',), extra=''):
     """d: masa com altura inercia loca via ancho mu mu_loca com_turbina sensor motor  -> simulador compilado"""
-    m = MOTORES[d['motor']]; rad = .010; w6, par = m['w6'], m['par']
+    m = MOTORES[d['motor']]; rad = d.get('radio', .010); w6, par = m['w6'], m['par']
     empuje = EMPUJE84 * (V_CENTRAL / 8.4) ** 2
     nl = (d['masa'] * G * d['com'] + .85 * empuje * d['com_turbina']) / d['loca']
     agarre = .9 * (d['masa'] * G + .85 * empuje - nl) / d['masa']

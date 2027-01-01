@@ -159,7 +159,7 @@ class Robot:
         g = cq.Workplane(obj=s.uno('Regleta JSumo XLINE 16 V2')); h = B(-99, 99, s.ny - 9, s.ny + 29, s.z0 - .05, s.z0)
         for k in s.tornillos(lambda p: p.y < s.ny + 20): h = h.cut(C(k.x, k.y, 0, 9, 5))
         # la regleta va atornillada, con sus ocho pines soldados y con dos gotas de adhesivo bajo los triángulos de la nariz
-        h = h.cut(B(-9.6, 9.6, s.ny + 22.6, s.ny + 24.2, 0, 9))
+        h = h.cut(B(-9.6, 9.6, s.ny + 21.05, s.ny + 22.65, 0, 9))
         for q in (1, -1): h = h.cut(C(q * 12.5, s.ny + 6.8, 0, 9, 4))
         g = g.cut(h); gg = max(g.val().Solids(), key=lambda k: k.Volume()); c.append(('regleta', gg, 'FR4', 8000 / gg.Volume()))
         z = (s.z0 - .01, s.z1 + .01, 'chasis'); lib = []

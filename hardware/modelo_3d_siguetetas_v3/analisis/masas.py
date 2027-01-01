@@ -28,7 +28,7 @@ if __name__ == '__main__':
     # los cables van de la batería a la electrónica: caja de 110 x 90 x 8 mm centrada en la zona de la turbina
     cu.append(('Cables y soldadura (supuesto)', CABLES, np.array([0, -30., 10]), CABLES / 12 * np.diag([90**2 + 8**2, 110**2 + 8**2, 110**2 + 90**2]))); M, C, I = suma(cu)
     rueda = suma([c for c in cu if c[0] in ('Núcleo de rueda', 'Espuma de rueda', 'Piel de silicón') and c[2][0] > 0]); loca = [c for c in cu if c[0].startswith('Rueda loca')][0][2]; tur = suma([c for c in cu if 'urbina' in c[0]])[1]; imu = [c for c in cu if 'BMI270' in c[0]][0][2]
-    sen = 182.6 - 2.6; sen = round(-min(s.BoundingBox().ymin for n, s in leer(sys.argv[1]) if n.startswith('Regleta')) - 2.6, 2)
+    sen = 182.6 - 2.6; sen = round(-min(s.BoundingBox().ymin for n, s in leer(sys.argv[1]) if n.startswith("Regleta")) - 4.23, 1)
     J0 = 5.9e-6; rin = float(os.environ.get('J_RUEDA_ANTERIOR', 0)); Jr = rueda[2][0, 0] * 1e-9
     d = dict(motor='profast', masa=round(M / 1000, 4), com=round(-C[1] / 1000, 4), altura=round(C[2] / 1000, 4), inercia=round(I[2, 2] * 1e-9, 7), loca=round(-loca[1] / 1000, 4), via=.19, ancho=.04, mu=.9, mu_loca=.05, com_turbina=round(-tur[1] / 1000, 4), sensor=sen / 1000, imu=[round(-imu[1] / 1000, 4), round(imu[0] / 1000, 4)], J=round(J0 - (rin - Jr), 9) if rin else J0)
     json.dump(d, open(sys.argv[2], 'w'), indent=1)
