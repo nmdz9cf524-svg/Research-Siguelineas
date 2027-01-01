@@ -1,0 +1,25 @@
+partdown 3
+part "Turbina EDF 30 mm" {
+  bought
+  designation "QX-Motor EDF 30 mm, 6 aspas, motor de 14000KV (2S, 7.4 V)"
+  material "PA12"
+  // 21.8 g es el peso de la turbina completa; el rotor lleva sus 2.8 g aparte
+  mass 19 g
+  color "#1f2226"
+  param housing_d = 35 mm in 34..36 mm "Diámetro exterior (ficha)"
+  param lip_d = 38.5 mm in 37.5..39.5 mm "Diámetro del labio de entrada (ficha)"
+  param housing_l = 22 mm in 21..23 mm "Largo de la carcasa (ficha)"
+  param flare = 8 mm in 6..10 mm "Largo de la campana (ficha)"
+  // rough: la ficha solo da 50 mm de largo total; medir cuánto sale el motor
+  param motor_out = 23 mm in 20..26 mm "Motor fuera de la carcasa"
+  // Tubo con campana de entrada abajo
+  sketch duct on xz { outline = polygon([[lip_d / 2 - 1 mm, 0], [lip_d / 2, 0], [housing_d / 2, flare], [housing_d / 2, housing_l], [15.4 mm, housing_l], [15.4 mm, flare]]) }
+  housing = revolve(duct, axis: y)
+  // Motor al centro, sostenido por aletas fijas; sale por arriba
+  sketch motor_plan on xy(14 mm) { outline = circle(d: 16 mm) }
+  motor = extrude(motor_plan, housing_l + motor_out - 14 mm)
+  color motor.end + motor.sides "#c98a2b"
+  sketch vane_plan on xy(14.5 mm) { outline = spin(rect(8.6 mm, 1 mm, center: [11.6 mm, 0]), count: 5) }
+  vanes = extrude(vane_plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

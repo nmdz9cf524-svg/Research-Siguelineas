@@ -1,0 +1,61 @@
+partdown 3
+part "PCB chasis" {
+  // why: el usuario pidió que el chasis sea la misma PCB: una sola placa personalizada, sin chasis aparte
+  material "FR4" (density: 1850 kg/m3, modulus: 20 GPa, yield: 200 MPa)
+  color "#17352b"
+  made by cnc_router
+  param floor_gap = 6 mm in 5..8 mm "Altura libre bajo la placa"
+  param plate = 1 mm in 0.6..1.6 mm "Espesor de la placa"
+  param alcance = 180 mm in 170..200 mm "Del eje de las ruedas a los sensores"
+  param brazo = 6 mm in 4..10 mm "Ancho de cada brazo"
+  let fan = [0, -33.5 mm]
+  let nariz = -alcance
+  let loca = -alcance + 42 mm
+  let borde = 8.8 mm
+  sketch plan on xy(floor_gap) {
+    // Cuerpo: batería al centro, turbina enfrente y una ranura abierta para cada motor
+    right = polygon([[-1 mm, 14.6 mm], [70 mm, 14.6 mm], [70 mm, borde], [31.4 mm, borde], [31.4 mm, -borde], [70 mm, -borde], [70 mm, -35 mm], [61 mm, -52.6 mm], [38 mm, -54 mm], [27.5 mm, -62 mm], [27.5 mm, -76.5 mm], [-1 mm, -76.5 mm]], corner: 1.2 mm)
+    body = right + mirror(right, across: y)
+    // Brazos: llegan a la rueda loca y a la regleta
+    arm = stroke([[23.5 mm, -72 mm], [15.6 mm, loca], [11 mm, nariz + 6 mm]], width: brazo)
+    bar = rect(33 mm, 8 mm, center: [0, loca], corner: 1 mm) + circle(d: 19 mm, center: [0, loca])
+    nose = rect(27 mm, 7.5 mm, center: [0, nariz + 9.5 mm], corner: 1 mm) + rect(25 mm, 4.4 mm, center: [0, nariz + 18.6 mm], corner: 1 mm)
+    lip = rect(20 mm, 12 mm, center: [0, nariz + 1.2 mm], corner: 2 mm)
+    outline = body + arm + mirror(arm, across: y) + bar + nose + lip
+  }
+  floor = extrude(plan, plate)
+  fan_hole = hole(floor.top, at: [fan], d: 36.4 mm)
+  // Cuatro barrenos M2 por motor, para las abrazaderas
+  clip_screws = hole(floor.top, at: [[39 mm, -12 mm], [66 mm, -12 mm], [39 mm, 12 mm], [66 mm, 12 mm], [-39 mm, -12 mm], [-66 mm, -12 mm], [-39 mm, 12 mm], [-66 mm, 12 mm]], d: 2.2 mm)
+  fan_screws = hole(floor.top, at: [[15.6 mm, -49.1 mm], [-15.6 mm, -17.9 mm]], d: 2.2 mm)
+  // La bola pasa por la placa; sus orejas quedan arriba
+  ball_hole = hole(floor.top, at: [[0, loca]], d: 13.6 mm)
+  ball_screws = hole(floor.top, at: [[9 mm, loca], [-9 mm, loca]], d: 2.2 mm)
+  // rough: separación tomada de la foto de la regleta; medir la pieza antes de mandar a hacer la placa
+  sensor_screws = hole(floor.top, at: [[9.95 mm, nariz + 9.3 mm], [-9.95 mm, nariz + 9.3 mm]], d: 2.2 mm)
+  sensor_pins = hole(floor.top, at: row(from: [-8.89 mm, nariz + 18.6 mm], to: [8.89 mm, nariz + 18.6 mm], count: 8), d: 1 mm)
+  pin_holes = hole(floor.top, at: grid(center: [0, -65.5 mm], count: [20, 2], step: [2.54 mm, 15.24 mm]), d: 1 mm)
+  sketch strap_plan on xy(20 mm) { outline = repeat(rect(8 mm, 1.4 mm), at: [[-12 mm, 11.8 mm], [-12 mm, -11.8 mm]]) }
+  strap = cut(strap_plan, depth: 20 mm)
+  // Ventanas donde la placa casi no trabaja
+  sketch window_plan on xy(20 mm) {
+    outline = repeat(rect(9 mm, 15 mm, corner: 2 mm), at: [[-12 mm, 0], [0, 0], [12 mm, 0]]) + rect(21 mm, 6 mm, center: [-54 mm, -22.5 mm], corner: 2 mm) + repeat(rect(9 mm, 11 mm, corner: 2 mm), at: [[45.5 mm, -25 mm], [61.5 mm, -25 mm]]) + rect(14 mm, 9 mm, center: [49 mm, -43 mm], corner: 2 mm) + rect(9 mm, 27 mm, center: [29.8 mm, -32.5 mm], corner: 2 mm) + polygon([[-26 mm, -31 mm], [-60 mm, -32 mm], [-64 mm, -35 mm], [-58 mm, -47 mm], [-38 mm, -48.5 mm], [-26 mm, -47 mm]], corner: 2 mm) + rect(20 mm, 9 mm, center: [13 mm, -65.5 mm], corner: 2 mm)
+  }
+  windows = cut(window_plan, depth: 20 mm)
+  let up = [0, 0, 1]
+  let east = [1, 0, 0]
+  frame world = place(origin: [0, 0, 0], z: up, x: east)
+  frame motor_r = place(origin: [72.5 mm, 0, 10 mm], z: east, x: up)
+  frame motor_l = place(origin: [-72.5 mm, 0, 10 mm], z: [-1, 0, 0], x: up)
+  frame top = place(origin: [0, 0, floor_gap + plate], z: up, x: east)
+  frame under = place(origin: [0, 0, floor_gap], z: up, x: east)
+  frame fan_seat = place(origin: [0, -33.5 mm, floor_gap + plate], z: up, x: east)
+  frame sensor_seat = place(origin: [0, nariz, floor_gap - 1.6 mm], z: up, x: east)
+  frame caster_seat = place(origin: [0, loca, 10 mm], z: up, x: east)
+  frame clip_under = axis(clip_screws, at: floor.bottom)
+  frame fan_under = axis(fan_screws, at: floor.bottom)
+  frame ball_top = axis(ball_screws, at: floor.top)
+  frame ball_under = axis(ball_screws, at: floor.bottom)
+  frame sensor_top = axis(sensor_screws, at: floor.top)
+  frame print_bed = place(floor.bottom, at: [0, 0])
+}

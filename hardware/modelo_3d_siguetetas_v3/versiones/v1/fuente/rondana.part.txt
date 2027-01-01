@@ -1,0 +1,11 @@
+partdown 3
+part "Separador de rueda loca" {
+  material "PETG"
+  color "#ff5a1f"
+  made by print(walls: 3, infill: 100)
+  param height = 1 mm in 0.2..2 mm "Alto"
+  sketch plan on xy { outline = circle(d: 4.6 mm) - circle(d: 2.2 mm) }
+  ring = extrude(plan, height)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

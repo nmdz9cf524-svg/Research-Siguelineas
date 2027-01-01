@@ -1,0 +1,10 @@
+partdown 3
+part "Tuerca M2 de nylon" {
+  bought
+  designation "ISO 4032 M2, nylon"
+  material "PA12"
+  color "#e8e6df"
+  sketch plan on xy { outline = ngon(6, across: 4 mm) - circle(d: 2.1 mm) }
+  nut = extrude(plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

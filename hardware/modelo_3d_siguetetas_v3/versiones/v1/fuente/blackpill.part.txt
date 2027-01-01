@@ -1,0 +1,32 @@
+partdown 3
+part "STM32 Black Pill" {
+  bought
+  designation "STM32F411 Black Pill, 100 MHz, soldada directo a la placa con pines macho de 11.6 mm, sin tiras hembra"
+  material "FR4" (density: 1850 kg/m3)
+  // rough: peso estimado con sus pines; pesar la pieza comprada
+  mass 6 g
+  color "#16181b"
+  // rough: medida de anuncio; medir la pieza comprada
+  param width = 52.8 mm in 50.8..54.8 mm "Ancho"
+  // rough: medida de anuncio; medir la pieza comprada
+  param length = 20.8 mm in 18.8..22.8 mm "Largo"
+  sketch plan on xy { outline = rect(width, length, corner: 0.6 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch c0_plan on xy(1.6 mm) { outline = rect(7 mm, 7 mm, center: [-4 mm, 0 mm]) }
+  c0 = extrude(c0_plan, 1.4 mm)
+  color c0.end + c0.sides "#3a3d42"
+  sketch c1_plan on xy(1.6 mm) { outline = rect(7.4 mm, 9 mm, center: [-22.2 mm, 0 mm]) }
+  c1 = extrude(c1_plan, 3.2 mm)
+  color c1.end + c1.sides "#c5c9ce"
+  sketch c2_plan on xy(1.6 mm) { outline = rect(3.5 mm, 6 mm, center: [14 mm, 0 mm]) }
+  c2 = extrude(c2_plan, 1.6 mm)
+  color c2.end + c2.sides "#e9e6dc"
+  pins = hole(board.end, at: grid(center: [0, 0], count: [20, 2], step: [2.54 mm, 15.24 mm]), d: 1 mm)
+  // Pines macho normales, con el plástico arriba: dejan 7.4 mm libres para que el cable USB pase por encima de las guías
+  sketch strip_plan on xy(-2.5 mm) { outline = repeat(rect(50.8 mm, 2.5 mm), at: [[0, 7.62 mm], [0, -7.62 mm]]) }
+  strips = extrude(strip_plan, 2.5 mm)
+  color strips.end + strips.sides "#141517"
+  sketch pin_plan on xy(-8.8 mm) { outline = repeat(rect(0.64 mm, 0.64 mm), at: grid(center: [0, 0], count: [20, 2], step: [2.54 mm, 15.24 mm])) }
+  legs = extrude(pin_plan, 6.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

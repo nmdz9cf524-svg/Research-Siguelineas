@@ -1,0 +1,19 @@
+partdown 3
+part "Batería LiPo 2S 400 mAh" {
+  bought
+  designation "E-Robots LiPo Nano-Tech 2S 400 mAh 65C, 39.7 x 20.6 x 13.5 mm, 21 g, XT30"
+  material "LiPo" (density: 2000 kg/m3)
+  mass 21 g
+  color "#2f63c9"
+  // Medidas de la tienda
+  param length = 39.7 mm in 38..46 mm "Largo"
+  param width = 20.6 mm in 18..21.5 mm "Ancho"
+  param height = 13.5 mm in 10..16 mm "Alto"
+  sketch plan on xy { outline = rect(length, width, corner: 1.5 mm) }
+  pack = extrude(plan, height)
+  soft = fillet(edges(pack.top, pack.sides), 1.2 mm)
+  sketch label_plan on pack.top { words = text("2S 400", height: 4 mm, font: bold, at: [0, -2 mm], align: center) }
+  label = extrude(label_plan, 0.2 mm)
+  color label.end + label.sides "#ffffff"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Cinta de batería" {
+  material "Velcro" (density: 900 kg/m3)
+  color "#2b2c2e"
+  made by cut
+  // Pasa por dos ranuras de la placa; se dibuja ya cerrada
+  sketch plan on yz(-3.5 mm) { outline = polygon([[-12.2 mm, 5.4 mm], [12.2 mm, 5.4 mm], [12.2 mm, 21.5 mm], [-12.2 mm, 21.5 mm]]) - polygon([[-11.5 mm, 6 mm], [11.5 mm, 6 mm], [11.5 mm, 20.9 mm], [-11.5 mm, 20.9 mm]]) }
+  band = extrude(plan, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

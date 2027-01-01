@@ -1,0 +1,29 @@
+partdown 3
+part "Regleta JSumo XLINE 16 V2" {
+  bought
+  designation "JSumo XLINE 16 V2: 15 sensores al frente y uno atrás, 138.75 x 36.75 mm, 5 V, 8 g"
+  material "FR4" (density: 1850 kg/m3)
+  // rough: contorno, barrenos y sensores tomados de la foto, a escala de las medidas de la tienda
+  mass 8 g
+  color "#eef0f1"
+  sketch plan on xy { outline = polygon([[30.20 mm, -2.60 mm], [69.37 mm, 19.40 mm], [69.37 mm, 26.60 mm], [66.20 mm, 29.80 mm], [63.20 mm, 29.80 mm], [26.00 mm, 7.10 mm], [14.00 mm, 7.10 mm], [12.70 mm, 10.60 mm], [12.70 mm, 21.40 mm], [4.30 mm, 21.40 mm], [3.40 mm, 34.15 mm], [-3.40 mm, 34.15 mm], [-4.30 mm, 21.40 mm], [-12.70 mm, 21.40 mm], [-12.70 mm, 10.60 mm], [-14.00 mm, 7.10 mm], [-26.00 mm, 7.10 mm], [-63.20 mm, 29.80 mm], [-66.20 mm, 29.80 mm], [-69.37 mm, 26.60 mm], [-69.37 mm, 19.40 mm], [-30.20 mm, -2.60 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  // rough: medida de la foto; medir la pieza comprada
+  param tab_pitch = 19.9 mm in 19..21 mm "Distancia entre los barrenos del centro"
+  tab_holes = hole(board.end, at: [[tab_pitch / 2, 9.3 mm], [-tab_pitch / 2, 9.3 mm]], d: 2.8 mm)
+  end_holes = hole(board.end, at: [[66.60 mm, 21.10 mm], [-66.60 mm, 21.10 mm], [66.60 mm, 26.30 mm], [-66.60 mm, 26.30 mm]], d: 2.8 mm)
+  sketch eyes_plan on xy { outline = repeat(rect(2.9 mm, 3.6 mm), at: [[-63.35 mm, 20.60 mm], [-54.30 mm, 15.45 mm], [-45.25 mm, 10.30 mm], [-36.20 mm, 5.15 mm], [-27.15 mm, 0.00 mm], [-18.10 mm, 0.00 mm], [-9.05 mm, 0.00 mm], [0.00 mm, 0.00 mm], [9.05 mm, 0.00 mm], [18.10 mm, 0.00 mm], [27.15 mm, 0.00 mm], [36.20 mm, 5.15 mm], [45.25 mm, 10.30 mm], [54.30 mm, 15.45 mm], [63.35 mm, 20.60 mm], [0.00 mm, 28.10 mm]]) }
+  eyes = extrude(eyes_plan, 1.4 mm, down: true)
+  color eyes.end + eyes.sides "#15171a"
+  sketch mux_plan on xy { outline = rect(8 mm, 6 mm, center: [0, 11.8 mm]) }
+  mux = extrude(mux_plan, 1.8 mm, down: true)
+  color mux.end + mux.sides "#2b2e33"
+  // Un tornillito azul ajusta la salida digital, que este robot no usa
+  sketch trim_plan on xy(1.6 mm) { outline = rect(5 mm, 5 mm, center: [0, 28.1 mm]) }
+  trim = extrude(trim_plan, 3 mm)
+  color trim.end + trim.sides "#d9d2bf"
+  sketch header_plan on xy(1.6 mm) { outline = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-8.89 mm, 18.6 mm], to: [8.89 mm, 18.6 mm], count: 8)) }
+  header = extrude(header_plan, 5 mm)
+  color header.end + header.sides "#d8b45a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

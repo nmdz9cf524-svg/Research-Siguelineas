@@ -1,0 +1,16 @@
+partdown 3
+part "Conector XT30 acoplado" {
+  bought
+  designation "Par XT30: una mitad viene en la batería, la otra va al fusible"
+  material "PA12"
+  // Solo la mitad del robot: la otra ya cuenta en los 30 g de la batería
+  mass 1.5 g
+  color "#e9b91c"
+  // rough: medida típica; medir la pieza comprada
+  param length = 23 mm in 20..26 mm "Largo acoplado"
+  sketch plan on xy { outline = rect(length, 10.2 mm, corner: 1 mm) }
+  body = extrude(plan, 5.2 mm)
+  sketch seam_plan on body.end { outline = rect(0.6 mm, 10.2 mm) }
+  seam = cut(seam_plan, depth: 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
