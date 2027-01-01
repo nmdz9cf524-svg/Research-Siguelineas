@@ -1,0 +1,12 @@
+resultados/v3_s1.json gen 82 [10.22, 10.26]
+resultados/v3_s2.json gen 82 [10.17, 10.17]
+s1 v3                     normal 200/200 media 9.69 mejor 9.05 vmax 1.72 nariz_ms 0 A 0.54
+s1 v3                     malo   200/200 media 10.62 mejor 9.25 vmax 1.60 nariz_ms 0 A 0.50
+s2 v3                     normal 200/200 media 9.72 mejor 9.15 vmax 1.68 nariz_ms 0 A 0.55
+s2 v3                     malo   199/200 media 10.67 mejor 9.33 vmax 1.59 nariz_ms 0 A 0.51
+resultados/v3_s4.json gen 83 [10.11, 10.22]
+resultados/v3_s3.json gen 81 [10.08, 10.69]
+s4 v3                     normal 200/200 media 9.59 mejor 8.96 vmax 1.77 nariz_ms 0 A 0.55
+s4 v3                     malo   200/200 media 10.66 mejor 9.18 vmax 1.65 nariz_ms 0 A 0.51
+s3 v3                     normal 200/200 media 9.71 mejor 9.07 vmax 1.71 nariz_ms 0 A 0.56
+s3 v3                     malo   200/200 media 10.67 mejor 9.25 vmax 1.60 nariz_ms 0 A 0.51

@@ -1,0 +1,19 @@
+partdown 3
+part "Molde de rueda (media)" {
+  material "PETG"
+  color "#1f6feb"
+  made by print(walls: 3, infill: 40)
+  // why: dos mitades iguales; con d de 18.4 mm se vacía la espuma y con 20 mm la piel
+  param d = 20 mm in 17..24 mm "Diámetro por dentro"
+  param core = 14.2 mm in 13..17 mm "Asiento del núcleo"
+  param length = 40 mm in 30..42 mm "Largo de la llanta"
+  let z0 = 5 mm
+  sketch block on xy { outline = rect(34 mm, 17 mm, center: [0, -8.5 mm]) }
+  body = extrude(block, z0 + length)
+  sketch cavity on xy(z0 + length) { outline = circle(d: d) }
+  room = cut(cavity, depth: length)
+  // El milímetro sin llanta del núcleo entra aquí y queda centrado
+  sketch seat_plan on xy(z0) { outline = circle(d: core) }
+  core_seat = cut(seat_plan, depth: 1 mm)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

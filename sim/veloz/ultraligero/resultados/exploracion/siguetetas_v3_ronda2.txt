@@ -1,0 +1,6 @@
+resultados/siguetetas_v3_s5.json gen 83 [11.5, 9.99]
+s5 siguetetas_v3          normal 200/200 media 9.60 mejor 9.02 vmax 1.77 nariz_ms 0 A 0.55
+s5 siguetetas_v3          malo   199/200 media 10.65 mejor 9.21 vmax 1.65 nariz_ms 0 A 0.51
+resultados/siguetetas_v3_s6.json gen 84 [10.14, 10.16]
+s6 siguetetas_v3          normal 200/200 media 9.62 mejor 9.02 vmax 1.76 nariz_ms 0 A 0.55
+s6 siguetetas_v3          malo   200/200 media 10.64 mejor 9.24 vmax 1.63 nariz_ms 0 A 0.51

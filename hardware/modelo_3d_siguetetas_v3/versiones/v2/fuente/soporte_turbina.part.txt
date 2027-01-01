@@ -1,0 +1,27 @@
+partdown 3
+part "Soporte de turbina" {
+  material "PETG"
+  color "#e9b91c"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // why: rejilla, tobera y asiento en una pieza; aberturas de menos de 6 mm, a más de 5 mm de las aspas
+  param bar = 1 mm in 0.8..2 mm "Ancho de cada barra"
+  param plate = 0.8 mm in 0.6..1.6 mm "Espesor de la placa"
+  let low = -plate - 2.2 mm
+  sketch half on xz { outline = polygon([[16.1 mm, low], [17.9 mm, low], [17.9 mm, 0], [20.9 mm, 0], [20.9 mm, 0.8 mm], [18 mm, 1.6 mm], [18.3 mm, 5.4 mm], [20.4 mm, 7 mm], [20.4 mm, 8.6 mm], [19.5 mm, 8.6 mm], [19.5 mm, 7 mm], [17.6 mm, 7 mm], [16.9 mm, 1 mm]]) }
+  ring = revolve(half, axis: y)
+  sketch grid_plan on xy(low) {
+    cells = repeat(rect(5.9 mm, 5.9 mm), at: grid(center: [0, 0], count: [5, 5], step: [5.9 mm + bar, 5.9 mm + bar])) & circle(d: 32.2 mm)
+    outline = circle(d: 33 mm) - cells
+  }
+  grid = extrude(grid_plan, -low)
+  let bolts = [[15.6 mm, 15.6 mm], [-15.6 mm, 15.6 mm], [15.6 mm, -15.6 mm], [-15.6 mm, -15.6 mm]]
+  // Cuatro postes: arriba reciben la jaula y dos de ellos se atornillan por abajo a la placa
+  sketch lug_plan on xy { outline = repeat(circle(d: 4.6 mm), at: bolts) - circle(r: 18.4 mm) }
+  lugs = extrude(lug_plan, 8.6 mm)
+  lug_holes = hole(lugs.end, at: bolts, d: 1.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turbine = place(origin: [0, 0, 7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cage = place(origin: [0, 0, 8.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 8.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

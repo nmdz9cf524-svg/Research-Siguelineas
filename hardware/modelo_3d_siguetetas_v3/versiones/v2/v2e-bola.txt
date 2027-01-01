@@ -1,0 +1,13 @@
+   masa del modelo 199.3 g, centro x = -0.9 mm; aceleración 10 g
+golpe de 20 N hacia arriba en la rueda loca: 207690 nodos; desplazamiento máx 2.572 mm
+   chasis           von Mises máx   97.3 MPa (99.9 %:  56.6)  margen 3.54 (6.10)  en [31.0, -57.9, 6.0]
+   refuerzo1        von Mises máx   75.0 MPa (99.9 %:  64.3)  margen 4.60 (5.36)  en [29.3, -58.0, 7.2]
+   refuerzo2        von Mises máx   59.6 MPa (99.9 %:  49.6)  margen 5.79 (6.96)  en [-31.6, -34.1, 7.2]
+   refuerzo3        von Mises máx   45.8 MPa (99.9 %:  36.5)  margen 7.54 (9.45)  en [16.0, -166.6, 6.8]
+   refuerzo4        von Mises máx   17.5 MPa (99.9 %:  11.4)  margen 19.69 (30.16)  en [-21.0, 15.0, 6.8]
+   refuerzo5        von Mises máx   70.8 MPa (99.9 %:  44.1)  margen 4.88 (7.81)  en [29.0, -12.0, 6.8]
+   abraz_der        von Mises máx   11.7 MPa (99.9 %:   4.1)  margen 3.42 (9.72)  en [42.0, -8.7, 6.8]
+   abraz_izq        von Mises máx   18.1 MPa (99.9 %:   5.6)  margen 2.20 (7.20)  en [-42.0, -8.7, 6.8]
+   soporte          von Mises máx   17.1 MPa (99.9 %:  12.3)  margen 2.34 (3.25)  en [15.8, -51.4, 6.8]
+   asiento_loca     von Mises máx   38.6 MPa (99.9 %:  38.0)  margen 1.04 (1.05)  en [12.0, -138.0, 6.8]; 12/1520 nodos con margen < 2, por cubos de 6 mm: {(np.int64(6), np.int64(-138), np.int64(6)): 3, (np.int64(12), np.int64(-138), np.int64(6)): 2, (np.int64(-18), np.int64(-138), np.int64(6)): 2, (np.int64(12), np.int64(-144), np.int64(6)): 1, (np.int64(6), np.int64(-144), np.int64(6)): 1, (np.int64(-18), np.int64(-144), np.int64(6)): 1, (np.int64(-12), np.int64(-138), np.int64(6)): 1}
+   regleta          von Mises máx   35.2 MPa (99.9 %:  24.7)  margen 9.80 (13.96)  en [-12.4, -170.9, 6.0]

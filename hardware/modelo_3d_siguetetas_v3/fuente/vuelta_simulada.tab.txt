@@ -1,0 +1,94 @@
+{
+ "title": "Vuelta simulada",
+ "about": "Simulación en la pista del equipo, comparada con el diseño original",
+ "show": "model",
+ "format": "4.163",
+ "headline": "9.60 s por vuelta",
+ "note": "Promedio de 500 vueltas simuladas, sin robot real. El original hizo 10.58 s en la misma prueba. La gráfica es una vuelta típica.",
+ "let": {
+  "Tf": "9.570 s",
+  "xr": "X(t)",
+  "yr": "Y(t)",
+  "hr": "H(t)",
+  "vr": "V(t)",
+  "wr_": "W(t)"
+ },
+ "rows": [
+  {
+   "name": "Tiempo",
+   "slider": "t",
+   "range": [
+    0,
+    "Tf"
+   ],
+   "start": 0,
+   "shownAs": "time (s)"
+  },
+  {
+   "name": "Velocidad",
+   "value": "{V(t) as speed (m/s):2}"
+  },
+  {
+   "name": "Promedio",
+   "value": "{13.7403 m / Tf as speed (m/s):2}"
+  },
+  {
+   "name": "Máxima",
+   "value": "{1.750 m/s as speed (m/s):2}"
+  },
+  {
+   "name": "Vueltas completas",
+   "value": "500 de 500",
+   "note": "Original: 493 de 500."
+  },
+  {
+   "name": "Día difícil",
+   "value": "10.68 s",
+   "note": "Menos agarre, batería baja y sensores con más ruido. El original: 11.41 s."
+  },
+  {
+   "name": "Completas, día difícil",
+   "value": "500 de 500",
+   "note": "Original: 489 de 500."
+  },
+  {
+   "name": "Peso para correr",
+   "value": "203 g",
+   "note": "Sin alarma y con 8 g supuestos de cables y soldadura. El original: 258 g."
+  },
+  {
+   "name": "De 0 a 2 m/s",
+   "value": "0.58 s",
+   "note": "Original: 0.69 s."
+  },
+  {
+   "name": "Frenar desde 2 m/s",
+   "value": "19.5 cm",
+   "note": "Original: 23.1 cm."
+  },
+  {
+   "name": "Curva de 20 cm",
+   "value": "{1.325 m/s as speed (m/s):2}",
+   "note": "Tope antes de derrapar. Original: 1.25 m/s."
+  },
+  {
+   "name": "Girar a 8 rad/s",
+   "value": "91 ms",
+   "note": "Original: 124 ms."
+  }
+ ],
+ "charts": [
+  {
+   "name": "Velocidad",
+   "shownAs": "speed (m/s)",
+   "x": "t",
+   "label": "Tiempo",
+   "lines": [
+    {
+     "name": "Siguetetas",
+     "y": "V(t)"
+    }
+   ]
+  }
+ ]
+}

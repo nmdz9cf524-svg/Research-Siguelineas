@@ -1,5 +1,7 @@
 # Siguetetas ultraligero
 
+> **Descartado.** Cambiaba componentes que el equipo ya había elegido. El diseño vigente es [Siguetetas V3](../modelo_3d_siguetetas_v3/). Esto se guarda como historia.
+
 ![Anterior y ultraligero a la misma escala](salida/comparacion.png)
 
 > **Propuesta en computadora. Nada se ha construido ni medido.** Los pesos salen del CAD y de fichas; los tiempos son simulados; los márgenes son calculados. Alguien con experiencia debe revisarla antes de fabricar.

@@ -1,0 +1,46 @@
+# Registro de iteraciones
+
+El diseño original está en `../modelo_3d_siguetetas/` y no se tocó. Sus huellas SHA-256 están en `versiones/respaldo_original.sha256`. La propuesta con otros componentes (`../modelo_3d_siguetetas_ul/`) se descartó.
+
+Todo es cálculo o simulación. Nada se ha construido.
+
+## Antes del CAD: dónde poner las cosas
+
+Cada arreglo se reajustó y corrió 200 vueltas nuevas. Pesos estimados, no de CAD.
+
+| Arreglo | Normal | Día difícil | Decisión |
+|---|---|---|---|
+| Vía 190, sensores a 180 mm | 9.63 s, 200/200 | 10.67 s, 200/200 | **Elegido** |
+| Vía 130, motores espalda con espalda | 9.77 s, 200/200 | 10.93 s, 197/200 | Ahorra 2 g y es más lento |
+| Sensores a 160 mm | 9.93 s | 11.02 s, 199/200 | Más lento |
+| Sensores a 195 mm | 9.56 s, 200/200 | 10.46 s, 199/200 | Gana centésimas y pierde una vuelta |
+| Sensores a 210 mm | 9.52 s, 200/200 | 10.37 s, 198/200 | Gana centésimas y pierde dos vueltas |
+| Vía 205 | 9.67 s | 10.71 s | Sin ganancia |
+| Rueda loca al frente | 9.61 s | 10.58 s | Empate; atrás deja la nariz más corta |
+
+## Versiones
+
+| Versión | Peso en CAD¹ | Primeras vibraciones | Qué mejoró | Qué empeoró | Destino |
+|---|---|---|---|---|---|
+| v1 | 192.6 g | 32, 35, 49 Hz | Una sola placa de 1.0 mm sustituye chasis, cuna, guías, tubos y portasensor | Los brazos y la zona de motores se doblan; abrazadera con margen 0.4 | Descartada |
+| v2 | 192.2 g | 39, 90, 105 Hz | Placa de 0.8 mm con refuerzos de canto: el doble de rígida con el mismo peso | Cinco piezas más que soldar | Base de la v3 |
+| **v3** | **194.7 g**² | 38, 88, 104 Hz | Piezas impresas que pasan la prueba por capas; cobre contado; ranuras fabricables | 2.5 g más, de los que 2.1 son cobre que antes no se contaba | **Final** |
+
+¹ Sin alarma ni cables. ² Con cobre en la placa; las otras no lo cuentan.
+
+## Variantes probadas y desechadas
+
+| Variante | Resultado | Por qué no |
+|---|---|---|
+| Placa de 0.6 mm | −4.5 g, 29 Hz | 4.5 g valen unas 5 centésimas; la nariz vibraría más |
+| Placa de 1.0 mm | +4.6 g, 48 Hz | La resistencia ya sobra con 0.8 |
+| Refuerzos de brazo de 7.5 mm y más largos | +1.3 g, 39.8 Hz | Casi no cambia la primera vibración |
+| Brazos abiertos sin refuerzo en la nariz | 33 Hz | Peor que antes: la barra delantera se torcía |
+| Núcleo de PLA con tres costillas, 2.2 g | Factor 0.81, con el golpe en un solo punto | Se separan las capas junto al eje |
+| Rejilla con barras de 1.0 mm | Factor 1.4 | No aguanta un dedo de 30 N con margen de 2 |
+| Abrazadera de 0.9 mm con ventanas largas | Factor 1.6 | Se abre junto a la ventana |
+| Jaula con tiras de 2.0 mm | Factor 3.0 | Con 1.7 mm pesa 0.2 g menos y sigue arriba de 2 |
+
+## Por qué parar aquí
+
+Quitar 10 g más vale unas 0.1 s por vuelta (`sim/veloz/ultraligero/resultados/sensibilidad_v3.txt`). De los 194.7 g, 148.4 son componentes que no se tocan y 11 son ruedas. Lo que queda por quitar son décimas de gramo. En cambio, la inercia del motor, el agarre y el par, que nadie ha medido, mueven de 0.4 a 1.2 s. **Lo siguiente útil es medir, no aligerar.**

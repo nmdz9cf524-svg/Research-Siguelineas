@@ -1,0 +1,23 @@
+partdown 3
+part "ESC 35 A" {
+  bought
+  designation "E-Robots ESC 35 A BLHeli_32, 2S a 5S"
+  material "FR4" (density: 1850 kg/m3)
+  mass 7.9 g
+  color "#1b1d20"
+  // rough: medida de anuncio; medir antes de imprimir
+  param width = 27 mm in 10..45 mm "Ancho"
+  // rough: medida de anuncio; medir antes de imprimir
+  param length = 12 mm in 10..45 mm "Largo"
+  sketch plan on xy { outline = rect(width, length, corner: 0.6 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch fet_plan on xy(1.6 mm) { outline = repeat(rect(3 mm, 3 mm), at: grid(center: [3 mm, 0], count: [3, 2], step: [4 mm, 4.4 mm])) }
+  fets = extrude(fet_plan, 0.9 mm)
+  color fets.end + fets.sides "#565a60"
+  sketch pad_plan on xy(1.6 mm) { outline = repeat(rect(2 mm, 2.4 mm), at: [[12 mm, -4 mm], [12 mm, 0], [12 mm, 4 mm], [-12 mm, -3.6 mm], [-12 mm, 3.6 mm]]) }
+  pads = extrude(pad_plan, 0.2 mm)
+  color pads.end + pads.sides "#d8b45a"
+  sketch mcu_plan on xy(1.6 mm) { outline = rect(3 mm, 3 mm, center: [-6 mm, 0]) }
+  mcu = extrude(mcu_plan, 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,668 @@
+{
+ "title": "Build it",
+ "about": "Placa, ruedas hechas en casa, impresiones y armado",
+ "show": "build",
+ "format": "4.163",
+ "buy": [
+  {
+   "name": "Filamento {material}",
+   "parts": [
+    "abrazadera.part",
+    "soporte_turbina.part",
+    "jaula.part",
+    "asiento_loca.part",
+    "rueda_nucleo.part"
+   ],
+   "note": "Unos {parts.mass as mass}, más pruebas. Para: {parts}",
+   "inputs": [
+    "material = ABS or PETG"
+   ]
+  },
+  {
+   "name": "PCB de FR4 de {chasis.plate as length}, 2 caras, cobre de 35 micras",
+   "parts": [
+    "chasis.part",
+    "refuerzo.part"
+   ],
+   "note": "Panel con la placa y sus cinco refuerzos. Los archivos están en hardware/modelo_3d_siguetetas_v3/placa. Todavía no tienen pistas: no la pidas hasta dibujarlas."
+  },
+  {
+   "name": "Espuma de silicón Soma Foama 15",
+   "parts": [
+    "rueda_espuma.part"
+   ],
+   "note": "Platino, 2A:1B en volumen. Cada rueda lleva cerca de 1 g. La presentación chica alcanza para muchas."
+  },
+  {
+   "name": "Silicón Dragon Skin 10 NV",
+   "parts": [
+    "rueda_piel.part"
+   ],
+   "note": "Platino, dureza 10A, 1A:1B. Cada rueda lleva cerca de 2 g. Si no lo consigues, sirve otro silicón de platino de dureza 10 a 15 A."
+  },
+  {
+   "name": "Desmoldante para silicón",
+   "note": "Una capa muy delgada en los moldes. Luego lava las ruedas con alcohol."
+  },
+  {
+   "name": "Cinta americana de 50 mm",
+   "note": "Para el faldón."
+  },
+  {
+   "name": "Cinta de velcro delgada de 7 mm",
+   "note": "20 cm para la batería y 20 cm para la alarma.",
+   "count": 1
+  },
+  {
+   "name": "Cable de silicón 14 AWG, rojo y negro",
+   "note": "1 m de cada uno, para batería, fusible y ESC."
+  },
+  {
+   "name": "Cable 22 AWG y 28 AWG",
+   "note": "22 para motores y 5 V; 28 para señales."
+  },
+  {
+   "name": "Termofit de 2, 4 y 6 mm",
+   "note": "Uno en cada terminal soldada."
+  },
+  {
+   "name": "Cinchos de plástico de 2.5 mm",
+   "note": "Para fusibles y cables.",
+   "count": 10
+  },
+  {
+   "name": "Resistencias de 2.2 k, 10 k y 15 k",
+   "note": "4 de 2.2 k, 1 de 10 k y 1 de 15 k, para la regleta."
+  },
+  {
+   "name": "Bolsa para LiPo y cargador balanceador con modo 2S",
+   "note": "Carga a 0.4 A."
+  },
+  {
+   "name": "Lentes protectores y tapones para los oídos",
+   "note": "Un juego por persona cerca de la turbina."
+  },
+  {
+   "name": "Control infrarrojo Sony",
+   "note": "El fabricante solo asegura que funcionan los Sony. Usa sus botones 1, 2 y 3."
+  },
+  {
+   "name": "Cinta doble cara delgada",
+   "note": "Para los módulos y los fusibles."
+  },
+  {
+   "name": "Epóxico de 5 minutos",
+   "note": "Dos gotas bajo la nariz de la placa, para que la regleta no se tuerza."
+  }
+ ],
+ "tools": [
+  "Impresora 3D",
+  "Cautín y soldadura",
+  "Multímetro",
+  "Calibrador",
+  "Báscula de 0.01 g",
+  "Llave Allen de 1.5 mm",
+  "Llave de 4 mm para M2",
+  "Tijeras y navaja",
+  "Pinzas y lima",
+  "Lija 220, mascarilla para polvo y guantes de nitrilo",
+  "Ligas para cerrar los moldes",
+  "Prensas para la mesa",
+  "Fuente de 12 V con límite de corriente"
+ ],
+ "before": [
+  {
+   "title": "Mide las piezas compradas",
+   "note": "Mide turbina, motores, regleta, rueda loca, XT30, módulos, batería y alarma.\nLo que más importa: caja y eje del motor, barrenos y pines de la regleta y la rueda loca. Aquí salen de fotos.\nSi algo cambia más de 0.1 mm, corrige el modelo antes de imprimir o de pedir la placa.",
+   "do": {
+    "tool": "calipers",
+    "scrap": [
+     "40 mm",
+     "20 mm",
+     "10 mm"
+    ],
+    "on": "all"
+   }
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "chasis.part",
+    "refuerzo.part"
+   ],
+   "inputs": [
+    "method = CNC router"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Pide el panel al fabricante",
+     "note": "Espesor {chasis.plate as length}, dos caras, estaño sin plomo.\nAntes hay que medir los módulos y dibujar las pistas en siguetetas_v3.kicad_pcb.\nNunca cortes FR4 con láser: suelta humo tóxico y puede arder.\nLa corriente de la turbina va por cable grueso, no por la placa.",
+     "do": {
+      "tool": "cnc_router"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "faldon.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "mark": false,
+   "blank": [
+    "91 mm",
+    "91 mm",
+    "0.3 mm"
+   ],
+   "steps": [
+    {
+     "title": "Corta el faldón",
+     "note": "Une dos tiras y corta un cuadro de 91 mm: 53 mm se pegan y quedan unos 2 cm flexibles por lado.\nAbre el centro de 41 mm para la turbina.\nRecorta junto a los motores, los tornillos y los pines.",
+     "do": {
+      "tool": "scissors",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rueda_espuma.part"
+   ],
+   "inputs": [
+    "method = Mold"
+   ],
+   "steps": [
+    {
+     "title": "Lija y limpia el núcleo",
+     "note": "Lija el plástico con lija 220 para que el silicón agarre. Límpialo con alcohol.\nSin guantes de látex: impiden que cure el silicón de platino.",
+     "do": {
+      "tool": "glove",
+      "on": "all"
+     }
+    },
+    {
+     "title": "Vacía la espuma",
+     "note": "Usa los moldes de 18.4 mm con desmoldante y el núcleo adentro, con su base abajo.\nMezcla 2A:1B en volumen, 15 segundos. Vierte una cuarta parte del hueco: crece cuatro veces.\nPon la tapa y aprieta el molde con ligas. Espera 1 hora.\nTrabaja con ventilación.",
+     "do": "mixing_cup"
+    },
+    {
+     "title": "Desmolda la espuma",
+     "note": "Abre el molde y corta los sobrantes con navaja, lejos de los dedos.\nPesa la rueda: la espuma debe sumar cerca de {rueda_espuma.mass / 2 as mass (g):1}.",
+     "do": "unmold"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rueda_piel.part"
+   ],
+   "inputs": [
+    "method = Mold"
+   ],
+   "steps": [
+    {
+     "title": "Vacía la piel de silicón",
+     "note": "Mezcla 1A:1B en peso y unta una capa pareja en la espuma y en los moldes de 20 mm.\nCierra con ligas. El sobrante sale por la tapa. Deja curar lo que diga el bote: unas 5 horas a 23 °C.",
+     "do": "mixing_cup"
+    },
+    {
+     "title": "Desmolda y revisa la rueda",
+     "note": "Lávala con alcohol: el desmoldante quita agarre.\nDebe medir {rueda_piel.od as length} y girar sin brincar. Si brinca más de 0.2 mm, líjala girando o repítela.\nCada rueda completa debe pesar cerca de 5.5 g.",
+     "do": "unmold"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cinta_bateria.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Corta la cinta de la batería",
+     "note": "Un tramo de 20 cm. Se recorta al cerrar.",
+     "do": {
+      "tool": "scissors",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Revisa las piezas impresas",
+   "note": "Soporte de turbina: PETG macizo. Jaula: ABS macizo. Núcleos: una sola línea de pared de 0.6 mm.\nEn la vista de capas no debe quedar ninguna pared sin imprimir.\nDobla un núcleo de prueba con la mano: si se separan las capas, sube la temperatura.\nQuita filos.",
+   "show": [
+    "soporte_turbina",
+    "jaula",
+    "nucleo_der"
+   ]
+  },
+  {
+   "title": "Ajusta el regulador a 5 V",
+   "note": "Hazlo antes de conectarlo a la placa.\nAliméntalo con la fuente a 12 V y límite de 0.5 A.\nGira el tornillo hasta medir 5.0 V. Apaga y vuelve a medir.",
+   "show": [
+    "regulador"
+   ]
+  },
+  {
+   "title": "Separa los refuerzos del panel",
+   "note": "Rompe las pestañas con pinzas y lima los restos.\nUsa mascarilla y lija en mojado: el polvo de fibra de vidrio irrita.\nLos dos más largos son de los brazos: el de la izquierda es el mayor.",
+   "show": [
+    "refuerzo_der",
+    "refuerzo_izq",
+    "refuerzo_nariz",
+    "refuerzo_atras",
+    "refuerzo_centro"
+   ]
+  },
+  {
+   "title": "Suelda los cinco refuerzos",
+   "note": "Mete las pestañas en sus ranuras, con el refuerzo a 90 grados.\nSuelda las pestañas por abajo y corre estaño a los dos lados, por tramos cortos para no alabear la placa.\nSin refuerzos la placa se dobla: no armes el robot sin ellos.",
+   "moves": [
+    {
+     "add": [
+      "refuerzo_izq",
+      "refuerzo_der",
+      "refuerzo_atras",
+      "refuerzo_centro",
+      "refuerzo_nariz"
+     ],
+     "on": "chasis",
+     "from": "+z"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "refuerzo_izq",
+     "refuerzo_der",
+     "refuerzo_atras",
+     "refuerzo_centro",
+     "refuerzo_nariz"
+    ],
+    "on": "chasis"
+   }
+  },
+  {
+   "title": "Fija el giroscopio",
+   "note": "Eje X hacia los sensores, Y a la izquierda.\nVa debajo de la Black Pill: pégalo y suelda sus orillas a la placa.\nNo debe moverse al empujarlo con el dedo.",
+   "moves": [
+    {
+     "add": "giroscopio",
+     "on": "chasis",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Suelda la Black Pill y el botón",
+   "note": "Pines macho directo a la placa, sin tiras hembra. El USB queda a la izquierda.\nCorta los pines al ras por abajo.",
+   "moves": [
+    {
+     "add": [
+      "blackpill",
+      "boton"
+     ],
+     "on": "chasis",
+     "from": "+z"
+    }
+   ],
+   "solder": {
+    "parts": [
+     "blackpill",
+     "boton"
+    ],
+    "on": "chasis"
+   }
+  },
+  {
+   "title": "Monta los demás módulos",
+   "note": "Drivers, regulador ya ajustado, ESC, Bluetooth y módulo de inicio.\nApóyalos en las orillas de sus ventanas.\nEl módulo de inicio va con el receptor hacia arriba y sus costados forrados con cinta negra.\nNada metálico debe tocar otra pista.",
+   "moves": [
+    {
+     "add": [
+      "driver_izq",
+      "driver_der",
+      "regulador",
+      "esc",
+      "bluetooth",
+      "modulo_inicio"
+     ],
+     "on": "chasis",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Arma la nariz",
+   "note": "La regleta va por abajo, pegada a la placa, con los sensores hacia el piso. Sus ocho pines entran en la placa y se sueldan por arriba.\nTornillos y tuercas de nylon. Una gota de epóxico en cada triángulo de adelante.\nLa rueda loca se apoya en su asiento, con la bola hacia abajo. La bola debe girar libre.",
+   "moves": [
+    {
+     "add": "sensor",
+     "on": "chasis",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "tornillos_sensor",
+     "on": "sensor",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "tuercas_sensor",
+     "on": "chasis",
+     "from": "+z",
+     "by": "screw",
+     "up": "+z",
+     "with": "wrench"
+    },
+    {
+     "add": "asiento_loca",
+     "on": "chasis",
+     "from": "+z"
+    },
+    {
+     "add": "rueda_loca",
+     "on": "asiento_loca",
+     "from": "+z"
+    },
+    {
+     "add": "tornillos_loca",
+     "on": "rueda_loca",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "tuercas_loca",
+     "on": "chasis",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Conecta las señales",
+   "note": "Regleta: PA1 a PA4 a S0 a S3, cada una con 2.2 k a 5 V. + a 5 V y - a GND.\nOUT2 (analógica) a PA0 con divisor: 10 k en serie y 15 k a tierra. Nunca directo: da hasta 5 V. OUT1 no se usa.\nDrivers: PB6 y PB12 derecho, PB7 y PB14 izquierdo, PA8 a SLEEP, PMODE a tierra.\nCorriente: PA7 derecho, PA6 izquierdo.\nGiroscopio: PB3 reloj, PB4 SDO, PB5 SDA, PA15 CS. VCC a 5 V.\nMódulo de inicio: + a PB15, GND a GND y S a PB13.\nBotón PB10. Bluetooth PA9 y PA10. ESC PB0, todavía sin conectar.\nCuando la placa tenga pistas, solo hay que comprobar esta lista con el multímetro.",
+   "show": [
+    "blackpill",
+    "giroscopio",
+    "driver_izq",
+    "driver_der"
+   ]
+  },
+  {
+   "title": "Coloca turbina, soporte y jaula",
+   "note": "Revisa que el rotor gire libre y no quede nada suelto adentro.\nEl soporte trae la rejilla: la punta del rotor debe quedar al menos 2 mm arriba de ella.\nDos tornillos sujetan el soporte por abajo y cuatro la jaula por arriba.\nNo uses la turbina sin las dos.",
+   "moves": [
+    {
+     "add": "soporte_turbina",
+     "on": "chasis",
+     "from": "+z"
+    },
+    {
+     "add": "tornillos_soporte",
+     "on": "chasis",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "rotor",
+     "on": "soporte_turbina",
+     "from": "+z"
+    },
+    {
+     "add": "turbina",
+     "on": "rotor",
+     "from": "+z"
+    },
+    {
+     "add": "jaula",
+     "on": "soporte_turbina",
+     "from": "+z"
+    },
+    {
+     "add": "tornillos_jaula",
+     "on": "jaula",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Pega el faldón",
+   "note": "Limpia la placa con alcohol.\nPega solo el marco. Las aletas quedan sueltas.",
+   "moves": [
+    {
+     "add": "faldon",
+     "on": "chasis",
+     "from": "-z",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Mete cada motor en su abrazadera",
+   "note": "Suelda antes sus cables y fórralos.\nDesliza el motor desde afuera hasta el tope.\nAprieta el tornillo de arriba lo justo para que no se mueva: su medida es {motor.length as length} de largo.",
+   "moves": [
+    {
+     "add": "motor_der",
+     "on": "abrazadera_der",
+     "from": "+x",
+     "up": "+z"
+    },
+    {
+     "add": "motor_izq",
+     "on": "abrazadera_izq",
+     "from": "-x"
+    },
+    {
+     "add": "prisionero_der",
+     "on": "abrazadera_der",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "prisionero_izq",
+     "on": "abrazadera_izq",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Atornilla las abrazaderas a la placa",
+   "note": "Bájalas por arriba en las ranuras de la placa.\nCuatro tornillos M2 de nylon por motor, con la tuerca abajo. Aprieta parejo.\nLos dos ejes deben quedar en línea: revísalo con una regla.",
+   "moves": [
+    {
+     "add": [
+      "abrazadera_der",
+      "abrazadera_izq"
+     ],
+     "on": "chasis",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "tornillos_abrazadera_der",
+      "tornillos_abrazadera_izq"
+     ],
+     "on": "chasis",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "tuercas_abrazadera",
+     "on": "chasis",
+     "from": "-z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Pon las ruedas",
+   "note": "Deja 1.5 mm entre rueda y motor. El eje entra a presión ligera, unos 6.8 mm.\nSi queda flojo, una gota de epóxico en el barreno. Que no entre al motor.\nJala cada rueda con fuerza: no debe salirse, resbalar ni rozar.",
+   "moves": [
+    {
+     "add": [
+      "nucleo_der",
+      "espuma_der",
+      "piel_der"
+     ],
+     "on": "motor_der",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "nucleo_izq",
+      "espuma_izq",
+      "piel_izq"
+     ],
+     "on": "motor_izq",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Cablea la corriente",
+   "note": "Batería (+), fusible de 20 A, ESC. En ese orden.\nDespués del fusible de 20 A sale el ramal: fusible de 5 A, y de ahí drivers y regulador.\nLa mitad del XT30 que va al fusible es la que entra en la batería, normalmente la macho.\nEse conector es ahora el corte de corriente: deja unos 4 cm de cable libre y ponle una pestaña de cinta roja a cada mitad para jalarlo.\nAmarra fusibles y cables con cinchos, lejos de las llantas.",
+   "moves": [
+    {
+     "add": [
+      "fusible",
+      "fusible_5a"
+     ],
+     "on": "chasis",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "xt30",
+     "on": "fusible",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Conecta la turbina al ESC",
+   "note": "Suelda sus tres cables y cubre cada uno con termofit.\nSácalos por una ventana de la jaula y amárralos: que no toquen el motor ni entren al rotor.\nEl aire debe salir hacia arriba. Se revisa en la primera prueba; si gira al revés, cambia dos cables entre sí, sin batería.",
+   "show": [
+    "turbina",
+    "esc"
+   ]
+  },
+  {
+   "title": "Revisa con multímetro, sin batería",
+   "note": "Con el XT30 desconectado, entre positivo y negro no debe haber corto.\nEntre la mitad del XT30 y el ESC debe pasar corriente solo con el fusible puesto.\nRevisa que rojo y negro no estén cambiados en ESC, drivers y regulador.",
+   "show": [
+    "xt30",
+    "fusible",
+    "esc"
+   ]
+  },
+  {
+   "title": "Pon la batería",
+   "note": "Una sola batería: LiPo 2S (7.4 V) de 400 mAh, 65C, 21 g. No la conectes todavía.\nAntes de cada uso mídela: de 7.6 a 8.4 V, y cada celda casi igual. El robot no la mide.\nNunca pongas una 3S: la turbina de 14,000 KV giraría a unas 176,000 rpm.\nNo la uses si está golpeada o inflada.\nVa sobre la placa, entre los motores, apretada con su cinta por las dos ranuras.\nRevisa que ninguna punta soldada la toque por abajo.",
+   "moves": [
+    {
+     "add": "bateria",
+     "on": "chasis",
+     "from": "+z"
+    },
+    {
+     "add": "cinta_bateria",
+     "on": "bateria",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Pon la alarma",
+   "note": "Va sobre la batería y el XT30, con velcro. Pesa 9 g. Se conecta al balanceador.\nPonla en 3.5 V por celda y úsala en todas las pruebas.\nPara correr sin ella, quítala, mide la batería después de cada carrera y deja el conector del balanceador cubierto con Kapton.\nPégalo a la batería, lejos de las llantas: que ningún contacto quede al aire.",
+   "moves": [
+    {
+     "add": "alarma",
+     "on": "xt30",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Carga el programa de este robot",
+   "note": "Usa solo robot_siguetetas_v3: trae las medidas y ajustes de este diseño.\nMarca el robot y su Black Pill con ese nombre. No uses el de otro robot: cambian el peso, las medidas y la batería.\nUSB solo con el XT30 desconectado: nunca los dos a la vez.\nPrimero carga prueba.ino. Sube la turbina solo hasta 30 %.",
+   "show": [
+    "blackpill"
+   ]
+  },
+  {
+   "title": "Fija el robot a la base de banco",
+   "note": "Batería desconectada. Imprime base_banco.stl y apriétala a la mesa con prensas.\nApoya el marco del faldón en la base y amarra los dos brazos a sus postes con cinchos.\nLas ruedas quedan al aire y la rejilla no toca nada.\nAlguien con experiencia debe revisar el cableado antes de conectar la batería por primera vez.",
+   "show": [
+    "chasis",
+    "soporte_turbina"
+   ]
+  },
+  {
+   "title": "Primer encendido, sobre la base",
+   "note": "Desconecta el cable de señal del ESC, en PB0.\nConecta la batería con el XT30. Si algo huele o se calienta, desconéctala.\nMide 5 V en el regulador y 3.3 V en la Black Pill.\nDesde el celular, d prueba el motor derecho e i el izquierdo. Los dos deben girar hacia adelante.\nAl terminar, desconecta el XT30.",
+   "show": [
+    "xt30",
+    "blackpill",
+    "esc"
+   ]
+  },
+  {
+   "title": "Graba y prueba el control",
+   "note": "Usa un control Sony. De fábrica ya trae grabados los botones 1 (desbloquear), 2 (iniciar) y 3 (detener).\nGraba tus propios botones: con los de fábrica, el control de otro equipo puede arrancar tu robot.\nPara grabarlos: 1 segundo el botón blanco, y luego los tres botones, con 1 o 2 segundos entre cada uno.\nCon prueba.ino y el ESC sin señal, la letra m debe decir 1 después de iniciar y 0 después de detener. La letra n lo reinicia.\nSuelta el cable S: debe decir 0.\nPrueba detener desde varios lados y con la luz del lugar. El sol y los focos halógenos lo pueden cegar.\nAl terminar, desconecta el XT30.",
+   "show": [
+    "modulo_inicio",
+    "blackpill"
+   ]
+  },
+  {
+   "title": "Prepara el celular",
+   "note": "El programa de carrera no arranca sin el celular: debe recibir la letra k cada 0.2 s por Bluetooth.\nEn una app de terminal Bluetooth, programa un botón que la repita. Si deja de llegar, el robot se detiene.\nNo pongas PARO_REMOTO en false para saltarte este paso: es el segundo paro, por si la luz ciega al control.",
+   "show": [
+    "bluetooth"
+   ]
+  },
+  {
+   "title": "Prueba la turbina, máximo 30 %",
+   "note": "Lentes y tapones para todos. Nadie a la altura del rotor.\nCon la batería desconectada, conecta la señal del ESC.\nLa letra t sube 10 % cada segundo, hasta el tope de 30. Cualquier otra letra la apaga.\nMide la corriente. No pases de 30 % hasta conocerla y ver que cables y ESC no se calientan.\nAl terminar, espera a que pare el rotor y desconecta el XT30.",
+   "show": [
+    "turbina",
+    "jaula",
+    "soporte_turbina"
+   ]
+  },
+  {
+   "title": "Antes de tocar el robot",
+   "note": "Detén con el control, espera a que el rotor pare por completo y desconecta el XT30. Siempre.\nEl infrarrojo no corta la corriente: con la batería conectada, la turbina puede arrancar.\nNunca la dejes conectada sin usar: la regleta sola la vacía. El programa olvida lo gastado al desconectar.\nNo cargues una batería con menos de 6.0 V, con una celda bajo 3.0 V, inflada o golpeada. Déjala enfriar antes.\nDespués de un golpe o caída, revisa batería, jaula y rejilla. Si hay una grieta, no la uses.\nCárgala en modo 2S a 0.4 A, en su bolsa y con alguien vigilando.\nAlguien con experiencia debe revisar el robot antes de la primera carrera.",
+   "show": [
+    "xt30",
+    "rotor",
+    "bateria"
+   ]
+  }
+ ],
+ "flexible": [
+  "faldon",
+  "cinta_bateria",
+  "bateria",
+  "rueda_loca",
+  "sensor"
+ ]
+}

@@ -2,15 +2,22 @@
 Uso: resistencia.py robot.step caso ...   casos: nariz bola rueda atras carga jaula dedo nucleo eje modos
 Ejes del CAD: x a la derecha, y hacia atrás (la nariz está en y negativa), z arriba. mm, N, MPa.
 Lineal, estático y con cuerpos unidos solo donde hay tornillo o apoyo. En los golpes el robot está suelto: su inercia equilibra la fuerza.
-SUPUESTO (no medido): FR4 20 GPa y 200 MPa admisibles; PETG impreso 1.9 GPa y 40 MPa; ABS 2.0 GPa y 30 MPa; PLA 2.6 GPa y 45 MPa."""
+SUPUESTO (no medido): FR4 20 GPa y 345 MPa (mínimo a flexión de la norma IPC-4101); PETG impreso 1.9 GPa y 40 MPa; ABS 2.0 GPa y 30 MPa; PLA 2.6 GPa y 45 MPa."""
 import json, os, re, subprocess, sys, tempfile
 import numpy as np, cadquery as cq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from leer_step import leer
 E_ = dict(ABS=2000., PETG=1900., PLA=2600., acero=200000., FR4=20000.)
-S_ = dict(ABS=30., PETG=40., PLA=45., acero=1e9, FR4=200.)
+S_ = dict(ABS=30., PETG=40., PLA=45., acero=1e9, FR4=345.)
 def B(x0, x1, y0, y1, z0, z1): return cq.Workplane('XY').box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
 def C(x, y, z0, z1, d): return cq.Workplane('XY').circle(d / 2).extrude(z1 - z0).translate((x, y, z0))
+def guarda(nombre, X, el, U, SS):
+    """malla y resultado para dibujarlos (vista.py)"""
+    if not os.environ.get('VISTA'): return
+    ids = sorted({int(v) for q in el.values() for _, c in q for v in c[:4]}); k = {n: i for i, n in enumerate(ids)}
+    vm = np.array([np.sqrt(.5 * ((a[0] - a[1])**2 + (a[1] - a[2])**2 + (a[2] - a[0])**2) + 3 * (a[3]**2 + a[4]**2 + a[5]**2)) if (a := SS.get(n)) else 0. for n in ids])
+    np.savez_compressed(os.environ['VISTA'] + '_' + nombre, X=np.array([X[n] for n in ids]), U=np.array([U[n] for n in ids]), vm=vm, **{'t_' + n: np.array([[k[int(v)] for v in c[:4]] for _, c in q]) for n, q in el.items()})
+
 def correr(cuerpos, fijos, cargas, h, nombre, modos=0, libre=None):
     """libre: [(caja, gramos)] masas añadidas; el robot no se sujeta de nada y su inercia equilibra el golpe. cuerpos: [(nombre, sólido, material, densidad g/cm3)], fijos/cargas: cajas (x0,x1,y0,y1,z0,z1[,cuerpo]); carga=(caja, (Fx,Fy,Fz))"""
     import gmsh
@@ -81,6 +88,7 @@ def correr(cuerpos, fijos, cargas, h, nombre, modos=0, libre=None):
             elif l.startswith(' -1') and ac is not None: ac[int(l[3:13])] = [float(l[13 + 12 * i:25 + 12 * i]) for i in range(3)]
         pt = dict(nariz=(0, -185, 6), rueda_der=(115, 0, 10), rueda_izq=(-115, 0, 10), atras=(0, 14, 6), centro=(0, -12, 6), turbina=(0, -54, 15), esquina=(-60, -45, 6), sensor=(69, -151, 5))
         for i, ac in enumerate(fo[6:]):
+            if i < 3: guarda(f'modo{i + 1}', X, el, ac, {})
             m = max(np.linalg.norm(v) for v in ac.values()); print(f'   modo {i + 1}:', {k: (np.array(ac[min(ac, key=lambda n: np.linalg.norm(X[n] - q))]) / m).round(2).tolist() for k, q in pt.items()})
         t = open(f'{d}/a.dat').read(); v = re.findall(r'^\s+\d+\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s*$', t, re.M); return [float(a[2]) for a in v[:modos + 6]]
     assert os.path.exists(f'{d}/a.frd') and 'DISP' in open(f'{d}/a.frd').read(), r.stdout[-1500:]
@@ -89,7 +97,7 @@ def correr(cuerpos, fijos, cargas, h, nombre, modos=0, libre=None):
         if l.startswith(' -4'): modo = l.split()[1]
         elif l.startswith(' -1') and modo in ('DISP', 'STRESS'):
             n = int(l[3:13]); v = [float(l[13 + 12 * i:25 + 12 * i]) for i in range((len(l.rstrip()) - 13) // 12)]; (U if modo == 'DISP' else SS)[n] = v
-    res = {}
+    guarda(os.environ.get('CASO', nombre.split()[-1]), X, el, U, SS); res = {}
     cer = set()
     for b, _ in cargas: cer |= set(caja(b))
     cer |= set(fx)
@@ -123,27 +131,31 @@ class Robot:
         return [k.Center() for m, k in s.todo if m.startswith('Tornillo M2') and zona(k.Center())]
     def marco(s):
         """placa + motores como bloques + abrazaderas + soporte + rueda loca + regleta"""
-        c = [('chasis', s.chasis, 'FR4', 1.85)]; z1 = s.z1
+        c = [('chasis', s.chasis, 'FR4', 2.16)]; z1 = s.z1
         for m, k in s.todo:
             if m == 'Refuerzo de PCB': c.append((f'refuerzo{len(c)}', k, 'FR4', 1.85))      # soldado: unido por el canto
         for l, q in (('der', 1), ('izq', -1)):
             a = cq.Workplane(obj=s.uno('Abrazadera de motor', q)); t = [k for k in s.tornillos(lambda p: p.x * q > 33 and abs(p.y) > 9 and abs(p.y) < 16)]; bb = s.uno('Abrazadera de motor', q).BoundingBox()
             hueco = B(bb.xmin - 1, bb.xmax + 1, bb.ymin - 1, bb.ymax + 1, z1, z1 + .05)
-            for k in t: hueco = hueco.cut(C(k.x, k.y, z1 - 1, z1 + 1, float(os.environ.get('APOYO', 5))))
+            for k in t: hueco = hueco.cut(C(k.x, k.y, z1 - 1, z1 + 1, 6))
+            hueco = hueco.cut(B(*sorted((q * 30, q * 42)), -20, 20, z1 - 1, z1 + 1))      # la barra de adentro empuja contra la placa; la de afuera solo cuelga de sus tornillos
             c.append(('abraz_' + l, sol(a.cut(hueco)), 'PETG', 1.27))
             p = [k for k in s.tornillos(lambda p: p.x * q > 33 and abs(p.y) < 3)][0]
             m = B(32.1, 72.5, -7.5, 7.5, 2.5, 17.5)
             for x0, x1 in ((34, 38), (62, 68)): m = m.union(B(x0, x1, -4, 4, 2.35, 2.6)).union(B(x0, x1, -7.65, 7.65, 8, 12))
             m = m.union(C(abs(p.x), 0, 17.4, 19.5, 2)).union(B(72.4, 115, -4, 4, 6, 14))
-            g = 28 + sum(k.Volume() * r / 1000 for n, k in s.todo if k.Center().x * q > 73 for r in [{'Núcleo de rueda': 1.24, 'Espuma de rueda': .24, 'Piel de silicón': 1.07}.get(n, 0)])
+            g = 28 + sum(k.Volume() * r / 1000 for n, k in s.todo if k.Center().x * q > 73 for r in [{'Núcleo de rueda': 1.27, 'Espuma de rueda': .24, 'Piel de silicón': 1.07}.get(n, 0)])
             if q < 0: m = m.mirror('YZ')
             m = m.cut(a.cut(hueco)); c.append(('motor_' + l, sol(m), 'acero', g * 1000 / sol(m).Volume()))
         c.append(('soporte', s.uno('Soporte de turbina'), 'PETG', 1.27))
         for m, k in s.todo:
-            if m == 'Separador de rueda loca': c.append((f'sep{len(c)}', k, 'PETG', 1.27))
+            if m == 'Asiento de la rueda loca': c.append(('asiento_loca', k, 'PETG', 1.27))
         b = s.uno('Rueda loca de bola'); c.append(('bola', b, 'acero', 5000 / b.Volume()))
-        g = cq.Workplane(obj=s.uno('Regleta JSumo XLINE 16 V2')); h = B(-99, 99, s.ny - 9, s.ny + 15.6, s.z0 - .05, s.z0)
+        g = cq.Workplane(obj=s.uno('Regleta JSumo XLINE 16 V2')); h = B(-99, 99, s.ny - 9, s.ny + 29, s.z0 - .05, s.z0)
         for k in s.tornillos(lambda p: p.y < s.ny + 20): h = h.cut(C(k.x, k.y, 0, 9, 5))
+        # la regleta va atornillada, con sus ocho pines soldados y con dos gotas de adhesivo bajo los triángulos de la nariz
+        h = h.cut(B(-9.6, 9.6, s.ny + 22.6, s.ny + 24.2, 0, 9))
+        for q in (1, -1): h = h.cut(C(q * 12.5, s.ny + 6.8, 0, 9, 4))
         g = g.cut(h); gg = max(g.val().Solids(), key=lambda k: k.Volume()); c.append(('regleta', gg, 'FR4', 8000 / gg.Volume()))
         z = (s.z0 - .01, s.z1 + .01, 'chasis'); lib = []
         def masa(n, g, lado=0, m=1.5):
@@ -158,6 +170,7 @@ class Robot:
 if __name__ == '__main__':
     r = Robot(sys.argv[1]); H = float(os.environ.get('H', 2.2)); sal = {}
     for caso in sys.argv[2:]:
+        os.environ['CASO'] = caso
         if caso in ('nariz', 'bola', 'rueda', 'atras', 'carga', 'modos'):
             c, lib = r.marco(); cb = r.centro('Rueda loca de bola')
             rue = [(q * 115 - .1 - (40 if q > 0 else 0), q * 115 + .1 + (40 if q < 0 else 0), -5, 5, 5, 15, n) for q, n in ((1, 'motor_der'), (-1, 'motor_izq'))]; bola = (-9, 9, cb.y - 9, cb.y + 9, -1, 2, 'bola')

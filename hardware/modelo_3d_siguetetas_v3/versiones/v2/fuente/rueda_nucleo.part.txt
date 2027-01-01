@@ -1,0 +1,25 @@
+partdown 3
+part "Núcleo de rueda" {
+  material "PLA"
+  color "#f2f0ea"
+  made by print(walls: 1, infill: 100)
+  or made by print(walls: 1, infill: 100), material "PETG"
+  // why: el usuario fabrica sus propias ruedas
+  param od = 14 mm in 13..17 mm "Diámetro del núcleo"
+  param wall = 0.6 mm in 0.4..1.2 mm "Pared"
+  param length = 41 mm in 30..42 mm "Largo"
+  // rough: eje de 3 mm según la tienda; medir el eje y ajustar para que entre a presión ligera
+  param bore = 3 mm in 2.9..3.1 mm "Barreno del eje"
+  sketch drum_plan on xy { outline = circle(d: od) - circle(d: od - 2 * wall) }
+  drum = extrude(drum_plan, length)
+  // Tres costillas de lado a lado: la pared no se aplasta
+  sketch rib_plan on xy { outline = spin(rect(od / 2 - 0.2 mm, 0.6 mm, center: [od / 4, 0]), count: 3) }
+  ribs = extrude(rib_plan, length)
+  sketch disc_plan on xy { outline = circle(d: od) }
+  disc = extrude(disc_plan, 0.8 mm)
+  sketch bush_plan on xy { outline = circle(d: 6.6 mm) }
+  bush = extrude(bush_plan, 8 mm)
+  shaft_hole = hole(disc.bottom, at: [0, 0], d: bore, depth: 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

@@ -1,6 +1,6 @@
 # Modelo 3D del Siguetetas
 
-> Hay una propuesta ultraligera, sin aprobar todavía: [`modelo_3d_siguetetas_ul`](../modelo_3d_siguetetas_ul/).
+> Este es el **diseño original**, guardado como respaldo. El vigente es [Siguetetas V3](../modelo_3d_siguetetas_v3/): mismos componentes, con la PCB como chasis.
 
 ![Siguetetas](siguetetas.png)
 

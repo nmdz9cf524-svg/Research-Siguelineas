@@ -1,0 +1,2 @@
+anterior: 10.54 s; el eje recorre 12.36 m; media 1.17 m/s; en tramos casi rectos 1.32 (máx 1.71); en curvas 1.07; aceleración lateral p95 9.0 m/s2
+siguetetas_v3: 9.52 s; el eje recorre 12.47 m; media 1.31 m/s; en tramos casi rectos 1.46 (máx 1.80); en curvas 1.21; aceleración lateral p95 10.0 m/s2

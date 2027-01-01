@@ -5,7 +5,7 @@ from modelo import MOTORES, V_CENTRAL, R_BAT, EMPUJE84, G
 AQ = os.path.dirname(os.path.abspath(__file__)); th = math.tanh; DT = 2e-4
 class Coche:
     def __init__(s, d, mu=.9):
-        s.d, s.m, s.mu = d, MOTORES[d['motor']], mu; s.F0 = EMPUJE84 * (V_CENTRAL / 8.4)**2; s.u = s.v = s.w = s.ol = s.or_ = s.ax = s.ib = 0.; s.x = s.y = s.th = 0.; s.a_lat = 0
+        s.d, s.m, s.mu = d, MOTORES[d['motor']] | ({'J': d['J']} if 'J' in d else {}), mu; s.F0 = EMPUJE84 * (V_CENTRAL / 8.4)**2; s.u = s.v = s.w = s.ol = s.or_ = s.ax = s.ib = 0.; s.x = s.y = s.th = 0.; s.a_lat = 0
     def paso(s, vl, vr):
         d, m = s.d, s.m; M, com, L, R = d['masa'], d['com'], d['loca'], .01; NF = .15 * s.F0; F = s.F0 - NF; u, v, w = s.u, s.v, s.w
         nc = max(0, M * G * com / L + F * d['com_turbina'] / L - M * s.ax * d['altura'] / L); n = .5 * (M * G + F - nc); dn = M * u * w * d['altura'] / d['via']; nl, nr = max(0, n - dn), max(0, n + dn)
@@ -65,4 +65,4 @@ if __name__ == '__main__':
     for n in sys.argv[1:]:
         d = json.load(open(f'{AQ}/disenos/{n}.json')); a = acelera(d); f = {v: frena(d, v) for v in (1.5, 2.)}; cu = {R: curva(d, R) for R in (.15, .2, .4)}; rs = resbala(d)
         T[n] = dict(**a, **{f'freno_{k}_m': v[0] for k, v in f.items()}, **{f'curva_{int(R * 100)}cm': v for R, v in cu.items()}, giro_ms=giro(d), resbala_v=rs[0], resbala_mm=rs[1], resbala_final_mm=rs[2]); T[n] = {k: round(v, 3) if v is not None else None for k, v in T[n].items()}; print(n, T[n], flush=True)
-    json.dump(T, open(f'{AQ}/resultados/maniobras.json', 'w'), indent=1)
+    json.dump(T, open(f"{AQ}/resultados/{os.environ.get('SALIDA', 'maniobras')}.json", 'w'), indent=1)

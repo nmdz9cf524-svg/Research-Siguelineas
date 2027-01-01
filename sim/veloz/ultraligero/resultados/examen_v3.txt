@@ -1,0 +1,8 @@
+inicio/siguetetas_v3.json siguetetas_v3          normal 500/500 media 9.60 mejor 9.01 vmax 1.77 nariz_ms 0 A 0.55
+inicio/siguetetas_v3.json siguetetas_v3          malo   500/500 media 10.68 mejor 9.33 vmax 1.65 nariz_ms 0 A 0.51
+resultados/exploracion/siguetetas_v3_s6.json siguetetas_v3          normal 500/500 media 9.63 mejor 9.04 vmax 1.76 nariz_ms 0 A 0.55
+resultados/exploracion/siguetetas_v3_s6.json siguetetas_v3          malo   500/500 media 10.65 mejor 9.37 vmax 1.63 nariz_ms 0 A 0.51
+resultados/anterior_final.json anterior               normal 493/500 media 10.58 mejor 9.95 vmax 1.67 nariz_ms 0 A 0.60
+resultados/anterior_final.json anterior               malo   489/500 media 11.41 mejor 10.22 vmax 1.52 nariz_ms 0 A 0.55
+resultados/exploracion/siguetetas_v3_s5.json siguetetas_v3          normal 500/500 media 9.61 mejor 9.01 vmax 1.77 nariz_ms 0 A 0.55
+resultados/exploracion/siguetetas_v3_s5.json siguetetas_v3          malo   499/500 media 10.68 mejor 9.33 vmax 1.65 nariz_ms 0 A 0.51

@@ -1,0 +1,11 @@
+partdown 3
+part "Piel de silicón" {
+  material "Silicone Dragon Skin 10 NV" (density: 1070 kg/m3)
+  color "#2b2c2e"
+  made by mold
+  param od = 20 mm in 18..24 mm "Diámetro de la rueda"
+  param id = 18.4 mm in 17..19.2 mm "Diámetro por dentro"
+  sketch plan on xy(1 mm) { outline = circle(d: od) - circle(d: id) }
+  skin = extrude(plan, 40 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

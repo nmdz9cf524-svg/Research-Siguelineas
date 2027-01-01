@@ -1,0 +1,17 @@
+partdown 3
+part "Rotor de la turbina" {
+  bought
+  designation ""
+  material "PA12"
+  mass 2.8 g
+  color "#e8622c"
+  // rough: la ficha solo da 50 mm de largo total; medir cuánto sale la punta
+  param nose = 5 mm in 1..6 mm "Punta fuera del labio"
+  // Cono y seis aspas torcidas
+  sketch hub_plan on xz { outline = path([0, -nose], line([2 mm, -nose]), arc([8 mm, 3 mm], radius: 9 mm, way: ccw), line([8 mm, 13 mm]), line([0, 13 mm])) }
+  hub = revolve(hub_plan, axis: y)
+  sketch blade_b on yz(7 mm) { outline = move(turn(rect(7.4 mm, 1 mm), 38 deg), by: [0, 8 mm]) }
+  blade = extrude(blade_b, 7.8 mm)
+  blades = spin(blade, count: 6, about: z)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

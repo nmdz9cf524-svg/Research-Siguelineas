@@ -1,0 +1,13 @@
+   masa del modelo 196.6 g, centro x = -0.9 mm; aceleración 12 g
+golpe de 20 N en una rueda (y 10 N hacia arriba): 207546 nodos; desplazamiento máx 11.629 mm
+   chasis           von Mises máx  134.1 MPa (99.9 %:  85.1)  margen 2.57 (4.05)  en [32.2, -8.6, 6.0]
+   refuerzo1        von Mises máx   32.3 MPa (99.9 %:  27.9)  margen 10.67 (12.39)  en [28.9, -60.9, 6.6]
+   refuerzo2        von Mises máx   23.5 MPa (99.9 %:  20.6)  margen 14.68 (16.73)  en [-19.3, -158.5, 6.6]
+   refuerzo3        von Mises máx   31.9 MPa (99.9 %:  29.1)  margen 10.81 (11.85)  en [16.0, -166.5, 6.6]
+   refuerzo4        von Mises máx  101.0 MPa (99.9 %:  88.4)  margen 3.42 (3.90)  en [50.0, 15.2, 7.0]
+   refuerzo5        von Mises máx  137.3 MPa (99.9 %: 100.6)  margen 2.51 (3.43)  en [29.0, -11.9, 6.6]
+   abraz_der        von Mises máx   60.9 MPa (99.9 %:  45.1)  margen 0.66 (0.89)  en [41.0, 8.7, 6.6]; 112/16317 nodos con margen < 2, por cubos de 6 mm: {(np.int64(36), np.int64(12), np.int64(6)): 41, (np.int64(36), np.int64(6), np.int64(6)): 32, (np.int64(42), np.int64(6), np.int64(6)): 17, (np.int64(36), np.int64(-18), np.int64(6)): 6, (np.int64(60), np.int64(12), np.int64(6)): 5, (np.int64(36), np.int64(-12), np.int64(6)): 5, (np.int64(60), np.int64(6), np.int64(6)): 4}
+   abraz_izq        von Mises máx   32.6 MPa (99.9 %:  22.5)  margen 1.23 (1.77)  en [-42.0, -8.7, 6.6]; 27/16298 nodos con margen < 2, por cubos de 6 mm: {(np.int64(-42), np.int64(6), np.int64(6)): 11, (np.int64(-42), np.int64(12), np.int64(6)): 10, (np.int64(-36), np.int64(6), np.int64(6)): 3, (np.int64(-36), np.int64(12), np.int64(6)): 1, (np.int64(-66), np.int64(12), np.int64(6)): 1, (np.int64(-42), np.int64(-12), np.int64(6)): 1}
+   soporte          von Mises máx   13.4 MPa (99.9 %:   8.4)  margen 2.99 (4.75)  en [-2.1, -12.7, 6.6]
+   asiento_loca     von Mises máx   13.0 MPa (99.9 %:  12.7)  margen 3.07 (3.16)  en [2.0, -145.7, 6.6]
+   regleta          von Mises máx   29.6 MPa (99.9 %:  15.9)  margen 11.66 (21.65)  en [3.4, -145.8, 6.0]

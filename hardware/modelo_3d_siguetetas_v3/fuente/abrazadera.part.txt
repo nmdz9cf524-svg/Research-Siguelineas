@@ -1,0 +1,48 @@
+partdown 3
+part "Abrazadera de motor" {
+  material "PETG"
+  color "#ff5a1f"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param wall = 1 mm in 0.8..1.6 mm "Pared"
+  // rough: medida de la tienda más 0.3 mm de holgura; medir el motor antes de imprimir
+  param box = 15.3 mm in 15..15.8 mm "Hueco para el motor"
+  param seat_z = 7 mm in 6..9 mm "Altura de la cara de arriba de la placa"
+  let a = box / 2
+  let b = a + wall
+  let c = 2.3 mm
+  let d = c + wall * 0.41
+  let ring = formula(h, k, is: polygon([[h, 10 mm + h - k], [h - k, 10 mm + h], [k - h, 10 mm + h], [-h, 10 mm + h - k], [-h, 10 mm - h + k], [k - h, 10 mm - h], [h - k, 10 mm - h], [h, 10 mm - h + k]]))
+  // Funda: el motor entra por fuera y la placa queda a los lados
+  sketch shell_plan on yz(33 mm) { outline = ring(b, d) }
+  sleeve = extrude(shell_plan, 37 mm)
+  // Pestaña corrida y cuatro orejas que se atornillan a la placa
+  sketch ear_plan on xy(seat_z) { outline = rect(33 mm, 23 mm, center: [52.5 mm, 0]) + repeat(slot(from: [0, -12 mm], to: [0, 12 mm], width: 6 mm), at: [[39 mm, 0], [66 mm, 0]]) }
+  ears = extrude(ear_plan, 1.4 mm)
+  sketch bar_plan on xy(seat_z) { outline = repeat(slot(from: [0, -12 mm], to: [0, 12 mm], width: 6 mm), at: [[39 mm, 0], [66 mm, 0]]) }
+  bars = extrude(bar_plan, 2.4 mm)
+  // Tornillo que aprieta la caja de engranes
+  sketch boss_plan on xy(10 mm + a + 0.2 mm) { outline = circle(d: 5 mm, center: [65 mm, 0]) }
+  boss = extrude(boss_plan, wall + 1.8 mm)
+  sketch bore_plan on yz(20 mm) { outline = ring(a, c) }
+  bore = cut(bore_plan, depth: 60 mm, from: -60 mm)
+  // Topes: el motor no se mete hacia la batería
+  sketch stop_plan on yz(33 mm) { outline = repeat(rect(6 mm, 2 mm), at: [[0, 10 mm + a - 0.4 mm], [0, 10 mm - a + 0.4 mm]]) }
+  stops = extrude(stop_plan, 1 mm, from: -1.9 mm)
+  sketch link_plan on yz(31.1 mm) { outline = repeat(rect(6 mm, wall), at: [[0, 10 mm + a + wall / 2], [0, 10 mm - a - wall / 2]]) }
+  links = extrude(link_plan, 3 mm)
+  // Ventanas arriba, abajo y a los lados
+  sketch top_plan on xy(40 mm) { outline = rect(18 mm, 11.4 mm, center: [49.5 mm, 0], corner: 2.5 mm) }
+  top_windows = cut(top_plan, depth: 60 mm)
+  sketch side_plan on xz(40 mm) { outline = rect(15 mm, 4.4 mm, center: [50 mm, 13.6 mm], corner: 1.5 mm) }
+  side_windows = cut(side_plan, depth: 80 mm)
+  // Cartabón a lo largo de la funda, donde más trabaja
+  sketch gusset_plan on yz(36.3 mm) { outline = polygon([[a + 0.3 mm, seat_z], [a + 2.4 mm, seat_z], [a + 2.4 mm, seat_z + 1.8 mm], [a + 0.3 mm, seat_z + 4.6 mm]]) + polygon([[-a - 0.3 mm, seat_z], [-a - 0.3 mm, seat_z + 4.6 mm], [-a - 2.4 mm, seat_z + 1.8 mm], [-a - 2.4 mm, seat_z]]) }
+  gussets = extrude(gusset_plan, 6 mm)
+  ear_holes = hole(bars.top, at: [[39 mm, -12 mm], [39 mm, 12 mm], [66 mm, -12 mm], [66 mm, 12 mm]], d: 2.2 mm)
+  screw_hole = hole(boss.end, at: [65 mm, 0], d: 1.7 mm, depth: 4 mm)
+  frame seat = place(origin: [0, 0, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame ear_tops = axis(ear_holes, at: bars.top)
+  frame screw_top = axis(screw_hole, at: boss.end)
+  frame print_bed = place(origin: [70 mm, 0, 10 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

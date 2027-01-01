@@ -1,0 +1,41 @@
+partdown 3
+part "Jaula de la turbina" {
+  material "ABS"
+  color "#f3eee0"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  // why: banda maciza a la altura de las aspas y aberturas de menos de 6 mm en todo lo demás
+  param strip = 2 mm in 1.8..3 mm "Ancho de cada tira"
+  param high = 44.2 mm in 43..50 mm "Altura de la rejilla de arriba"
+  let r_out = 18.95 mm
+  let r_in = 17.8 mm
+  let band = 11.6 mm
+  sketch half on xz { outline = polygon([[19.15 mm, 0], [20.4 mm, 0], [20.4 mm, 1.2 mm], [r_out, 6 mm], [r_out, high], [r_in, high], [r_in, 5.8 mm]]) }
+  wall = revolve(half, axis: y)
+  let pitch = 2 * pi * r_out / 12
+  let d = pitch / 2 - strip / sqrt(2)
+  // Malla en rombo: dos familias de tiras a 45 grados
+  sketch mesh_plan on xz {
+    one = polygon([[d, 0], [0, d], [-d, 0], [0, -d]])
+    rows = repeat(one, at: grid(center: [0, band + high / 2 - band / 2], count: [12, 4], step: [pitch, pitch])) + repeat(one, at: grid(center: [pitch / 2, band + high / 2 - band / 2], count: [12, 3], step: [pitch, pitch]))
+    outline = rows & rect(400 mm, high - band - 1 mm, center: [0, (high + band) / 2])
+  }
+  mesh = cut(mesh_plan, depth: 1.6 mm, wrap: wall.near([r_out, 0, 9 mm]))
+  sketch top_plan on xy(high) {
+    rim = circle(r: r_out) - circle(r: r_out - 1.6 mm)
+    hoops = (circle(r: 6 mm) - circle(r: 4.9 mm)) + (circle(r: 11.9 mm) - circle(r: 10.8 mm))
+    bars = spin(rect(13 mm, 1.2 mm, center: [11.6 mm, 0]), count: 8)
+    outline = rim + hoops + bars
+  }
+  grille = extrude(top_plan, 2 mm)
+  let bolts = [[15.6 mm, 15.6 mm], [-15.6 mm, 15.6 mm], [15.6 mm, -15.6 mm], [-15.6 mm, -15.6 mm]]
+  sketch lug_plan on xy { outline = repeat(circle(d: 5.2 mm), at: bolts) - circle(r: 18.9 mm) }
+  lugs = extrude(lug_plan, 1.8 mm)
+  sketch head_plan on xy(9 mm) { outline = repeat(circle(d: 4.4 mm), at: bolts) }
+  head_room = cut(head_plan, depth: 7.2 mm)
+  lug_holes = hole(lugs.end, at: bolts, d: 2.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_tops = axis(lug_holes, at: lugs.end)
+  frame print_bed = place(origin: [0, 0, high + 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

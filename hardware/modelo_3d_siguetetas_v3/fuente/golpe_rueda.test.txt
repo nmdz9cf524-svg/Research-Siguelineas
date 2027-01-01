@@ -1,0 +1,44 @@
+{
+ "title": "Golpe en la rueda",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "2 mm",
+ "body": "nucleo_der",
+ "inputs": [
+  "abs(nucleo_der.bore - 3 mm) < 0.15 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dhmd39q2166136261;axis=z;parts=2exv5,2,1 2l25h,1,0 2wg8e,1,0 64mjz,1,0 6g44a,1,0 6niq5,1,0 7bpvw,5,0 9pd1v,12,0 a9j36,1,0 b14xs,1,0 b5uka,1,0 be56m,1,0 cj8s6,1,0 eke6i,2,1 eo1av,2,1 fcill,20,0 fdh4a,1,0 loy5c,1,0 o6rr9,1,0 o9n0k,1,0 rrj1e,1,0 t874j,1,0 uk0lo,1,0 uq1bg,1,0 vt5bn,1,0 vyrmf,1,0 we5o9,1,0 wlqf7,1,0 xl76m,2,0 xnkpn,2,0 yud2a,1,0;2exv5:contact=-6.986,7,-6.986,7 -6.996,6.996,-6.996,6.996 0,41,0,6.76;eke6i:contact=-6.986,7,-6.986,7 -6.996,6.996,-6.996,6.996 0,41,1,41;eo1av:contact=-6.986,7,-6.986,7 -6.996,6.996,-6.996,6.996 0,41,1,41;2exv5:material=304 stainless;eo1av:material=Soma Foama 15;eke6i:material=Silicone Dragon Skin 10 NV;abs(nucleo_der.bore - 3 mm) < 0.15 mm @ nucleo_der.bore:mm1:3 @ abs(nucleo_der.bore-3) < 0.15=true;eo1av:layout=1470,95,0,0,-74,14,14,41;eke6i:layout=1600,95,0,0,-74,14,14,41;#=167qc45",
+  "touches": "0=1;0:2exv5=1;0:eo1av=1;0:eke6i=1;1=1;1:eo1av=1;1:eke6i=1",
+  "strength": "formed=",
+  "answer": "source=dhmd39q2166136261;axis=z;solid=1964513995;strength=1472270332;up=[1,0,0];asked=3741934670;seconds=25",
+  "edges": "y48na8=x 0~0 -7~7 middle min0:-6.2 max0:6.2,y 0~0 -7~7 middle min0:-6.2 max0:6.2,z 30~30 0~41 near max0:38.6 min0:14|drum hole [0,0,1] from [-6.4,-6.4,14] to [6.4,6.4,38.6] 0t7z-bt4j-314-j0bz-@2lhg"
+ },
+ "partBox": [
+  [-7,-7,0],
+  [7,7,41]
+ ],
+ "partUp": [1,0,0],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Eje",
+   "faces": [
+    "shaft_hole hole [0,0,1] from [-1.5,-1.5,0] to [1.5,1.5,7] 0t7z-lpm3-314-@t33q"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Golpe",
+   "faces": [
+    "drum convex [0,0,1] from [-7,-7,0] to [7,7,41] 0t7z-lpm3-314-@dix5"
+   ],
+   "through": [0,0,"30 mm"],
+   "force": [0,"20 N",0]
+  }
+ ]
+}

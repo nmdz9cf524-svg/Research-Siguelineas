@@ -38,6 +38,11 @@ ROBOTS = {
               c=dict(SL_XLINE16="1", PISTA_COMUN="1", SIN_REVERSA="1", PWM_LLENO="1", R_MOTOR="4.0f", VIA="0.185f", V_POR_MS="1.563f", V_MOTOR="7.6f", T_MOTOR="0.246f", A_AGARRE="17.3f", X_ADEL="0.005f", BRAZO="0.180f", X_IMU="0.084f", Y_IMU="0.014f"),
               sim="-DW0_6V=384.0 -DI0_6V=1.5 -DJ_RUEDA=3.5e-6 -DROCE=0.00185 -DR_BAT=0.06",
               placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.4f", ARRANQUE_IR="1")),
+    # Siguetetas v3: los componentes originales sobre la PCB-chasis, solo para la pista acotada del equipo. ProFast con hoja de JSumo; eficiencia 0.88 supuesta (ultraligero/modelo.py).
+    "siguetetas_v3": dict(cuerpo="siguetetas_v3", par=.00897, volt=7.6,
+              c=dict(SL_XLINE16="1", PISTA_COMUN="1", SIN_REVERSA="1", PWM_LLENO="1", R_MOTOR="10.0f", VIA="0.190f", V_POR_MS="1.699f", V_MOTOR="7.6f", T_MOTOR="0.631f", A_AGARRE="15.2f", X_ADEL="0.005f", BRAZO="0.180f", X_IMU="0.066f", Y_IMU="-0.009f"),
+              sim="-DW0_6V=353.1 -DI0_6V=0.6 -DJ_RUEDA=5.465e-6 -DROCE=0.00224 -DR_BAT=0.06",
+              placa=dict(V_LLENA="8.4f", V_SUPUESTA="7.6f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="7.4f", ARRANQUE_IR="1")),
     "c": dict(cuerpo="c", par=.0216, volt=11.1,
               c=dict(VIA="0.117f", V_POR_MS="1.910f", V_MOTOR="7.4f", T_MOTOR=f"{.212 * 1e-4 * 314.16 / (2 * .0216):.3f}f", A_AGARRE="23.0f", X_ADEL="0.005f", BRAZO="0.152f"), sim="-DI0_6V=1.6",
               placa=dict(V_LLENA="12.6f", V_SUPUESTA="11.4f", T_ARRANQUE="20", T_BATERIA="45", V_TURBINA="11.1f")),

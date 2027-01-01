@@ -1,0 +1,27 @@
+partdown 3
+part "Motor JSumo ProFast 5900 rpm" {
+  bought
+  designation "JSumo ProFast 12 V, 5900 rpm, 12:1, 15 x 15 x 48.7 mm con todo y eje, 28 g, eje de 3 x 8.26 mm"
+  material "304 stainless"
+  mass 28 g
+  color "#c3c8ce"
+  // Largo de la tienda: 48.7 mm en total menos 8.26 mm de eje
+  param length = 40.4 mm in 38..41 mm "Largo del cuerpo"
+  // rough: medidas tomadas de la foto; medir el motor comprado
+  param corner = 2.5 mm in 1.5..3.5 mm "Chaflán de las esquinas"
+  let box = 14 mm
+  sketch gear_plan on xy { outline = circle(d: 15 mm) }
+  gearbox = extrude(gear_plan, box, down: true)
+  color gearbox.start "#d3a545"
+  let h = 7.5 mm
+  sketch can_plan on xy(-box) { outline = polygon([[h, h - corner], [h - corner, h], [corner - h, h], [-h, h - corner], [-h, corner - h], [corner - h, -h], [h - corner, -h], [h, corner - h]]) }
+  can = extrude(can_plan, length - box, down: true)
+  color can.sides "#e8eaec"
+  sketch tab_plan on xy(-length) { outline = repeat(rect(0.5 mm, 2 mm), at: [[0, 4.6 mm], [0, -4.6 mm]]) }
+  // Las terminales se doblan hacia un lado al soldar
+  tabs = extrude(tab_plan, 1.2 mm, down: true)
+  color tabs.end + tabs.sides "#d8b45a"
+  sketch shaft_plan on xy { outline = circle(d: 3 mm) }
+  shaft = extrude(shaft_plan, 8.26 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

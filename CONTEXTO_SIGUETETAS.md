@@ -1,6 +1,6 @@
 # Contexto técnico de Siguetetas
 
-Punto de partida obligatorio de la siguiente sesión. Fecha: 1 de enero de 2027 (UTC). Rama: `claude/beautiful-babbage-2cflke`, que parte de `claude/intelligent-lamport-fhdg29`. Las secciones 1 a 14 describen el **diseño anterior**; la sección 0, la propuesta ultraligera.
+Punto de partida obligatorio de la siguiente sesión. Fecha: 1 de enero de 2027 (UTC). Rama: `claude/beautiful-babbage-2cflke`, que parte de `claude/intelligent-lamport-fhdg29`. La sección 0 describe el **diseño vigente (V3)**; la 0-B, una propuesta descartada; las secciones 1 a 14, el **diseño original**.
 
 **Nada se ha construido ni medido.** No existe ningún resultado experimental. Todo tiempo de vuelta de este documento es simulado.
 
@@ -14,9 +14,40 @@ Etiquetas: **[C]** comprobado en archivos, CAD u hoja del fabricante · **[S]** 
 4. El "límite teórico" de 9.2 s que dan `informe.html` y el README **está mal planteado**: no es un límite (sección 9).
 5. Antes de seguir optimizando conviene **medir**: inercia, torque, agarre, succión, batería y separación de sensores.
 
-## 0. Propuesta ultraligera (1 de enero de 2027)
+## 0. Diseño vigente: Siguetetas V3, la PCB es el chasis (1 de enero de 2027)
 
-**Qué es.** Rediseño mecánico completo, sin borrar el anterior. Falta que el equipo lo apruebe. README con imágenes y tablas: `hardware/modelo_3d_siguetetas_ul/README.md`.
+**Qué es.** Rediseño mecánico con **exactamente los componentes originales**. La PCB personalizada es el chasis y las ruedas se hacen en casa. Detalle, tablas e imágenes: `hardware/modelo_3d_siguetetas_v3/README.md`. Iteraciones y variantes: `REGISTRO.md` de esa carpeta.
+
+| | Original | V3 |
+|---|---|---|
+| Peso para correr, con 8 g supuestos de cables [C, H] | 258.5 g | **202.7 g** |
+| Centro de gravedad, adelante del eje / alto [C] | 23.1 / 13.7 mm | 26.9 / 13.0 mm |
+| Inercia de giro [C] | 0.00127 kg·m² | **0.00076 kg·m²** |
+| Vuelta normal, 500 simuladas [S] | 10.58 s, 493 | **9.60 s, 500** |
+| Día difícil [S] | 11.41 s, 489 | **10.68 s, 500** |
+| Peor factor de la placa ante 20 N [S] | no calculado | 3.7 |
+| Primera vibración, robot suelto [S] | no calculada | 38 Hz |
+
+**Decisiones del usuario, fijas:** no tocar componentes (motores ProFast, XLINE 16 V2, rueda loca, HC-05, regulador, fusibles, todo igual); la PCB personalizada es el chasis; las ruedas las fabrica el equipo; CAD, pruebas y simulaciones van en el artefacto.
+
+**Ruedas:** núcleo de PETG, 2.2 mm de silicón espumado (Soma Foama 15) y piel de 0.8 mm (Dragon Skin 10 NV). 5.5 g cada una. Agarre **sin medir** [H].
+
+**Qué falta:** la placa **no tiene pistas** ni pads de los módulos. Antes hay que medir motores, regleta y módulos. Orden exacto en la sección 10 del README.
+
+**Siguiente paso exacto:** medir con calibrador los barrenos y pines de la regleta y la caja del motor; corregir `tab_pitch` en `sensor.part.txt` y `box` en `abrazadera.part.txt`; regenerar STEP y placa; correr `analisis/verificar.py`.
+
+| Ruta | Contenido |
+|---|---|
+| `hardware/modelo_3d_siguetetas_v3/fuente/` | CAD editable, pruebas y pestañas del artefacto |
+| `hardware/modelo_3d_siguetetas_v3/placa/` | KiCad 7, panel, DXF, Gerber sin pistas y los scripts que los generan del CAD |
+| `hardware/modelo_3d_siguetetas_v3/analisis/` | Elementos finitos, masas y verificación |
+| `sim/veloz/ultraligero/` | Simulación: diseño `siguetetas_v3.json`, ajustes, examen, maniobras y sensibilidad |
+| `sim/veloz/firmware/robot_siguetetas_v3/parametros.h` | Programa de la tarjeta, **solo pista del equipo** |
+| `hardware/modelo_3d_siguetetas/` | Diseño original, sin tocar: es el respaldo |
+
+## 0-B. Propuesta descartada: ultraligero con otros componentes
+
+**Descartada por el usuario: cambiaba componentes ya elegidos.** Se guarda como historia y por sus cálculos. Fue un rediseño mecánico completo. README con imágenes y tablas: `hardware/modelo_3d_siguetetas_ul/README.md`.
 
 | Parámetro | Diseño anterior | Nuevo diseño |
 |---|---|---|
@@ -68,18 +99,6 @@ También cambiaron, sin alterar los resultados viejos: `sim/sim.c` (opciones `RO
 | La simulación del ProFast salía optimista | Roce y rotor aparte; se compara todo con los mismos supuestos |
 | Torque del HPCB en el repositorio: 0.0216 N·m | Pololu publica 0.17 kg·cm (0.0167 N·m). El nuevo usa el publicado; los robots B2 siguen con el viejo |
 | JSumo da dos pesos para la regleta, 8 y unos 20 g | Sin resolver. Con 20 g la vuelta sube a 9.6 s y en malo termina 108/150 |
-
-**Falta**
-
-1. Que el equipo decida: motores HPCB, patín, Bluetooth y regulador chicos.
-2. Pesar la regleta y medir su separación de sensores. Después, agarre, succión y batería.
-3. Pistas de cobre de la placa de 0.6 mm; ver que el cobre de 20 A quepa entre las ventanas.
-4. Imprimir viga y puente y romper uno de prueba.
-5. Revisar en laminador la jaula en rombos y los soportes.
-6. Variante ProFast: con el golpe en la rueda hay un punto de la viga, en la esquina de una ventana, con margen 0.7 (1.9 en el 99.9 %). Reforzarlo si se elige. Ajustes para pista común: no se hicieron.
-7. Medir temperatura del motor HPCB a 7.6 V: trabaja arriba de su voltaje.
-
-**Siguiente paso exacto:** pesar la regleta. Si no son 8 g, cambiar su masa en `siguetetas_ul.py` (`s.add('regleta', ...)`), correr `a_disenos.py ul=hpcb` y luego `lote.sh 420 "11 12" "ul:inicio/ul.json"`.
 
 ## 1. Objetivo y filosofía
 

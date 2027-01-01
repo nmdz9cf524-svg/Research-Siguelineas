@@ -1,0 +1,26 @@
+   masa del modelo 202.5 g, centro x = -0.9 mm; aceleración 10 g
+golpe de 20 N en la nariz: 230640 nodos; desplazamiento máx 0.364 mm
+   chasis           von Mises máx   13.2 MPa (99.9 %:   6.4)  margen 26.05 (54.02)  en [31.3, -57.9, 6.8]
+   refuerzo1        von Mises máx    9.7 MPa (99.9 %:   8.2)  margen 35.46 (41.97)  en [29.1, -58.3, 7.2]
+   refuerzo2        von Mises máx    7.7 MPa (99.9 %:   6.0)  margen 44.99 (57.22)  en [-19.2, -158.6, 6.8]
+   refuerzo3        von Mises máx   11.1 MPa (99.9 %:   7.4)  margen 31.09 (46.90)  en [-16.3, -166.6, 6.8]
+   refuerzo4        von Mises máx    2.4 MPa (99.9 %:   1.7)  margen 141.97 (205.13)  en [-20.9, 15.0, 6.8]
+   refuerzo5        von Mises máx    6.9 MPa (99.9 %:   6.1)  margen 50.21 (56.64)  en [29.1, -12.0, 6.8]
+   abraz_der        von Mises máx    5.6 MPa (99.9 %:   1.4)  margen 7.20 (27.79)  en [42.0, -8.8, 6.8]
+   abraz_izq        von Mises máx    7.2 MPa (99.9 %:   1.6)  margen 5.56 (24.31)  en [-42.0, -8.8, 6.8]
+   soporte          von Mises máx    2.3 MPa (99.9 %:   1.6)  margen 17.72 (25.44)  en [-15.7, -51.4, 6.8]
+   asiento_loca     von Mises máx    1.1 MPa (99.9 %:   1.0)  margen 37.34 (40.35)  en [-6.5, -136.3, 8.0]
+   regleta          von Mises máx   17.6 MPa (99.9 %:   6.2)  margen 19.61 (56.09)  en [-9.6, -160.6, 6.0]
+   masa del modelo 202.5 g, centro x = -0.9 mm; aceleración 10 g
+golpe de 20 N hacia arriba en la rueda loca: 230640 nodos; desplazamiento máx 2.545 mm
+   chasis           von Mises máx   92.4 MPa (99.9 %:  56.0)  margen 3.73 (6.16)  en [31.0, -57.9, 6.0]
+   refuerzo1        von Mises máx   82.0 MPa (99.9 %:  63.6)  margen 4.21 (5.42)  en [29.1, -58.3, 7.2]
+   refuerzo2        von Mises máx   58.0 MPa (99.9 %:  40.7)  margen 5.95 (8.48)  en [-31.6, -34.1, 7.2]
+   refuerzo3        von Mises máx   37.6 MPa (99.9 %:  34.1)  margen 9.17 (10.11)  en [16.3, -166.6, 6.8]
+   refuerzo4        von Mises máx   10.6 MPa (99.9 %:   7.7)  margen 32.56 (45.09)  en [-20.9, 15.0, 6.8]
+   refuerzo5        von Mises máx   44.8 MPa (99.9 %:  32.8)  margen 7.71 (10.51)  en [29.1, -12.0, 6.8]
+   abraz_der        von Mises máx   13.7 MPa (99.9 %:   4.6)  margen 2.91 (8.73)  en [42.0, -8.8, 6.8]
+   abraz_izq        von Mises máx   20.9 MPa (99.9 %:   5.6)  margen 1.91 (7.19)  en [-42.0, -8.8, 6.8]; 1/16488 nodos con margen < 2, por cubos de 6 mm: {(np.int64(-42), np.int64(-12), np.int64(6)): 1}
+   soporte          von Mises máx   17.6 MPa (99.9 %:  11.9)  margen 2.28 (3.37)  en [-15.7, -51.4, 6.8]
+   asiento_loca     von Mises máx   39.4 MPa (99.9 %:  38.6)  margen 1.02 (1.04)  en [12.0, -138.0, 6.8]; 12/1520 nodos con margen < 2, por cubos de 6 mm: {(np.int64(6), np.int64(-138), np.int64(6)): 3, (np.int64(12), np.int64(-138), np.int64(6)): 2, (np.int64(-18), np.int64(-138), np.int64(6)): 2, (np.int64(12), np.int64(-144), np.int64(6)): 1, (np.int64(6), np.int64(-144), np.int64(6)): 1, (np.int64(-18), np.int64(-144), np.int64(6)): 1, (np.int64(-12), np.int64(-138), np.int64(6)): 1}
+   regleta          von Mises máx   50.7 MPa (99.9 %:  24.0)  margen 6.80 (14.35)  en [9.6, -160.6, 6.0]

@@ -26,3 +26,29 @@ bash sensibilidad.sh ul resultados/ul_final.json 200
 ```
 
 Requiere `numpy`, `cma` y `gcc`. `inicio/` guarda el punto de arranque de cada búsqueda.
+
+## Siguetetas V3 (diseño vigente)
+
+Componentes originales sobre la PCB-chasis. `disenos/siguetetas_v3.json` sale del CAD final con `hardware/modelo_3d_siguetetas_v3/analisis/masas.py`.
+
+| | Normal | Malo |
+|---|---|---|
+| Original (`anterior`), 500 vueltas, semilla 501 | 10.58 s, 493/500 | 11.41 s, 489/500 |
+| **V3**, las mismas | **9.60 s, 500/500** | **10.68 s, 500/500** |
+
+| Archivo | Qué trae |
+|---|---|
+| `resultados/siguetetas_v3_final.json` | Ajustes elegidos |
+| `resultados/examen_v3.txt` | Examen de 500 vueltas, con los ajustes que no se eligieron |
+| `resultados/maniobras_v3.json`, `trazo_v3.txt`, `vuelta_v3.png` | Maniobras y vuelta típica |
+| `resultados/sensibilidad_v3.txt` | Un supuesto a la vez, 200 vueltas, con `sensibilidad_v3.sh` |
+| `traza_pagina.py` | Tabla de la vuelta para la pestaña Try it del artefacto |
+| `resultados/exploracion/siguetetas_v3_*` | Seis búsquedas |
+
+La V3 usa `J` propio en su diseño: 5.9e-6 kg·m² supuesto menos lo que bajó la rueda según el CAD (7.74e-7 a 3.39e-7).
+
+```
+PY=python3 bash lote.sh 540 "5" "siguetetas_v3:inicio/siguetetas_v3.json"
+python3 examen.py disenos/siguetetas_v3.json resultados/siguetetas_v3_final.json 500 501
+SALIDA=maniobras_v3 python3 maniobras.py anterior siguetetas_v3
+```

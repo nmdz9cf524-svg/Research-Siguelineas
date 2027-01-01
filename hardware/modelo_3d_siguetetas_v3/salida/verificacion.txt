@@ -1,0 +1,33 @@
+bien   pieza comprada sin cambios: motor
+bien   pieza comprada sin cambios: sensor
+bien   pieza comprada sin cambios: rueda_loca
+bien   pieza comprada sin cambios: bateria
+bien   pieza comprada sin cambios: turbina
+bien   pieza comprada sin cambios: rotor
+bien   pieza comprada sin cambios: esc
+bien   pieza comprada sin cambios: blackpill
+bien   pieza comprada sin cambios: giroscopio
+bien   pieza comprada sin cambios: driver
+bien   pieza comprada sin cambios: regulador
+bien   pieza comprada sin cambios: bluetooth
+bien   pieza comprada sin cambios: fusible
+bien   pieza comprada sin cambios: fusible_5a
+bien   pieza comprada sin cambios: xt30
+bien   pieza comprada sin cambios: boton
+bien   pieza comprada sin cambios: modulo_inicio
+bien   pieza comprada sin cambios: alarma
+bien   archivos del diseño original sin tocar (menos su README)
+bien   fuente/ y versiones/v3 son iguales
+bien   espesor 0.8 mm
+bien   64 barrenos en su lugar y con su diámetro
+bien   15 ranuras de refuerzo en su lugar
+bien   contorno: 256 de 256 puntos sobre el corte (los demás caen en una pestaña)
+bien   16 ventanas iguales
+       pistas dibujadas: 0 (la placa NO está ruteada)
+bien   abrazadera_der.stl: 2266 mm3, el modelo 2266
+bien   soporte_turbina.stl: 3473 mm3, el modelo 3476
+bien   jaula.stl: 4141 mm3, el modelo 4142
+bien   asiento_loca.stl: 115 mm3, el modelo 115
+bien   nucleo_der.stl: 1849 mm3, el modelo 1852
+bien   el simulador usa las masas del modelo final (202.7 g)
+fallas: 0

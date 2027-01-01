@@ -1,0 +1,12 @@
+partdown 3
+part "Espuma de rueda" {
+  material "Soma Foama 15" (density: 240 kg/m3)
+  color "#e8b9a8"
+  made by mold
+  // why: capa blanda de 3 mm en total, como la llanta original, pero con la cuarta parte del peso
+  param od = 18.4 mm in 17..19.2 mm "Diámetro por fuera"
+  param id = 14 mm in 13..17 mm "Diámetro por dentro"
+  sketch plan on xy(1 mm) { outline = circle(d: od) - circle(d: id) }
+  foam = extrude(plan, 40 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
