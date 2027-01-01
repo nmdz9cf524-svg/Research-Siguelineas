@@ -6,13 +6,13 @@
 
 | | Original | **V3** | Cambio |
 |---|---|---|---|
-| Peso para correr, sin alarma, con 8 g supuestos de cables | 258.5 g | **202.7 g** | −55.8 g (−22 %) |
+| Peso para correr, sin alarma, con 8 g supuestos de cables | 258.5 g | **203.0 g** | −55.5 g (−21 %) |
 | Todo lo que no es componente fijo (chasis, ruedas, soportes, tornillos) | unos 102 g | **46 g** | −54 % |
 | Par de ruedas | 28.8 g | **11.0 g** | −62 % |
 | Inercia de giro | 0.00127 kg·m² | **0.00076 kg·m²** | −40 % |
 | Centro de gravedad: adelante del eje / altura | 23.1 / 13.7 mm | 26.9 / 13.0 mm | más bajo |
 | Vuelta normal, 500 simuladas | 10.58 s, 493 completas | **9.60 s, 500 completas** | −0.98 s |
-| Vuelta en día difícil³ | 11.41 s, 489 completas | **10.68 s, 500 completas** | −0.73 s |
+| Vuelta en día difícil³ | 11.41 s, 489 completas | **10.67 s, 499 completas** | −0.74 s |
 | De 0 a 2 m/s | 0.69 s | 0.58 s | −16 % |
 | Frenar desde 2 m/s | 23.1 cm | 19.5 cm | −16 % |
 | Curva de 20 cm antes de derrapar | 1.25 m/s | 1.33 m/s | +6 % |
@@ -39,7 +39,7 @@ El peso original no contaba el cobre de la placa; el de la V3 sí (2.1 g). Los t
 
 ## 2. Componentes
 
-Los 18 archivos de piezas compradas son idénticos a los del diseño original; `verificar.py` los compara. Solo cambió su lugar. Batería, XT30 y fusibles quedan sobre el eje, entre los motores. La turbina va justo enfrente. Los 16 sensores siguen a 180 mm.
+Los 18 archivos de piezas compradas son idénticos a los del diseño original; `verificar.py` los compara. Solo cambió su lugar. Batería y fusibles quedan sobre el eje, entre los motores. El XT30 va parado en la orilla de atrás, a la mano. La turbina va justo enfrente. Los 16 sensores siguen a 180 mm.
 
 La alarma de voltaje (9 g) va sobre la batería en las pruebas y se quita para correr.
 
@@ -102,12 +102,12 @@ Tres capas, 20 mm de diámetro y 40 mm de llanta, igual que las originales. **5.
 | **Componentes fijos** | **148.4** |
 | Placa 14.5 y refuerzos 3.3 | 17.8 |
 | Ruedas | 11.0 |
-| Soporte con rejilla 4.4 y jaula 4.35 | 8.8 |
+| Soporte con rejilla 4.4 y jaula 4.6 | 9.0 |
 | Abrazaderas | 5.8 |
 | Faldón, cinta, asiento y tornillería | 3.0 |
-| **Total en CAD** | **194.7** |
+| **Total en CAD** | **195.0** |
 | Cables y soldadura, **supuesto** | 8.0 |
-| **Total simulado** | **202.7** |
+| **Total simulado** | **203.0** |
 
 Detalle y posición de cada pieza: `salida/masas.csv`. El 20 % del peso cae en la rueda loca.
 
@@ -122,7 +122,8 @@ Golpes de 20 N con el robot suelto, y dedo de 30 N. Meta: factor de 2.
 | Golpe en la nariz / por atrás | Placa y refuerzos | 26 / 16 | Pasa |
 | Golpe en la rueda | Núcleo, capa por capa | 2.5 | Pasa |
 | Rueda contra un tope | Abrazadera, capa por capa | 2.2 | Pasa |
-| Golpe en la jaula | Jaula, capa por capa | 2.3 | Pasa |
+| Golpe en la jaula, ya apretada | Jaula, capa por capa | 2.2 | Pasa |
+| Apriete de la turbina, supuesto de 40 N en total | Jaula / soporte | 4.1 / 5.1 | Pasa |
 | Dedo de 30 N en la rejilla | Soporte, capa por capa | 2.1 | Pasa, justo |
 
 - **Rigidez:** con la succión de la turbina, 2.5 N, nada se mueve más de 0.15 mm.
@@ -162,10 +163,10 @@ El programa pasó las pruebas de PC (8 de 8 robots). Estos ajustes son **solo pa
 4. Imprimir y romper una abrazadera y un núcleo.
 5. Medir inercia y par del motor, succión y corriente. Luego repetir la simulación.
 
-**Revisión de seguridad del diseño (hecha en papel, puede omitir riesgos).** Dos fallas pendientes de corregir en el modelo:
+**Revisión de seguridad del diseño (hecha en papel, puede omitir riesgos).** Encontró dos fallas, corregidas en el modelo con la v4 y sin comprobar en físico:
 
-- **El XT30, único corte de corriente, queda tapado por la alarma** en las pruebas. Build it ya indica sacarlo por la orilla de atrás; el modelo todavía lo dibuja sobre la batería.
-- **Nada impide que la turbina gire o suba en su asiento:** hay 0.2 a 0.4 mm de juego y solo 0.8 mm entre su motor y la reja de arriba. Build it ya pide quitar el juego y revisar 2 mm libres; falta subir la reja en el modelo, después de medir la turbina.
+- **XT30, único corte de corriente:** lo tapaba la alarma. Ahora va parado en la orilla de atrás y nada lo cubre en el modelo. Practicar el desconectarlo antes de la primera prueba.
+- **Turbina suelta en su asiento:** la jaula ahora debe apretarla con seis costillas al atornillarla, y quedan unos 5 mm dibujados sobre su motor. El ajuste depende del diámetro real del labio (`lip_d` en `jaula.part.txt`, 38.5 mm según la ficha): medirlo antes de imprimir. Ya armada y sin batería, no debe girar ni subir con la mano, el rotor debe girar libre y deben quedar al menos 2 mm arriba. El plástico cede con el tiempo: revisar el apriete antes de cada sesión.
 
 **Seguridad:** la jaula, la rejilla, los fusibles, la alarma y el paro remoto se conservan. Nunca usar una batería 3S. Turbina al 30 % hasta medir corriente. Alguien con experiencia debe revisar el robot antes de encenderlo.
 

@@ -1,0 +1,2 @@
+siguetetas_v3          normal 500/500 media 9.60 mejor 9.01 vmax 1.77 nariz_ms 0 A 0.55
+siguetetas_v3          malo   499/500 media 10.67 mejor 9.33 vmax 1.65 nariz_ms 0 A 0.51

@@ -27,9 +27,10 @@ assembly "Siguetetas ultraligero" {
   use sensor = part("sensor.part")
   use rueda_loca = part("rueda_loca.part")
   use bateria = part("bateria.part")
-  // Va encima del XT30 en las pruebas y se quita para correr
+  // Va sobre la batería en las pruebas y se quita para correr. No tapa el XT30
   use alarma = part("alarma.part")
   use cinta_bateria = part("cinta_bateria.part")
+  // Único corte de corriente: va parado en la orilla de atrás, a la mano y lejos de las llantas
   use xt30 = part("xt30.part")
   use fusible = part("fusible.part")
   use fusible_5a = part("fusible_5a.part")
@@ -47,7 +48,7 @@ assembly "Siguetetas ultraligero" {
   use tuercas_abrazadera = part("tuerca_m2_nylon.part", copies: 8)
   use prisionero_der = part("tornillo_m2_6_nylon.part", largo: 3 mm)
   use prisionero_izq = part("tornillo_m2_6_nylon.part", largo: 3 mm)
-  use tornillos_jaula = part("tornillo_m2_6_nylon.part", copies: 4, largo: 5 mm)
+  use tornillos_jaula = part("tornillo_m2_6_nylon.part", copies: 4, largo: 5.5 mm)
   use tornillos_soporte = part("tornillo_m2_6_nylon.part", copies: 2, largo: 5 mm)
   use tornillos_loca = part("tornillo_m2_6_nylon.part", copies: 2)
   use tuercas_loca = part("tuerca_m2_nylon.part", copies: 2)
@@ -80,8 +81,8 @@ assembly "Siguetetas ultraligero" {
   joint j_rueda_loca = fixed(chasis.caster_seat, rueda_loca.seat, same_way: true)
   joint j_bateria = fixed(chasis.top, bateria.seat, same_way: true, offset_a: place(origin: [-1.8 mm, 0, 0.2 mm], z: up))
   joint j_cinta = fixed(chasis.world, cinta_bateria.seat, same_way: true, offset_a: place(origin: [-12 mm, 0, 0], z: up))
-  joint j_xt30 = fixed(chasis.top, xt30.seat, same_way: true, offset_a: place(origin: [6 mm, 0, 14 mm], z: up))
-  joint j_alarma = fixed(chasis.world, alarma.seat, same_way: true, offset_a: place(origin: [-1.8 mm, 0, 26.3 mm], z: up))
+  joint j_xt30 = fixed(chasis.top, xt30.seat, same_way: true, offset_a: place(origin: [0, 16 mm, 5.3 mm], z: [0, 1, 0], x: [1, 0, 0]))
+  joint j_alarma = fixed(chasis.world, alarma.seat, same_way: true, offset_a: place(origin: [-1.8 mm, 0, 21.6 mm], z: up))
   joint j_fusible = fixed(chasis.top, fusible.seat, same_way: true, offset_a: place(origin: [24.6 mm, 0, 0.1 mm], z: up))
   joint j_fusible_5a = fixed(chasis.top, fusible_5a.seat, same_way: true, offset_a: place(origin: [-26.2 mm, 0, 0.1 mm], z: up, x: [0, 1, 0]))
   joint j_blackpill = fixed(chasis.top, blackpill.seat, same_way: true, offset_a: place(origin: [0, -65.5 mm, 7.4 mm], z: up))

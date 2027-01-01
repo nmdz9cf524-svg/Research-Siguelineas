@@ -20,11 +20,11 @@ Etiquetas: **[C]** comprobado en archivos, CAD u hoja del fabricante · **[S]** 
 
 | | Original | V3 |
 |---|---|---|
-| Peso para correr, con 8 g supuestos de cables [C, H] | 258.5 g | **202.7 g** |
+| Peso para correr, con 8 g supuestos de cables [C, H] | 258.5 g | **203.0 g** |
 | Centro de gravedad, adelante del eje / alto [C] | 23.1 / 13.7 mm | 26.9 / 13.0 mm |
 | Inercia de giro [C] | 0.00127 kg·m² | **0.00076 kg·m²** |
 | Vuelta normal, 500 simuladas [S] | 10.58 s, 493 | **9.60 s, 500** |
-| Día difícil [S] | 11.41 s, 489 | **10.68 s, 500** |
+| Día difícil [S] | 11.41 s, 489 | **10.67 s, 499** |
 | Peor factor de la placa ante 20 N [S] | no calculado | 3.7 |
 | Primera vibración, robot suelto [S] | no calculada | 38 Hz |
 

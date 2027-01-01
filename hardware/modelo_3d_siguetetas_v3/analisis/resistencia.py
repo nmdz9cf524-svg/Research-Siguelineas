@@ -160,12 +160,12 @@ class Robot:
         z = (s.z0 - .01, s.z1 + .01, 'chasis'); lib = []
         def masa(n, g, lado=0, m=1.5):
             b = s.uno(n, lado).BoundingBox(); lib.append(((b.xmin - m, b.xmax + m, b.ymin - m, b.ymax + m, *z), g))
-        masa('Batería LiPo 2S 400 mAh', 21 + 1.5 + .3); masa('Fusible principal de 20 A', 5); masa('Fusible de 5 A', 3); masa('STM32 Black Pill', 8); masa('ESC 35 A', 7.9); masa('Regulador 5 V', 3)
+        masa('Batería LiPo 2S 400 mAh', 21 + .3); masa('Conector XT30 acoplado', 1.5, m=3); masa('Fusible principal de 20 A', 5); masa('Fusible de 5 A', 3); masa('STM32 Black Pill', 8); masa('ESC 35 A', 7.9); masa('Regulador 5 V', 3)
         masa('Bluetooth HC-05', 4); masa('Módulo de inicio infrarrojo', 2); masa('Botón de arranque', .4, m=3)
         for m, k in s.todo:
             if m == 'Driver DRV8874': b = k.BoundingBox(); lib.append(((b.xmin - 1.5, b.xmax + 1.5, b.ymin - 1.5, b.ymax + 1.5, *z), .9))
         lib.append(((-70, 70, -77, 15, *z), float(os.environ.get('CABLES', 8)) + 1.6))      # cables supuestos y faldón
-        f = s.uno('Soporte de turbina').BoundingBox(); lib.append(((-99, 99, -99, 99, f.zmax - 2, f.zmax + .1, 'soporte'), 21.8 + 5.2)); return c, lib
+        f = s.uno('Soporte de turbina').BoundingBox(); lib.append(((-99, 99, -99, 99, f.zmax - 2, f.zmax + .1, 'soporte'), 21.8 + 5.5)); return c, lib
 
 if __name__ == '__main__':
     r = Robot(sys.argv[1]); H = float(os.environ.get('H', 2.2)); sal = {}

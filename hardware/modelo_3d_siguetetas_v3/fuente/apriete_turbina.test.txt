@@ -1,0 +1,93 @@
+{
+ "title": "Apriete de la turbina",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "0.3 mm",
+ "body": "jaula",
+ "inputs": [],
+ "partMaterial": "ABS",
+ "madeFor": {
+  "loads": "source=d1st19ld2166136261;axis=z;parts=2exv5,2,0 2l25h,1,0 2wg8e,1,0 64mjz,1,0 6g44a,1,0 6niq5,1,0 7bpvw,5,0 9pd1v,12,0 a9j36,1,1 b14xs,1,0 b5uka,1,1 be56m,2,0 cj8s6,1,0 eke6i,2,0 eo1av,2,0 fcill,20,4 fdh4a,1,0 loy5c,1,0 o6rr9,1,0 o9n0k,1,0 rrj1e,1,1 t874j,1,1 uk0lo,1,0 uq1bg,1,1 vt5bn,1,0 we5o9,1,0 wlqf7,1,0 xl76m,2,0 xnkpn,2,0 yud2a,1,0;a9j36:contact=-20.4,20.4,-20.4,20.4 -20.4,20.4,-20.4,20.4 0,49.9,0,0;b5uka:contact=-20.4,20.4,-14.8,14.8 -20.4,20.4,-14.4,14.4 0,49.9,0,10.9;fcill:contact=-20.4,20.4,-17.5,-17.5,13.7,13.7,-13.7,-13.7,17.5,17.5 -20.4,20.4,-17.5,-17.5,13.7,13.7,-13.7,-13.7,17.5,17.5 0,49.9,0,0,0,0,3.8,3.8,3.8,3.8;rrj1e:contact=-20.4,20.4,-15.5,-8.5 -20.4,20.4,19.7,20.4 0,49.9,0,5.6;t874j:contact=-20.4,20.4,-19.2,19.3 -20.4,20.4,-19.2,19.2 0,49.9,0,42.9;uq1bg:contact=-20.4,20.4,-20.4,18.2 -20.4,20.4,20.4,20.4 0,49.9,5.7,16.9;a9j36:material=PETG;t874j:material=PA12;b5uka:material=PA12;fcill:material=PA12;t874j:layout=1730,0,0,0,20.4,40.8,40.8,49.9;#=1fz0ubb",
+  "touches": "0=1;0:a9j36=0.29;0:t874j=1;0:b5uka=0.26;0:fcill=1;1=1;1:a9j36=0.29;1:t874j=1;1:b5uka=0.25;1:fcill=1;2=1;2:a9j36=0.29;2:t874j=1;2:b5uka=0.25;2:fcill=1;3=1;3:a9j36=0.29;3:t874j=1;3:b5uka=0.25;3:fcill=1;4=1;4:t874j=1;5=1;5:t874j=1;6=1;6:t874j=1;7=1;7:t874j=1;8=1;8:t874j=1;9=1;9:t874j=1",
+  "strength": "formed=",
+  "answer": "source=d1st19ld2166136261;axis=z;solid=2151994593;strength=3845606247;up=[0,0,1];asked=2828136585;seconds=11"
+ },
+ "partBox": [
+  [-20.4,-20.4,0],
+  [20.4,20.4,49.9]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Tornillo 1",
+   "faces": [
+    "lug_holes hole [0,0,-1] from [14.5,14.5,0] to [16.7,16.7,1.8] 0t7z-seke-257-wmjm-ddig-@nwvb"
+   ]
+  },
+  {
+   "name": "Tornillo 2",
+   "faces": [
+    "lug_holes hole [0,0,-1] from [-16.7,14.5,0] to [-14.5,16.7,1.8] 0t7z-bkrc-257-1z2b-qfln-@mbgw"
+   ]
+  },
+  {
+   "name": "Tornillo 3",
+   "faces": [
+    "lug_holes hole [0,0,-1] from [14.5,-16.7,0] to [16.7,-14.5,1.8] 0t7z-em1k-257-qfln-1z2b-@0o85"
+   ]
+  },
+  {
+   "name": "Tornillo 4",
+   "faces": [
+    "lug_holes hole [0,0,-1] from [-16.7,-16.7,0] to [-14.5,-14.5,1.8] 0t7z-lbb2-257-wmjm-ddig-@8sq6"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Apriete 1",
+   "faces": [
+    "rib flat [-0.98,0,-0.21] from [18,-0.6,0.4] to [18.7,0.6,3.6] 0t7z-lpm3-102-@07t4"
+   ],
+   "force": ["13 N",0,"6.7 N"]
+  },
+  {
+   "name": "Apriete 2",
+   "faces": [
+    "ribs flat [-0.49,-0.85,-0.21] from [8.48,15.29,0.4] to [9.87,16.5,3.6] 0t7z-lpm3-88-@h216"
+   ],
+   "force": ["6.5 N","11.258 N","6.7 N"]
+  },
+  {
+   "name": "Apriete 3",
+   "faces": [
+    "ribs flat [0.49,-0.85,-0.21] from [-9.87,15.29,0.4] to [-8.48,16.5,3.6] 0t7z-lpm3-88-@3icb"
+   ],
+   "force": ["-6.5 N","11.258 N","6.7 N"]
+  },
+  {
+   "name": "Apriete 4",
+   "faces": [
+    "ribs flat [0.98,0,-0.21] from [-18.7,-0.6,0.4] to [-18,0.6,3.6] 0t7z-lpm3-102-@103s"
+   ],
+   "force": ["-13 N",0,"6.7 N"]
+  },
+  {
+   "name": "Apriete 5",
+   "faces": [
+    "ribs flat [0.49,0.85,-0.21] from [-9.87,-16.5,0.4] to [-8.48,-15.29,3.6] 0t7z-lpm3-88-@aa5l"
+   ],
+   "force": ["-6.5 N","-11.258 N","6.7 N"]
+  },
+  {
+   "name": "Apriete 6",
+   "faces": [
+    "ribs flat [-0.49,0.85,-0.21] from [8.48,-16.5,0.4] to [9.87,-15.29,3.6] 0t7z-lpm3-88-@a2za"
+   ],
+   "force": ["6.5 N","-11.258 N","6.7 N"]
+  }
+ ]
+}

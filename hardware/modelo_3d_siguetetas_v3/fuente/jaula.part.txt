@@ -7,12 +7,23 @@ part "Jaula de la turbina" {
   or made by print(process: "SLS"), material "PA12"
   // why: banda maciza a la altura de las aspas y aberturas de menos de 6 mm en todo lo demás
   param strip = 1.7 mm in 1.5..3 mm "Ancho de cada tira"
-  param high = 44.2 mm in 43..50 mm "Altura de la rejilla de arriba"
+  // why: deja 2 mm sobre el motor de la turbina aunque salga 26 mm, lo más que se espera
+  param high = 47.9 mm in 43..50 mm "Altura de la rejilla de arriba"
+  // why: la jaula se apoya en la turbina antes que en el soporte; al atornillar, la aprieta
+  param pull = 0.5 mm in 0.3..1 mm "Recorrido de apriete"
+  // rough: diámetro del labio según la ficha; medir la turbina
+  param lip_d = 38.5 mm in 37.5..39.5 mm "Diámetro del labio de la turbina"
   let r_out = 18.95 mm
   let r_in = 17.95 mm
   let band = 11.6 mm
   sketch half on xz { outline = polygon([[19.15 mm, 0], [20.4 mm, 0], [20.4 mm, 1.2 mm], [r_out, 6 mm], [r_out, high], [r_in, high], [r_in, 5.8 mm]]) }
   wall = revolve(half, axis: y)
+  // Seis costillas que aprietan la campana de la turbina al atornillar la jaula: no gira ni sube
+  let cone = (lip_d / 2 - 17.5 mm) / 8 mm
+  let lip = lip_d / 2 - cone * (1.6 mm + pull)
+  sketch rib_plan on xz(-0.6 mm) { outline = polygon([[lip - cone * 0.4 mm, 0.4 mm], [19.5 mm, 0.4 mm], [19 mm, 3.6 mm], [lip - cone * 3.6 mm, 3.6 mm]]) }
+  rib = extrude(rib_plan, 1.2 mm)
+  ribs = spin(rib, count: 6, about: z)
   let pitch = 2 * pi * r_out / 12
   let d = pitch / 2 - strip / sqrt(2)
   // Malla en rombo: dos familias de tiras a 45 grados
@@ -35,7 +46,7 @@ part "Jaula de la turbina" {
   sketch head_plan on xy(9 mm) { outline = repeat(circle(d: 4.4 mm), at: bolts) }
   head_room = cut(head_plan, depth: 7.2 mm)
   lug_holes = hole(lugs.end, at: bolts, d: 2.2 mm)
-  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, -pull], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_tops = axis(lug_holes, at: lugs.end)
   frame print_bed = place(origin: [0, 0, high + 2 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

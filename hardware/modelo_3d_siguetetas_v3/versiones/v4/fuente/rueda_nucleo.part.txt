@@ -1,0 +1,25 @@
+partdown 3
+part "Núcleo de rueda" {
+  material "PETG"
+  color "#f2f0ea"
+  made by print(walls: 1, infill: 100)
+  or made by print(walls: 1, infill: 100), material "PLA"
+  // why: el usuario fabrica sus propias ruedas
+  param od = 14 mm in 13..17 mm "Diámetro del núcleo"
+  param wall = 0.6 mm in 0.4..1.2 mm "Pared"
+  param length = 41 mm in 30..42 mm "Largo"
+  // rough: eje de 3 mm según la tienda; medir el eje y ajustar para que entre a presión ligera
+  param bore = 3 mm in 2.9..3.1 mm "Barreno del eje"
+  let r = od / 2
+  sketch drum_plan on xy { outline = circle(d: od) - circle(d: od - 2 * wall) }
+  drum = extrude(drum_plan, length)
+  // El cubo se abre en cono hasta la pared: así el golpe pasa del eje al tambor sin despegar las capas
+  sketch cone_plan on xz { outline = polygon([[0, 0], [r, 0], [r, 1 mm], [4 mm, 2.8 mm], [3.5 mm, 8 mm], [r - wall - 0.2 mm, 13 mm], [r, 13 mm], [r, 14 mm], [r - wall, 14 mm], [0, 8.6 mm]]) }
+  hub = revolve(cone_plan, axis: y)
+  shaft_hole = hole(hub.near([0, 1 mm, 0]), at: [0, 0], d: bore, depth: 7 mm)
+  // Un anillo por dentro evita que la punta se aplaste
+  sketch lip_plan on xz { outline = polygon([[r - wall - 0.1 mm, length - 2.4 mm], [r - wall, length - 2.4 mm], [r, length - 2.4 mm], [r, length], [r - wall - 0.9 mm, length], [r - wall - 0.9 mm, length - 1 mm]]) }
+  lip = revolve(lip_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

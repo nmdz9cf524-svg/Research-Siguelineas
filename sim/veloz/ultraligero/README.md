@@ -34,11 +34,12 @@ Componentes originales sobre la PCB-chasis. `disenos/siguetetas_v3.json` sale de
 | | Normal | Malo |
 |---|---|---|
 | Original (`anterior`), 500 vueltas, semilla 501 | 10.58 s, 493/500 | 11.41 s, 489/500 |
-| **V3**, las mismas | **9.60 s, 500/500** | **10.68 s, 500/500** |
+| **V3**, las mismas | **9.60 s, 500/500** | **10.67 s, 499/500** |
 
 | Archivo | Qué trae |
 |---|---|
 | `resultados/siguetetas_v3_final.json` | Ajustes elegidos |
+| `resultados/examen_v3_rev4.txt` | Las mismas 500 vueltas con la masa de la v4 del CAD, la vigente |
 | `resultados/examen_v3.txt` | Examen de 500 vueltas, con los ajustes que no se eligieron |
 | `resultados/maniobras_v3.json`, `trazo_v3.txt`, `vuelta_v3.png` | Maniobras y vuelta típica |
 | `resultados/sensibilidad_v3.txt` | Un supuesto a la vez, 200 vueltas, con `sensibilidad_v3.sh` |

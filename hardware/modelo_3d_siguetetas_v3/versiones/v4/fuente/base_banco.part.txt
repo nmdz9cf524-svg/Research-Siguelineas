@@ -1,0 +1,27 @@
+partdown 3
+part "Base de banco" {
+  material "PETG"
+  color "#e9b91c"
+  made by print(walls: 3, infill: 40)
+  // El robot se amarra aquí para probar motores y turbina: ruedas al aire y rejilla libre
+  param height = 45 mm in 42..55 mm "Altura"
+  sketch foot_plan on xy { outline = rect(100 mm, 130 mm, center: [0, -64 mm], corner: 6 mm) + rect(150 mm, 30 mm, center: [0, -45 mm], corner: 6 mm) - rect(41 mm, 41 mm, center: [0, -38.5 mm]) - repeat(circle(d: 5.4 mm), at: [[64 mm, -45 mm], [-64 mm, -45 mm]]) }
+  foot = extrude(foot_plan, 4 mm)
+  // Cuadro donde se apoya el marco del faldón; las aletas cuelgan por fuera
+  sketch wall_plan on xy { outline = rect(52 mm, 52 mm, center: [0, -38.5 mm], corner: 1 mm) - rect(41 mm, 41 mm, center: [0, -38.5 mm]) }
+  walls = extrude(wall_plan, height)
+  sketch strap_room on xy(height) { outline = rect(12 mm, 8 mm, center: [-12 mm, -14 mm]) }
+  strap_rooms = cut(strap_room, depth: 3 mm)
+  // Un poste bajo cada brazo, con ojal para un cincho de 2.5 mm
+  sketch post_plan on xy { outline = repeat(rect(9 mm, 12 mm, corner: 1 mm), at: [[24.5 mm, -112 mm], [-24.5 mm, -112 mm]]) }
+  posts = extrude(post_plan, height + 0.3 mm)
+  sketch eye_plan on yz(40 mm) { outline = rect(4 mm, 2.4 mm, center: [-112 mm, height - 8 mm]) }
+  eyes = cut(eye_plan, depth: 80 mm)
+  // Rendijas de 5 mm: pasa el aire, no los dedos
+  sketch slot_x on yz(40 mm) { outline = repeat(rect(5 mm, 17 mm, corner: 1 mm), at: row(from: [-54.5 mm, 14 mm], to: [-22.5 mm, 14 mm], count: 5)) }
+  slots_x = cut(slot_x, depth: 80 mm)
+  sketch slot_y on xz(70 mm) { outline = repeat(rect(5 mm, 17 mm, corner: 1 mm), at: row(from: [-16 mm, 14 mm], to: [16 mm, 14 mm], count: 5)) }
+  slots_y = cut(slot_y, depth: 65 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

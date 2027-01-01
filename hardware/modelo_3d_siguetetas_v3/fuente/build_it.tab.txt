@@ -405,7 +405,7 @@
   },
   {
    "title": "Coloca turbina, soporte y jaula",
-   "note": "Revisa que el rotor gire libre y no quede nada suelto adentro.\nEl soporte trae la rejilla: la punta del rotor debe quedar al menos 2 mm arriba de ella.\nDos tornillos sujetan el soporte por abajo y cuatro la jaula por arriba.\nNo uses la turbina sin las dos.\nEntre turbina y jaula hay un juego de 0.2 a 0.4 mm. Quítalo con tres tiras de cinta Kapton entre el labio de la turbina y la jaula, sin tapar la entrada de aire.\nSin batería, empújala con la mano: no debe girar ni subir. Entre el motor de la turbina y la reja de arriba deben quedar al menos 2 mm. Si no, corrige la altura de la jaula antes de encenderla.",
+   "note": "Revisa que el rotor gire libre y no quede nada suelto adentro.\nEl soporte trae la rejilla: la punta del rotor debe quedar al menos 2 mm arriba de ella.\nDos tornillos sujetan el soporte por abajo y cuatro la jaula por arriba.\nNo uses la turbina sin las dos.\nSeis costillas de la jaula aprietan la turbina al atornillar. Aprieta los cuatro tornillos parejo, poco a poco.\nSin batería, empuja la turbina con la mano: no debe girar ni subir, y el rotor debe girar libre. Si queda floja, pon cinta Kapton en las costillas. Si no baja, líjalas.\nEntre el motor de la turbina y la reja de arriba deben quedar al menos 2 mm.",
    "moves": [
     {
      "add": "soporte_turbina",
@@ -431,7 +431,8 @@
     {
      "add": "jaula",
      "on": "soporte_turbina",
-     "from": "+z"
+     "from": "+z",
+     "by": "press"
     },
     {
      "add": "tornillos_jaula",
@@ -538,7 +539,7 @@
   },
   {
    "title": "Cablea la corriente",
-   "note": "Batería (+), fusible de 20 A, ESC. En ese orden.\nDespués del fusible de 20 A sale el ramal: fusible de 5 A, y de ahí drivers y regulador.\nLa mitad del XT30 que va al fusible es la que entra en la batería, normalmente la macho.\nEse conector es el corte de corriente. Con sus 4 cm de cable libre, sácalo por la orilla de atrás de la placa, lejos de las llantas, y ponle una pestaña de cinta roja a cada mitad. En el dibujo aparece sobre la batería: no lo dejes ahí.\nAmarra fusibles y cables con cinchos, lejos de las llantas.",
+   "note": "Batería (+), fusible de 20 A, ESC. En ese orden.\nDespués del fusible de 20 A sale el ramal: fusible de 5 A, y de ahí drivers y regulador.\nLa mitad del XT30 que va al fusible es la que entra en la batería, normalmente la macho.\nEse conector es el corte de corriente. Va parado en la orilla de atrás: pega la mitad del fusible al refuerzo con cinta doble cara y amarra su cable con un cincho. La mitad de la batería queda suelta y sale de lado.\nDeja unos 4 cm de cable libre y ponle una pestaña de cinta roja a cada mitad.\nAmarra fusibles y cables con cinchos, lejos de las llantas.",
    "moves": [
     {
      "add": [
@@ -551,8 +552,8 @@
     },
     {
      "add": "xt30",
-     "on": "fusible",
-     "from": "+z"
+     "on": "refuerzo_atras",
+     "from": "+y"
     }
    ]
   },
@@ -591,11 +592,11 @@
   },
   {
    "title": "Pon la alarma",
-   "note": "Va sobre la batería, con velcro. No debe tapar el XT30: es el corte de corriente y va por fuera, atrás. Pesa 9 g. Se conecta al balanceador.\nPonla en 3.5 V por celda y úsala en todas las pruebas.\nPara correr sin ella, quítala, mide la batería después de cada carrera y deja el conector del balanceador cubierto con Kapton.\nPégalo a la batería, lejos de las llantas: que ningún contacto quede al aire.",
+   "note": "Va sobre la batería, con velcro. No debe tapar el XT30, que queda atrás. Pesa 9 g. Se conecta al balanceador.\nPonla en 3.5 V por celda y úsala en todas las pruebas.\nPara correr sin ella, quítala, mide la batería después de cada carrera y deja el conector del balanceador cubierto con Kapton.\nPégalo a la batería, lejos de las llantas: que ningún contacto quede al aire.",
    "moves": [
     {
      "add": "alarma",
-     "on": "xt30",
+     "on": "bateria",
      "from": "+z"
     }
    ]

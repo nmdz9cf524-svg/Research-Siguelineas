@@ -1,0 +1,33 @@
+pieza,cantidad,masa_total_g,x_lateral_mm,adelante_del_eje_mm,altura_mm,porcentaje
+Motor JSumo ProFast 5900 rpm,2,56,0.0,0.0,10.0,27.6
+Batería LiPo 2S 400 mAh,1,21,-1.8,-0.0,13.7,10.3
+Turbina EDF 30 mm,1,19,-0.0,33.5,35.8,9.4
+PCB chasis,1,14.51,1.9,50.0,6.4,7.1
+Regleta JSumo XLINE 16 V2,1,8,0.0,168.3,5.1,3.9
+Cables y soldadura (supuesto),1,8.0,0.0,30.0,10.0,3.9
+ESC 35 A,1,7.9,-53.8,22.5,7.8,3.9
+STM32 Black Pill,1,6,-1.6,65.5,14.5,3.0
+Abrazadera de motor,2,5.76,-0.0,-0.0,9.5,2.8
+Rueda loca de bola,1,5,0.0,138.0,6.1,2.5
+Fusible principal de 20 A,1,5,24.6,-0.0,13.6,2.5
+Núcleo de rueda,2,4.7,0.0,0.0,10.0,2.3
+Jaula de la turbina,1,4.63,0.0,33.5,39.6,2.3
+Soporte de turbina,1,4.41,-0.0,33.5,8.2,2.2
+Piel de silicón,2,4.13,0.0,0.0,10.0,2.0
+Bluetooth HC-05,1,4,29.8,32.8,8.1,2.0
+Refuerzo de PCB,5,3.26,-1.7,69.9,9.2,1.6
+Fusible de 5 A,1,3,-26.2,-0.0,12.7,1.5
+Regulador 5 V,1,3,49.6,43.0,8.2,1.5
+Rotor de la turbina,1,2.8,-0.0,33.5,19.3,1.4
+Espuma de rueda,2,2.15,0.0,0.0,10.0,1.1
+Giroscopio BMI270,1,2,-9.0,65.5,7.7,1.0
+Módulo de inicio infrarrojo,1,2,-29.7,22.6,9.0,1.0
+Driver DRV8874,2,1.8,53.5,25.4,7.8,0.9
+Faldón de cinta americana,1,1.62,0.2,42.4,3.1,0.8
+Conector XT30 acoplado,1,1.5,-0.0,-18.6,12.1,0.7
+Tornillo M2 de nylon,20,0.77,-0.0,42.1,10.6,0.4
+Botón de arranque,1,0.4,-24.8,51.3,10.0,0.2
+Cinta de batería,1,0.33,-12.0,0.8,13.5,0.2
+Tuerca M2 de nylon,12,0.2,-0.0,51.5,5.6,0.1
+Asiento de la rueda loca,1,0.15,-0.0,138.0,7.4,0.1
+TOTAL,,203.0,-0.66,26.8,13.02,100

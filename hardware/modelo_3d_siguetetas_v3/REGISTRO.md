@@ -24,7 +24,8 @@ Cada arreglo se reajustó y corrió 200 vueltas nuevas. Pesos estimados, no de C
 |---|---|---|---|---|---|
 | v1 | 192.6 g | 32, 35, 49 Hz | Una sola placa de 1.0 mm sustituye chasis, cuna, guías, tubos y portasensor | Los brazos y la zona de motores se doblan; abrazadera con margen 0.4 | Descartada |
 | v2 | 192.2 g | 39, 90, 105 Hz | Placa de 0.8 mm con refuerzos de canto: el doble de rígida con el mismo peso | Cinco piezas más que soldar | Base de la v3 |
-| **v3** | **194.7 g**² | 38, 88, 104 Hz | Piezas impresas que pasan la prueba por capas; cobre contado; ranuras fabricables | 2.5 g más, de los que 2.1 son cobre que antes no se contaba | **Final** |
+| **v3** | **194.7 g**² | 38, 88, 104 Hz | Piezas impresas que pasan la prueba por capas; cobre contado; ranuras fabricables | 2.5 g más, de los que 2.1 son cobre que antes no se contaba | Sustituida por la v4 |
+| **v4** | **195.0 g**² | Recalculando | La jaula aprieta la turbina; 5 mm libres sobre su motor; XT30 atrás y destapado | 0.3 g más; en día difícil completa 499 de 500, antes 500 | **Final** |
 
 ¹ Sin alarma ni cables. ² Con cobre en la placa; las otras no lo cuentan.
 
@@ -43,4 +44,4 @@ Cada arreglo se reajustó y corrió 200 vueltas nuevas. Pesos estimados, no de C
 
 ## Por qué parar aquí
 
-Quitar 10 g más vale unas 0.1 s por vuelta (`sim/veloz/ultraligero/resultados/sensibilidad_v3.txt`). De los 194.7 g, 148.4 son componentes que no se tocan y 11 son ruedas. Lo que queda por quitar son décimas de gramo. En cambio, la inercia del motor, el agarre y el par, que nadie ha medido, mueven de 0.4 a 1.2 s. **Lo siguiente útil es medir, no aligerar.**
+Quitar 10 g más vale unas 0.1 s por vuelta (`sim/veloz/ultraligero/resultados/sensibilidad_v3.txt`). De los 195.0 g, 148.4 son componentes que no se tocan y 11 son ruedas. Lo que queda por quitar son décimas de gramo. En cambio, la inercia del motor, el agarre y el par, que nadie ha medido, mueven de 0.4 a 1.2 s. **Lo siguiente útil es medir, no aligerar.**

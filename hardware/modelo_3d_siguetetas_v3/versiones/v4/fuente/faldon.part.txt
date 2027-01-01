@@ -1,0 +1,39 @@
+partdown 3
+part "Faldón de cinta americana" {
+  material "Duct tape" (density: 1000 kg/m3)
+  color "#8f949b"
+  made by cut
+  // why: el usuario pidió un cuadro de cinta americana con unos 2 cm flexibles por lado
+  param side = 53 mm in 50..58 mm "Lado del cuadro pegado a la placa"
+  // rough: espesor típico de la cinta; medir el rollo
+  let thick = 0.3 mm
+  let c = -38.5 mm
+  let near = side + 16 mm
+  let out = side + 38 mm
+  // Se dibuja despegado del piso; la cinta real es flexible y baja hasta tocarlo
+  let drop = 3.8 mm
+  let fall = 5 mm
+  sketch band_plan on xy { outline = rect(side, side, center: [0, c]) - rect(side - 12 mm, side - 12 mm, center: [0, c], corner: 1 mm) }
+  band = extrude(band_plan, thick, down: true)
+  sketch top_o on xy { outline = rect(side, side, center: [0, c]) }
+  sketch mid_o on xy(-drop) { outline = rect(near, near, center: [0, c]) }
+  flaps = loft([top_o, mid_o])
+  sketch low_a on xy(-drop) { outline = rect(near, near, center: [0, c]) }
+  sketch low_b on xy(-fall) { outline = rect(out, out, center: [0, c]) }
+  tips = loft([low_a, low_b])
+  sketch top_i on xy(-thick) { outline = rect(side, side, center: [0, c]) }
+  sketch mid_i on xy(-drop - thick) { outline = rect(near, near, center: [0, c]) }
+  inside = cut(loft: [top_i, mid_i])
+  sketch low_c on xy(-drop - thick) { outline = rect(near, near, center: [0, c]) }
+  sketch low_d on xy(-fall - thick) { outline = rect(out, out, center: [0, c]) }
+  inside_tips = cut(loft: [low_c, low_d])
+  sketch hollow_plan on xy(-6 mm) { outline = rect(side - 12 mm, side - 12 mm, center: [0, c], corner: 1 mm) }
+  hollow = cut(hollow_plan)
+  // Recorte junto a los motores
+  sketch motor_plan on xy { outline = rect(40 mm, 40 mm, center: [50.5 mm, 5.3 mm]) + rect(40 mm, 40 mm, center: [-50.5 mm, 5.3 mm]) }
+  motor_room = cut(motor_plan)
+  // Recortes: tobera, tornillos, cinta de la batería y pines de la Black Pill
+  sketch mouth_plan on xy { outline = circle(d: 37 mm, center: [0, -33.5 mm]) + repeat(circle(d: 5 mm), at: [[15.6 mm, -49.1 mm], [-15.6 mm, -17.9 mm]]) + rect(10 mm, 6 mm, center: [-12 mm, -12 mm]) + rect(60 mm, 2 mm, center: [0, -57.9 mm]) }
+  mouth = cut(mouth_plan, depth: 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

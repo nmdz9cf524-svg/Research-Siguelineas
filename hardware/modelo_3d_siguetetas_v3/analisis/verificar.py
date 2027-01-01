@@ -13,9 +13,9 @@ for n in 'motor sensor rueda_loca bateria turbina rotor esc blackpill giroscopio
     a, b = (open(f'{d}/{n}.part.txt').read() for d in (O, R + '/fuente')); di(a == b, f'pieza comprada sin cambios: {n}')
 # 2. original intacto
 ok = all(hashlib.sha256(open(os.path.join(R, '..', 'modelo_3d_siguetetas', l.split()[1]), 'rb').read()).hexdigest() == l.split()[0] for l in open(R + '/versiones/respaldo_original.sha256') if not l.split()[1].endswith('README.md')); di(ok, 'archivos del diseño original sin tocar (menos su README)')
-# 3. fuente final = versión 3
+# 3. fuente final = versión 4
 import glob
-di(all(open(f).read() == open(f.replace('/fuente/', '/versiones/v3/fuente/')).read() for f in glob.glob(R + '/fuente/*.part.txt') + [R + '/fuente/main.asm.txt']), 'fuente/ y versiones/v3 son iguales')
+di(all(open(f).read() == open(f.replace('/fuente/', '/versiones/v4/fuente/')).read() for f in glob.glob(R + '/fuente/*.part.txt') + [R + '/fuente/main.asm.txt']), 'fuente/ y versiones/v4 son iguales')
 # 4. placa de KiCad contra el STEP
 P = leer(R + '/salida/siguetetas_v3.step'); s = [k for n, k in P if n == 'PCB chasis'][0]; z = s.BoundingBox().zmax; f = max((f for f in s.Faces() if abs(f.normalAt().z) > .99 and abs(f.Center().z - z) < .01), key=lambda f: f.Area()); xy = lambda p: (p.x, p.y)
 k = json.loads(subprocess.run(['/usr/bin/python3', '-c', '''

@@ -34,7 +34,7 @@
   },
   {
    "name": "Máxima",
-   "value": "{1.750 m/s as speed (m/s):2}"
+   "value": "{1.737 m/s as speed (m/s):2}"
   },
   {
    "name": "Vueltas completas",
@@ -43,12 +43,12 @@
   },
   {
    "name": "Día difícil",
-   "value": "10.68 s",
+   "value": "10.67 s",
    "note": "Menos agarre, batería baja y sensores con más ruido. El original: 11.41 s."
   },
   {
    "name": "Completas, día difícil",
-   "value": "500 de 500",
+   "value": "499 de 500",
    "note": "Original: 489 de 500."
   },
   {
