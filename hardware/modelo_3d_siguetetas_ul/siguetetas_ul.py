@@ -11,8 +11,8 @@ DENS = dict(ABS=1.05, PETG=1.27, FR4=1.85, carbono=1.60, nylon=1.01, aluminio=2.
 
 CONFIG = {
     # motor: cuerpo (x, z), largo del cuerpo, chaflán, masa, largo del eje
-    'hpcb': dict(mx=12., mz=10., ml=25., mc=0., mg=9.5, eje=9., via=160., ty=28.5),
-    'profast': dict(mx=15., mz=15., ml=40.4, mc=2.5, mg=28., eje=8.26, via=185., ty=26.8),
+    'hpcb': dict(mx=12., mz=10., ml=25., mc=0., mg=9.5, eje=9., via=185., ty=28.5),
+    'profast': dict(mx=15., mz=15., ml=40.4, mc=2.5, mg=28., eje=8.26, via=190., ty=28.5),
 }
 
 def B(x0, x1, y0, y1, z0, z1): return cq.Workplane('XY').box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
@@ -30,10 +30,11 @@ class Robot:
             pcb=.6, zp=6.,      # espesor de la placa y altura de su cara de abajo
             t=1.,               # pared de la viga
             llanta=40.,         # largo de la llanta
-            barra=1.5,          # ancho de las barras de la rejilla
+            barra=1.2,          # ancho de las barras de la rejilla
+            cuello=11.,         # cuánto abraza la viga al tubo por delante del motor
             sube=7.,            # de la placa al labio de la turbina
             jaula_h=59.4)       # altura de la rejilla de arriba
-        s.p.update(CONFIG[cual]); s.p.update(k); s.P = {}; s.construir()
+        s.p.update(CONFIG[cual]); s.p.update(json.loads(os.environ.get('PARAM', '{}'))); s.p.update(k); s.P = {}; s.construir()
 
     def add(s, n, sol, grupo, mat, g=None, color=(.6, .6, .6)):
         v = sol.val() if isinstance(sol, cq.Workplane) else sol
@@ -44,7 +45,7 @@ class Robot:
         p = s.p; NAR, BLA, GRI, VER, NEG = (.96, .42, .15), (.93, .91, .85), (.75, .78, .8), (.1, .35, .25), (.15, .16, .18)
         b2 = p['via'] / 2; W = p['llanta']; yf = b2 - W / 2 - 2.5    # cara del motor
         zt = p['zp'] + p['pcb']; mx, mz, ml = p['mx'] / 2, p['mz'] / 2, p['ml']; ty, tz = p['ty'], zt + 2.1; ft = p['ft']; t = p['t']
-        s.yf, s.zt, s.tz = yf, zt, tz
+        s.yf, s.zt, s.tz = yf, zt, tz; s.boca = mx + .15 + t + p['cuello']
         # ---- ruedas y motores
         for l, f in (('izq', lambda q: q), ('der', espejo)):
             c = cq.Workplane('XZ', origin=(0, yf, 0)).center(0, 10).rect(2 * mx, 2 * mz)
@@ -59,9 +60,9 @@ class Robot:
         bz = 6.0; s.add('bateria', B(-10.3, 10.3, -22.4, 17.3, bz, bz + 13.5).edges('|Z').fillet(1.5), 'batería', '-', 21., (.18, .39, .79))
         # ---- viga: caja de la batería + fundas de los motores, una sola pieza
         xi, yi = 10.65, 22.6; zc = 15.5
-        caja = B(-xi - t, xi + t, -yi - t, yi + t, bz - .8, zc).cut(B(-xi, xi, -yi, yi, bz, 40))
+        caja = B(-xi - t - .4, xi + t, -yi - t, yi + t, bz - .8, zc).cut(B(-xi, xi, -yi, yi, bz, 40))
         caja = caja.cut(B(5.5, xi, -yi, yi, 0, bz + .1))                                     # el faldón sube por aquí
-        for y in (-13.5, 0, 13.5): caja = caja.cut(B(-7.5, 7, y - 4.75, y + 4.75, 0, bz + .1).edges('|Z').fillet(1.4))   # piso aligerado
+        for y in (-13.5, 0, 13.5): caja = caja.cut(B(-5.9, 7, y - 4.75, y + 4.75, 0, bz + .1).edges('|Z').fillet(1.4))   # piso aligerado
         caja = caja.cut(B(-4.5, 4.5, yi - 1, yi + 3, 10.5, 30)).cut(B(-4.5, 4.5, -yi - 3, -yi + 1, 10.5, 30))   # salen cables: potencia y balanceo
         gx, gz = mx + .15, mz + .15; zb, za = 10 - gz - t, 10 + gz + t; zb = max(zb, 1.6)
         y_in = yi + t - .01; fu = B(-gx - t, gx + t, y_in, yf - 1, zb, za)
@@ -72,23 +73,25 @@ class Robot:
         hueco = hueco.cut(B(-gx, -gx + 1.2, tope - 1.2, tope, 0, 30)).cut(B(gx - 1.2, gx, tope - 1.2, tope, 0, 30))   # topes: el motor no se mete
         # funda del tubo de carbono: atraviesa la viga de lado a lado
         tubo = CX(ty, tz, -gx - t, gx + t + 5, 6.2).intersect(B(-40, 40, 0, 60, zt + .05, 30)) if zt + .05 < tz - 2 else None
-        cana = CX(ty, tz, -gx - t, gx + t + 5.5, 6.2).cut(B(gx + t, 40, 0, 60, 0, zt + .02))
+        cana = CX(ty, tz, -gx - t, s.boca, 7.4).union(CX(ty, tz, -3, s.boca, 8.4)).union(B(-gx - t, gx + t, y_in, ty, tz - 2.8, tz + 2.8))
         # esquina entre caja y funda
         za_ = za
         cart = cq.Workplane('XY').polyline([(gx, y_in), (xi + t, y_in), (xi + t, y_in - .5), (xi + t, y_in + .2), (gx + t, y_in + 5.5), (gx, y_in + 5.5)]).close().extrude(min(za, zc) - (bz - .8)).translate((0, 0, bz - .8))
         cart = cart.union(cart.mirror('YZ'))
+        # escuadra por encima de la placa: lleva el momento del tubo a la pared de enfrente de la caja
+        cart = cart.union(cq.Workplane('XY').polyline([(xi + t - .1, 11), (xi + t - .1, ty), (s.boca, ty), (s.boca, ty - 3.2)]).close().extrude(tz + 3 - zt - .1).translate((0, 0, zt + .1)))
         # aligerado: ventanas en las caras de arriba y abajo de la funda, donde casi no trabaja
         fu = fu.cut(hueco)
         n = max(1, int((yf - 1 - (ty + 5)) // 9)); paso = (yf - 4 - (ty + 4.5)) / n; tor = yf - 5.
         vent = None
         for i in range(n):
-            yc = ty + 4.5 + paso * (i + .5); v = B(-gx + 1.6, gx - 1.6, yc - paso / 2 + .9, yc + paso / 2 - .9, 0, 9)
+            yc = ty + 4.5 + paso * (i + .5); v = B(-gx + 2, gx - 2, yc - paso / 2 + 1, yc + paso / 2 - 1, 0, 9).edges('|Z').fillet(2.4)
             vent = v if vent is None else vent.union(v)
-            if yc + paso / 2 < tor - 2.5: vent = vent.union(B(-gx + 1.6, gx - 1.6, yc - paso / 2 + .9, yc + paso / 2 - .9, 11, 30))
+            if yc + paso / 2 < tor - 2.5: vent = vent.union(B(-gx + 2, gx - 2, yc - paso / 2 + 1, yc + paso / 2 - 1, 11, 30).edges('|Z').fillet(2.4))
         fu = fu.cut(vent)
         # M2 que aprieta la caja de engranes, y oreja que sujeta la placa
         fu = fu.union(CZ(0, tor, za - .6, za + 2.2, 5)).cut(CZ(0, tor, 10 + gz - .5, 40, 1.7))
-        ox, oy = gx + t + 6.3, ty + 6.1
+        ox, oy = gx + t + 6.3, ty + 6.8
         oreja = B(gx + .2, ox, oy - 2.9, oy + 2.9, zt, zt + 1.8).union(CZ(ox, oy, zt, zt + 1.8, 5.8)).cut(CZ(ox, oy, 0, 30, 2.2))
         lado = fu.union(cana).union(cart).union(oreja).cut(CX(ty, tz, -40, 40, 4.1))
         if p['mc']: lado = lado.cut(hueco.intersect(B(-40, 40, tope, 200, 0, 40)))
@@ -100,10 +103,10 @@ class Robot:
         # asas para la cinta que sujeta la batería, en la pared de atrás y la de enfrente
         for sx in (-1, 1): viga = viga.cut(B(min(sx * (xi - 1), sx * (xi + t + 1)), max(sx * (xi - 1), sx * (xi + t + 1)), -4.2, 4.2, 12.6, 13.8))
         s.viga_info = dict(tor=tor, za=za, ox=ox, oy=oy)
-        s.add('viga', viga, 'chasis impreso', 'ABS', None, NAR)
-        s.add('cinta_bateria', B(-xi - t - .6, xi + t + .6, -4, 4, 19.5, 20.1).union(B(-xi - t - .6, -xi - t, -4, 4, 12.7, 20.1)).union(B(xi + t, xi + t + .6, -4, 4, 12.7, 20.1)), 'fijación', 'velcro', None, NEG)
+        s.add('viga', viga, 'chasis impreso', 'PETG', None, NAR)
+        s.add('cinta_bateria', B(-xi - t - 1., xi + t + .6, -4, 4, 19.5, 20.1).union(B(-xi - t - 1., -xi - t - .4, -4, 4, 12.7, 20.1)).union(B(xi + t, xi + t + .6, -4, 4, 12.7, 20.1)), 'fijación', 'velcro', None, NEG)
         # ---- PCB
-        x0 = xi + t + .2; xl = 67.5; yw = 46.; xn = 92.; yn = 31.5
+        x0 = xi + t + .2; xl = 67.5; yw = 46.6; xn = 92.; yn = 31.5
         pts = [(x0, -yw), (xl, -yw), (xl + 5, -yn), (xn, -yn), (xn, yn), (xl + 5, yn), (xl, yw), (x0, yw)]
         placa = cq.Workplane('XY').polyline(pts).close().extrude(p['pcb']).translate((0, 0, p['zp'])).edges('|Z').fillet(1.5)
         placa = placa.cut(CZ(ft, 0, 0, 20, 36.4))
@@ -111,6 +114,7 @@ class Robot:
         ventanas = [(20.5, 46, 33.2, 41.5), (51, 65, 33.5, 40.5), (22, 33, -43.5, -33.5), (38, 49, -43.5, -33.5), (54, 65, -42, -33.5), (80, 89, 1, 22.5), (80, 89, -22.5, -5), (60, 71, -23, -3), (60, 71, 3, 23)]
         for a, c, d, e in ventanas: placa = placa.cut(B(a, c, d, e, 0, 20).edges('|Z').fillet(1.5))
         for q in (1, -1):
+            placa = placa.cut(B(0, s.boca + .3, q * ty - 3.9, q * ty + 3.9, 0, 20))      # muesca para el cuello de la viga
             placa = placa.cut(CZ(ox, q * oy, 0, 20, 2.2))
             for x in (57.5, 87): placa = placa.cut(B(x - 1.5, x + 1.5, q * ty - 3.3, q * ty - 2.2, 0, 20)).cut(B(x - 1.5, x + 1.5, q * ty + 2.2, q * ty + 3.3, 0, 20))
         s.add('pcb', placa, 'placa', 'FR4', None, VER)
@@ -128,20 +132,21 @@ class Robot:
         reg = reg.union(B(xs - 19, xs - 18.3, -9.2, 9.2, zs + 1.4, zs + 6.6))
         s.add('regleta', reg, 'regleta', '-', 8., (.94, .94, .95))
         # puente: une los dos tubos, la regleta y el patín. El patín va enfrente y recibe los golpes
-        zr = zs + 1.6; xb = xs - 9.3; h = 2.6; z1 = zr + .1
-        pu = B(xb - 2.3, xb + 2.3, -ty, ty, z1, z1 + h)
+        zr = zs + 1.6; xb = xs - 9.3; h = 4.6; z1 = zr + .1
+        pu = B(xb - 1.8, xb + 1.8, -ty, ty, z1, z1 + h)
         for u in (9.95, -9.95): pu = pu.union(CZ(xb, u, z1, z1 + h, 6.4))
-        arm = cq.Workplane('XY').polyline([(xs + 6.5, -4.), (xs + 6.5, 4.), (xs + 2.6, 5.2), (xb + 1, ty - .5), (xb - 1, ty - 4.2), (xs - .6, 0), (xb - 1, -ty + 4.2), (xb + 1, -ty + .5), (xs + 2.6, -5.2)]).close().extrude(h).translate((0, 0, z1))
+        arm = cq.Workplane('XY').polyline([(xs + 6.5, -4.), (xs + 6.5, 4.), (xs + 2.6, 5.2), (xb + 1, ty - .5), (xb + 1, ty - 8), (xs + 1.2, 0), (xb + 1, -ty + 8), (xb + 1, -ty + .5), (xs + 2.6, -5.2)]).close().extrude(h).translate((0, 0, z1))
         pu = pu.union(arm)
         for q in (1, -1):
-            fun = B(xb - 7, xs + .6, q * ty - 3.1, q * ty + 3.1, z1, tz + 3.0).edges('|X and >Z').fillet(1.6); pu = pu.union(fun)
+            fun = B(xb - 9, xs + .6, q * ty - 3.5, q * ty + 3.5, z1, tz + 4.2).edges('|X and >Z').fillet(2.2); pu = pu.union(fun)
+            pu = pu.union(B(xb - 9, xb + 2.4 - 4.3, q * ty - 3.5, q * ty + 3.5, tz - 3.8, z1 + .1))      # labio de abajo, detrás de la regleta
         pu = pu.union(B(xs + 2.9, xs + 7.6, -4.5, 4.5, .35, z1 + h).edges('|Y and <Z').fillet(1.1))         # pie del patín, despega 0.35 mm para la cinta PTFE
-        for q in (1, -1): pu = pu.cut(CX(q * ty, tz, 0, xt + .1, 4.1)).cut(B(0, xb - 7.0, q * ty - 5, q * ty + 5, 0, 30))
-        for u in (9.95, -9.95): pu = pu.cut(CZ(xb, u, 0, 30, 2.2))
-        s.add('puente', pu, 'chasis impreso', 'ABS', None, NAR)
+        for q in (1, -1): pu = pu.cut(CX(q * ty, tz, 0, xt + .1, 4.1)).cut(B(0, xb - 9.0, q * ty - 5, q * ty + 5, 0, 30))
+        for u in (9.95, -9.95): pu = pu.cut(CZ(xb, u, 0, 30, 2.2)).cut(CZ(xb, u, z1 + 2.6, 30, 4.3))   # la cabeza va hundida
+        s.add('puente', pu, 'chasis impreso', 'PETG', None, NAR)
         s.add('patin_ptfe', B(xs + 4.1, xs + 6.4, -4.5, 4.5, 0, .34), 'apoyo delantero', 'PTFE', .05, BLA)
         for q, l in ((1, 'a'), (-1, 'b')):
-            x, y = xb, q * 9.95; s.add('m2x6_regleta_' + l, CZ(x, y, z1 + h, z1 + h + 1.6, 3.8).union(CZ(x, y, z1 + h - 6, z1 + h, 2)), 'fijación', 'nylon', None, BLA)
+            x, y = xb, q * 9.95; s.add('m2x6_regleta_' + l, CZ(x, y, z1 + 2.6, z1 + 4.2, 3.8).union(CZ(x, y, z1 - 3.4, z1 + 2.6, 2)), 'fijación', 'nylon', None, BLA)
             s.add('tuerca_regleta_' + l, cq.Workplane('XY').center(x, y).polygon(6, 4.6).extrude(-1.2).translate((0, 0, zs)).cut(CZ(x, y, 0, 30, 2.02)), 'fijación', 'nylon', None, BLA)
         # ---- soporte de turbina: rejilla + tobera + asiento, una sola pieza que entra por el hueco de la placa
         zl = zt + p['sube']; zg = zt - 3.2
@@ -167,7 +172,7 @@ class Robot:
         for sg, a_, b_ in ((1, ri, re), (-1, ri + .1, re - .1)):      # dos familias de tiras en hélice a 45 grados
             w = cq.Workplane('XY')
             for i in range(N):
-                u = 2 * math.pi * i / N + (.07 if sg < 0 else 0); cu_, su_ = math.cos(u), math.sin(u); h_ = 1.7 / 2
+                u = 2 * math.pi * i / N + (.07 if sg < 0 else 0); cu_, su_ = math.cos(u), math.sin(u); h_ = 2.3 / 2
                 w = w.polyline([(a_ * cu_ - k * h_ * su_, a_ * su_ + k * h_ * cu_) for k in (1, -1)] + [(b_ * cu_ - k * h_ * su_, b_ * su_ + k * h_ * cu_) for k in (-1, 1)]).close()
             w = w.twistExtrude(H + .6, sg * ang).translate((ft, 0, z2 - .3)); malla = w if malla is None else malla.union(w)
         ja = ja.union(malla)
@@ -192,6 +197,7 @@ class Robot:
         banda = B(xc - L0, xc + L0, -L0, L0, 5.65, 5.95).cut(B(xc - L0 + 6, xc + L0 - 6, -L0 + 6, L0 - 6, 0, 9)).cut(CZ(ft, 0, 0, 9, 36.4))
         f = f.cut(B(xc - L0 + 6, xc + L0 - 6, -L0 + 6, L0 - 6, 0, 9)).cut(B(xc - L0, xc + L0, -L0, L0, 5.6, 9)).union(banda).cut(B(-60, xi + t + .2, -80, 80, 1.9, 9)).cut(B(-60, gx + t + .3, -90, 90, zb - .25, 9)).cut(B(-60, 11.5, yf, 200, 0, 9)).cut(B(-60, 11.5, -200, -yf, 0, 9))
         for q in (1, -1): f = f.cut(CZ(ox, q * oy, 0, 9, 7)).cut(B(56, 59, q * ty - 3.5, q * ty + 3.5, 4.2, 9))
+        for q in (1, -1): f = f.cut(B(0, s.boca + .3, q * ty - 4.3, q * ty + 4.3, 4.3, 9))
         s.add('faldon', f, 'faldón', 'cinta', None, (.56, .58, .6))
         # ---- electrónica: pegada y soldada a la placa
         def mod(n, x0, x1, y0, y1, h, g, col, z=zt + .1, extra=None):
@@ -202,8 +208,8 @@ class Robot:
         zbp = zt + 6.1; xbp = 65.8
         pines = B(xbp - 7.62 - 1.25, xbp - 7.62 + 1.25, -25.2, 25.2, zt + .1, zbp).union(B(xbp + 7.62 - 1.25, xbp + 7.62 + 1.25, -25.2, 25.2, zt + .1, zbp)).union(B(xbp - 4.5, xbp + 4.5, 18.5, 26.4, zbp, zbp + 4.8))
         mod('blackpill', xbp - 10.4, xbp + 10.4, -26.4, 26.4, 3, 6., NEG, zbp, pines)
-        mod('esc_35a', 20, 47, 31.4 + .2, 43.6, 2.5, 7.9, NEG)
-        mod('drv8874_a', 20.2, 35.4, -45.6, -31.4, 2.9, .9, (.11, .36, .23)); mod('drv8874_b', 36, 51.2, -45.6, -31.4, 2.9, .9, (.11, .36, .23))
+        mod('esc_35a', 20, 47, 32., 44., 2.5, 7.9, NEG)
+        mod('drv8874_a', 20.2, 35.4, -46.1, -31.9, 2.9, .9, (.11, .36, .23)); mod('drv8874_b', 36, 51.2, -46.1, -31.9, 2.9, .9, (.11, .36, .23))
         mod('regulador_5v', 50, 67, 32.2, 43.2, 4, 1.5, (.12, .25, .56))
         mod('modulo_ir', 51.9, 67.2, -44.9, -32.3, 8, 2., (.7, .13, .16))
         mod('bluetooth', 78, 91, -1.8, 25.2, 2.6, 1.5, (.12, .37, .69)); mod('bmi270', 77.6, 90.9, -25., -2.2, 2.4, 2., (.12, .37, .69))
@@ -250,6 +256,16 @@ class Robot:
         a = cq.Assembly(name='Siguetetas_UL')
         for n, q in s.P.items(): a.add(q['s'], name=n, color=cq.Color(*q['color']))
         return a
+
+def cargar(cual='hpcb', **k):
+    """Robot ya armado; guarda los sólidos en una carpeta temporal mientras no cambien este archivo ni los parámetros"""
+    import hashlib, pickle, tempfile
+    h = hashlib.sha1((open(__file__).read() + cual + json.dumps(k, sort_keys=True) + os.environ.get('PARAM', '')).encode()).hexdigest()[:16]; f = f'{tempfile.gettempdir()}/siguetetas_ul_{h}'
+    if os.path.exists(f + '.pkl'):
+        r, P = pickle.load(open(f + '.pkl', 'rb')); r.P = {n: dict(q, s=cq.Shape.importBrep(f'{f}_{i}.brep')) for i, (n, q) in enumerate(P.items())}; return r
+    r = Robot(cual, **k)
+    for i, q in enumerate(r.P.values()): q['s'].exportBrep(f'{f}_{i}.brep')
+    P = r.P; r.P = {}; pickle.dump((r, {n: {a: b for a, b in q.items() if a != 's'} for n, q in P.items()}), open(f + '.pkl', 'wb')); r.P = P; return r
 
 REGLETA = "[[30.2,-2.6],[69.37,19.4],[69.37,26.6],[66.2,29.8],[63.2,29.8],[26,7.1],[14,7.1],[12.7,10.6],[12.7,21.4],[4.3,21.4],[3.4,34.15],[-3.4,34.15],[-4.3,21.4],[-12.7,21.4],[-12.7,10.6],[-14,7.1],[-26,7.1],[-63.2,29.8],[-66.2,29.8],[-69.37,26.6],[-69.37,19.4],[-30.2,-2.6]]"
 

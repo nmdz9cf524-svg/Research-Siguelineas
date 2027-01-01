@@ -1,0 +1,18 @@
+{
+ "motor": "profast",
+ "masa": 0.2055,
+ "com": 0.026,
+ "altura": 0.0129,
+ "inercia": 0.0008988,
+ "loca": 0.1852,
+ "via": 0.19,
+ "ancho": 0.04,
+ "mu": 0.9,
+ "mu_loca": 0.15,
+ "com_turbina": 0.036,
+ "sensor": 0.18,
+ "imu": [
+  0.084,
+  -0.014
+ ]
+}

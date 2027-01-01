@@ -1,0 +1,24 @@
+/tmp/claude-0/s/731287585349/scratchpad/r/ul_pf.json gen 48 [11.08, 10.7]
+/tmp/claude-0/s/731287585349/scratchpad/r/ul_pf_bola.json gen 46 [10.51, 10.68]
+/tmp/claude-0/s/731287585349/scratchpad/r/v0_hpcb.json gen 53 [9.49, 9.83]
+/tmp/claude-0/s/731287585349/scratchpad/r/v0.json gen 45 [10.94, 11.04]
+ul_pf                  normal 100/100 media 10.36 mejor 9.76 vmax 1.60 nariz_ms 0 A 0.55
+ul_pf_bola             normal 100/100 media 10.16 mejor 9.60 vmax 1.77 nariz_ms 0 A 0.60
+v0_hpcb                normal 100/100 media 9.11 mejor 8.71 vmax 1.73 nariz_ms 0 A 0.97
+v0                     normal 99/100 media 10.63 mejor 9.97 vmax 1.77 nariz_ms 0 A 0.62
+ul_pf                  malo   100/100 media 11.17 mejor 9.85 vmax 1.49 nariz_ms 0 A 0.51
+ul_pf_bola             malo   100/100 media 11.04 mejor 9.70 vmax 1.61 nariz_ms 0 A 0.55
+v0_hpcb                malo   98/100 media 10.38 mejor 8.91 vmax 1.69 nariz_ms 0 A 0.97
+v0                     malo   100/100 media 11.46 mejor 10.00 vmax 1.58 nariz_ms 0 A 0.56
+/tmp/claude-0/s/731287585349/scratchpad/r/ul_hp.json gen 42 [9.25, 10.14]
+/tmp/claude-0/s/731287585349/scratchpad/r/ul_hp140.json gen 42 [9.65, 9.87]
+/tmp/claude-0/s/731287585349/scratchpad/r/ul_hp160.json gen 41 [10.1, 9.73]
+/tmp/claude-0/s/731287585349/scratchpad/r/ul_hp25.json gen 42 [9.6, 9.82]
+ul_hp                  normal 100/100 media 8.86 mejor 8.42 vmax 1.79 nariz_ms 0 A 0.99
+ul_hp140               normal 100/100 media 9.23 mejor 8.80 vmax 1.66 nariz_ms 0 A 0.87
+ul_hp160               normal 100/100 media 9.26 mejor 8.81 vmax 1.74 nariz_ms 0 A 1.26
+ul_hp25                normal 100/100 media 9.21 mejor 8.79 vmax 1.70 nariz_ms 0 A 0.91
+ul_hp                  malo   98/100 media 10.08 mejor 8.71 vmax 1.76 nariz_ms 0 A 0.96
+ul_hp140               malo   100/100 media 10.45 mejor 9.13 vmax 1.64 nariz_ms 0 A 0.88
+ul_hp160               malo   99/100 media 10.65 mejor 9.09 vmax 1.71 nariz_ms 0 A 1.21
+ul_hp25                malo   99/100 media 10.43 mejor 9.01 vmax 1.68 nariz_ms 0 A 0.86

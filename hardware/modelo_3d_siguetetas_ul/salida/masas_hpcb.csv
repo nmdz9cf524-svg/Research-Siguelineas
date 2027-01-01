@@ -1,0 +1,50 @@
+pieza,grupo,material,masa_g,origen,volumen_mm3,x_mm,y_mm,z_mm
+motor_izq,motores,-,9.5,ficha o estimada,3063.6,-0.0,57.85,10.0
+rin_izq,ruedas,-,7.0,ficha o estimada,2869.0,0.0,90.09,10.0
+llanta_izq,ruedas,-,7.4,ficha o estimada,6408.8,0.0,92.5,10.0
+motor_der,motores,-,9.5,ficha o estimada,3063.6,-0.0,-57.85,10.0
+rin_der,ruedas,-,7.0,ficha o estimada,2869.0,0.0,-90.09,10.0
+llanta_der,ruedas,-,7.4,ficha o estimada,6408.8,0.0,-92.5,10.0
+bateria,batería,-,21.0,ficha o estimada,11014.5,-0.0,-2.55,12.75
+viga,chasis impreso,PETG,10.979,volumen CAD x densidad,8645.2,1.73,-0.0,9.65
+cinta_bateria,fijación,velcro,0.166,volumen CAD x densidad,184.8,-0.2,-0.0,18.49
+pcb,placa,FR4,4.697,volumen CAD x densidad,2538.7,50.14,0.07,6.3
+tubo_izq,tubos de carbono,carbono,1.637,volumen CAD x densidad,1023.4,85.92,28.5,8.7
+tubo_der,tubos de carbono,carbono,1.637,volumen CAD x densidad,1023.4,85.92,-28.5,8.7
+regleta,regleta,-,8.0,ficha o estimada,3743.0,168.07,-0.0,5.67
+puente,chasis impreso,PETG,4.226,volumen CAD x densidad,3327.5,174.19,-0.0,8.67
+patin_ptfe,apoyo delantero,PTFE,0.05,ficha o estimada,7.0,185.25,-0.0,0.17
+m2x6_regleta_a,fijación,nylon,0.037,volumen CAD x densidad,37.0,170.7,9.95,8.06
+tuerca_regleta_a,fijación,nylon,0.013,volumen CAD x densidad,12.6,170.7,9.95,4.3
+m2x6_regleta_b,fijación,nylon,0.037,volumen CAD x densidad,37.0,170.7,-9.95,8.06
+tuerca_regleta_b,fijación,nylon,0.013,volumen CAD x densidad,12.6,170.7,-9.95,4.3
+soporte_turbina,turbina: soporte y jaula,PETG,4.157,volumen CAD x densidad,3273.3,33.5,0.0,8.14
+turbina,turbina,-,19.0,ficha o estimada,10810.0,33.5,0.0,35.67
+rotor,turbina,-,2.8,ficha o estimada,3185.9,33.5,0.0,19.22
+m2x6_jaula_-1-1,fijación,nylon,0.037,volumen CAD x densidad,37.0,17.9,-15.6,15.86
+m2x6_jaula_-11,fijación,nylon,0.037,volumen CAD x densidad,37.0,17.9,15.6,15.86
+m2x6_jaula_1-1,fijación,nylon,0.037,volumen CAD x densidad,37.0,49.1,-15.6,15.86
+m2x6_jaula_11,fijación,nylon,0.037,volumen CAD x densidad,37.0,49.1,15.6,15.86
+jaula,turbina: soporte y jaula,ABS,4.53,volumen CAD x densidad,4314.6,33.5,-0.0,36.62
+faldon,faldón,cinta,2.31,volumen CAD x densidad,2310.5,43.75,0.0,2.66
+blackpill,electrónica,-,6.0,ficha o estimada,3958.0,65.8,1.29,12.36
+esc_35a,electrónica,-,7.9,ficha o estimada,605.9,33.5,38.0,7.68
+drv8874_a,electrónica,-,0.9,ficha o estimada,429.5,27.8,-39.0,7.78
+drv8874_b,electrónica,-,0.9,ficha o estimada,429.5,43.6,-39.0,7.78
+regulador_5v,electrónica,-,1.5,ficha o estimada,433.8,58.5,37.7,8.12
+modulo_ir,electrónica,-,2.0,ficha o estimada,678.6,59.55,-38.6,9.68
+bluetooth,electrónica,-,1.5,ficha o estimada,666.9,84.5,11.7,7.71
+bmi270,electrónica,-,2.0,ficha o estimada,558.0,84.25,-13.6,7.66
+boton,electrónica,-,0.4,ficha o estimada,64.8,73.5,0.0,16.05
+xt30,electrónica,-,1.5,ficha o estimada,1219.9,0.0,-11.9,22.9
+fusible_20a,electrónica,-,0.8,ficha o estimada,235.0,15.4,-42.2,11.15
+m2x6_placa_izq,fijación,nylon,0.037,volumen CAD x densidad,37.0,13.45,35.3,7.26
+tuerca_placa_izq,fijación,nylon,0.013,volumen CAD x densidad,12.6,13.45,35.3,5.4
+m2_motor_izq,fijación,aluminio,0.074,volumen CAD x densidad,26.3,0.0,65.0,18.55
+cincho_57_izq,fijación,nylon,0.052,volumen CAD x densidad,51.7,57.5,28.5,8.35
+cincho_87_izq,fijación,nylon,0.052,volumen CAD x densidad,51.7,87.0,28.5,8.35
+m2x6_placa_der,fijación,nylon,0.037,volumen CAD x densidad,37.0,13.45,-35.3,7.26
+tuerca_placa_der,fijación,nylon,0.013,volumen CAD x densidad,12.6,13.45,-35.3,5.4
+m2_motor_der,fijación,aluminio,0.074,volumen CAD x densidad,26.3,0.0,-65.0,18.55
+cincho_57_der,fijación,nylon,0.052,volumen CAD x densidad,51.7,57.5,-28.5,8.35
+cincho_87_der,fijación,nylon,0.052,volumen CAD x densidad,51.7,87.0,-28.5,8.35
