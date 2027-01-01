@@ -3,7 +3,7 @@
  "about": "Simulación en la pista del equipo, comparada con el diseño original",
  "show": "model",
  "format": "4.163",
- "headline": "9.31 s por vuelta",
+ "headline": "9.32 s por vuelta",
  "note": "Promedio de 500 vueltas simuladas, sin robot real. El original hizo 10.58 s en la misma prueba. La gráfica es una vuelta típica.",
  "let": {
   "Tf": "9.240 s",

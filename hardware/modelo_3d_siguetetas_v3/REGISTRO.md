@@ -25,7 +25,8 @@ Cada arreglo se reajustó y corrió 200 vueltas nuevas. Pesos estimados, no de C
 | v1 | 192.6 g | 32, 35, 49 Hz | Una sola placa de 1.0 mm sustituye chasis, cuna, guías, tubos y portasensor | Los brazos y la zona de motores se doblan; abrazadera con margen 0.4 | Descartada |
 | v2 | 192.2 g | 39, 90, 105 Hz | Placa de 0.8 mm con refuerzos de canto: el doble de rígida con el mismo peso | Cinco piezas más que soldar | Base de la v3 |
 | **v3** | **194.7 g**² | 38, 88, 104 Hz | Piezas impresas que pasan la prueba por capas; cobre contado; ranuras fabricables | 2.5 g más, de los que 2.1 son cobre que antes no se contaba | Sustituida por la v4 |
-| **v4** | **195.0 g**² | 38, 88, 104 Hz; con todos los pesos³, 38, 51, 81 Hz | La jaula aprieta la turbina; 5 mm libres sobre su motor; XT30 atrás y destapado | 0.3 g más; en día difícil completa 499 de 500, antes 500 | **Final** |
+| **v4** | **195.0 g**² | 38, 88, 104 Hz; con todos los pesos³, 38, 51, 81 Hz | La jaula aprieta la turbina; 5 mm libres sobre su motor; XT30 atrás y destapado | 0.3 g más; en día difícil completa 499 de 500, antes 500 | Sustituida por la v5 |
+| **v5** | **198.3 g**² | 36, 37, 69 Hz³ | Turbina sobre el eje y batería atrás: 9.32 s y 10.18 s, 500 de 500 en las dos. Placa con todas las pistas. Regleta con medidas oficiales. Asiento de la rueda loca más largo | 3.3 g más; 12 % más inercia de giro; la primera vibración baja 2 Hz | **Vigente** |
 
 ¹ Sin alarma ni cables. ² Con cobre en la placa; las otras no lo cuentan. ³ Las vibraciones de v1 a v3 y de las variantes son de la estructura sola: sirven para compararlas entre sí. Solo la v4 se calculó también con batería, turbina, tarjetas y cables.
 
@@ -40,8 +41,12 @@ Cada arreglo se reajustó y corrió 200 vueltas nuevas. Pesos estimados, no de C
 | Núcleo de PLA con tres costillas, 2.2 g | Factor 0.81, con el golpe en un solo punto | Se separan las capas junto al eje |
 | Rejilla con barras de 1.0 mm | Factor 1.4 | No aguanta un dedo de 30 N con margen de 2 |
 | Abrazadera de 0.9 mm con ventanas largas | Factor 1.6 | Se abre junto a la ventana |
+| v5 sin diagonal entre los brazos | 36 Hz de lado | La nariz se menea de lado; la diagonal lo quita |
+| v5 con abrazadera más gruesa | Mismo pico de esfuerzo | El pico es del borde que el modelo pega; solo sumaba peso |
+| v5 con ruedas de 18, 22, 24 o 26 mm | Ninguna baja el tiempo de la de 20 mm | Sin ganancia |
+| v5 con asiento de la rueda loca corto | Factor 0.94 en su esquina | Con 23 mm entre centros y 7 mm de ancho sube a 1.47 por 0.05 g |
 | Jaula con tiras de 2.0 mm | Factor 3.0 | Con 1.7 mm pesa 0.2 g menos y sigue arriba de 2 |
 
-## Por qué parar aquí
+## Por qué ya no se trata de aligerar
 
-Quitar 10 g más vale unas 0.1 s por vuelta (`sim/veloz/ultraligero/resultados/sensibilidad_v3.txt`). De los 195.0 g, 148.4 son componentes que no se tocan y 11 son ruedas. Lo que queda por quitar son décimas de gramo. En cambio, la inercia del motor, el agarre y el par, que nadie ha medido, mueven de 0.4 a 1.2 s. **Lo siguiente útil es medir, no aligerar.**
+Quitar 10 g más vale unas 0.1 s por vuelta (`sim/veloz/ultraligero/resultados/sensibilidad_v5.txt`). De los 198.3 g, 148.4 son componentes que no se tocan y 11 son ruedas. Lo que queda por quitar son décimas de gramo. En cambio, la inercia del motor, el agarre y el par, que nadie ha medido, mueven de 0.4 a 1.2 s. **Lo siguiente útil es medir, no aligerar.**

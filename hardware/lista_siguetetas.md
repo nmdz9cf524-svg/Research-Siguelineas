@@ -2,7 +2,7 @@
 
 Consulta: 30 de diciembre de 2026; carrito revisado el 1 de enero de 2027. **Confirmar precio, existencia y envío antes de comprar.** Dólares a $20 MXN.
 
-Robot para **pista común de velocista**: pocos cruces, sin figuras. Diseño vigente: [Siguetetas V3](modelo_3d_siguetetas_v3/), con la PCB como chasis y ruedas hechas en casa.
+Robot para **pista común de velocista**: pocos cruces, sin figuras. Diseño vigente: [Siguetetas V5](modelo_3d_siguetetas_v3/), con la PCB como chasis y ruedas hechas en casa.
 
 ## Ya elegido
 
@@ -32,7 +32,7 @@ Robot para **pista común de velocista**: pocos cruces, sin figuras. Diseño vig
 | Cinta americana y resistencias: 4 de 2.2 k, 1 de 10 k, 1 de 15 k | 1 | Tienda local | $77–107 |
 | Portafusible de 20 A, fusibles de 20 A y de 5 A | 1 juego | [Mercado Libre](https://listado.mercadolibre.com.mx/fusible-reforzado) | $126–167 |
 | Cable de silicón 14 AWG, rojo y negro | 1 m de cada uno | Tienda local (**estimado**) | $40–60 |
-| PCB-chasis de 0.8 mm con refuerzos, 140 × 205 mm, 5 piezas. **No pedir hasta que tenga pistas** | 1 pedido | [JLCPCB](https://jlcpcb.com/) o [PCBWay](https://www.pcbway.com/) (el precio viejo de $300–500 era para una placa más chica) | pendiente |
+| PCB-chasis de 0.8 mm con refuerzos, 140 × 205 mm, 5 piezas. **No pedir hasta que alguien con experiencia la revise** | 1 pedido | [JLCPCB](https://jlcpcb.com/) o [PCBWay](https://www.pcbway.com/) (el precio viejo de $300–500 era para una placa más chica) | pendiente |
 | Mini rueda loca de bola de 3/8", velcro, Kapton | 1 | Tienda local (**estimado**) | $150–250 |
 | Envíos nacionales | varios | **Estimado** | $200–300 |
 | **Falta, sin lo pendiente** | | | **$1,840–2,270** |

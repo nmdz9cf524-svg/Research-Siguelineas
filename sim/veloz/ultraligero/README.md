@@ -27,7 +27,28 @@ bash sensibilidad.sh ul resultados/ul_final.json 200
 
 Requiere `numpy`, `cma` y `gcc`. `inicio/` guarda el punto de arranque de cada búsqueda.
 
-## Siguetetas V3 (diseño vigente)
+## Siguetetas V5 (diseño vigente)
+
+Turbina sobre el eje y batería atrás, mismas piezas. `disenos/siguetetas_v5.json` sale del CAD final.
+
+| | Normal | Malo |
+|---|---|---|
+| **V5**, 500 vueltas, semilla 501 | **9.32 s, 500/500** | **10.18 s, 500/500** |
+
+| Archivo | Qué trae |
+|---|---|
+| `resultados/siguetetas_v5_final.json` | Ajustes elegidos, semilla 3 |
+| `resultados/examen_v5.txt` | Examen de 500 vueltas |
+| `resultados/maniobras_v5.json`, `trazo_v5.txt`, `vuelta_v5.png` | Maniobras y vuelta típica |
+| `resultados/sensibilidad_v5.txt` | Un supuesto a la vez, con `sensibilidad_v5.sh` |
+| `resultados/exploracion/v5/` | 15 acomodos, diámetros de rueda y tres búsquedas de ajustes |
+
+```
+python3 examen.py disenos/siguetetas_v5.json resultados/siguetetas_v5_final.json 500 501
+SALIDA=maniobras_v5 python3 maniobras.py siguetetas_v3 siguetetas_v5
+```
+
+## Siguetetas V3 y V4 (anterior)
 
 Componentes originales sobre la PCB-chasis. `disenos/siguetetas_v3.json` sale del CAD final con `hardware/modelo_3d_siguetetas_v3/analisis/masas.py`.
 

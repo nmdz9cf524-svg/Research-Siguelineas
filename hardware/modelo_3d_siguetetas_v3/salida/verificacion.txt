@@ -1,5 +1,5 @@
 bien   pieza comprada sin cambios: motor
-bien   pieza comprada sin cambios: sensor
+bien   pieza comprada: sensor, misma regleta con las medidas del dibujo oficial
 bien   pieza comprada sin cambios: rueda_loca
 bien   pieza comprada sin cambios: bateria
 bien   pieza comprada sin cambios: turbina
@@ -17,17 +17,18 @@ bien   pieza comprada sin cambios: boton
 bien   pieza comprada sin cambios: modulo_inicio
 bien   pieza comprada sin cambios: alarma
 bien   archivos del diseño original sin tocar (menos su README)
-bien   fuente/ y versiones/v4 son iguales
+bien   fuente/ y versiones/v5 son iguales
 bien   espesor 0.8 mm
 bien   64 barrenos en su lugar y con su diámetro
 bien   15 ranuras de refuerzo en su lugar
-bien   contorno: 256 de 256 puntos sobre el corte (los demás caen en una pestaña)
+bien   contorno: 304 de 304 puntos sobre el corte (los demás caen en una pestaña)
 bien   16 ventanas iguales
-       pistas dibujadas: 0 (la placa NO está ruteada)
+       ruteo: {'completo': True, 'pistas': 815, 'vias': 73, 'largo_mm': 2396.0, 'sin_conectar': 0}
+bien   la placa trae pistas y vías: 888
 bien   abrazadera_der.stl: 2266 mm3, el modelo 2266
 bien   soporte_turbina.stl: 3473 mm3, el modelo 3476
 bien   jaula.stl: 4413 mm3, el modelo 4414
-bien   asiento_loca.stl: 115 mm3, el modelo 115
+bien   asiento_loca.stl: 167 mm3, el modelo 167
 bien   nucleo_der.stl: 1849 mm3, el modelo 1852
-bien   el simulador usa las masas del modelo final (203.0 g)
+bien   el simulador usa las masas del modelo final (206.3 g)
 fallas: 0

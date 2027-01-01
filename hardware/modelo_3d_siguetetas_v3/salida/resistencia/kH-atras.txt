@@ -1,0 +1,13 @@
+   masa del modelo 206.4 g, centro x = -2.0 mm; aceleración 10 g
+golpe de 20 N por atrás: 295823 nodos; desplazamiento máx 0.850 mm
+   chasis           von Mises máx   12.0 MPa (99.9 %:   7.2)  margen 28.85 (47.64)  en [32.1, -58.2, 6.0]
+   refuerzo1        von Mises máx    9.4 MPa (99.9 %:   8.1)  margen 36.63 (42.59)  en [29.3, -58.0, 7.2]
+   refuerzo2        von Mises máx    8.5 MPa (99.9 %:   5.8)  margen 40.49 (59.58)  en [-31.6, -34.1, 7.2]
+   refuerzo3        von Mises máx    1.4 MPa (99.9 %:   1.1)  margen 253.70 (325.02)  en [16.1, -167.8, 6.8]
+   refuerzo4        von Mises máx    5.5 MPa (99.9 %:   3.4)  margen 62.47 (100.15)  en [-27.3, 22.2, 6.8]
+   refuerzo5        von Mises máx    9.6 MPa (99.9 %:   8.7)  margen 35.78 (39.60)  en [-3.3, -21.4, 6.8]
+   abraz_der        von Mises máx    7.6 MPa (99.9 %:   1.6)  margen 5.26 (24.86)  en [42.0, -8.8, 6.8]
+   abraz_izq        von Mises máx    9.1 MPa (99.9 %:   2.0)  margen 4.41 (20.26)  en [-42.0, -8.8, 6.8]
+   soporte          von Mises máx    3.0 MPa (99.9 %:   1.9)  margen 13.20 (20.86)  en [-15.7, -17.9, 6.8]
+   asiento_loca     von Mises máx    0.9 MPa (99.9 %:   0.8)  margen 46.43 (47.14)  en [-1.0, -145.9, 6.8]
+   regleta          von Mises máx    2.1 MPa (99.9 %:   0.8)  margen 163.73 (445.19)  en [-9.6, -162.2, 6.0]

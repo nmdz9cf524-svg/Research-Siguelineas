@@ -1,7 +1,7 @@
 """Junta los resultados de resistencia.py (VISTA=prefijo) en el view.json que dibuja la página. vista.py prefijo carpeta_json salida.json"""
 import glob, json, os, sys
 import numpy as np
-pre, dj, sal = sys.argv[1:4]; NOM = dict(rueda='20 N contra una rueda', bola='20 N bajo la rueda loca', nariz='20 N en la nariz', atras='20 N por atrás', carga='Succión de la turbina', modo1='Vibración: nariz', modo2='Vibración: brazos', modo3='Vibración: ruedas')
+pre, dj, sal = sys.argv[1:4]; NOM = dict(rueda='20 N contra una rueda', bola='20 N bajo la rueda loca', nariz='20 N en la nariz', atras='20 N por atrás', carga='Succión de la turbina', modo1='Vibración: puntas de la regleta 1', modo2='Vibración: puntas de la regleta 2', modo3='Vibración: ruedas')
 res = {}
 for f in glob.glob(dj + '*.json'): res.update(json.load(open(f)))
 OCULTA = ('motor', 'bola'); casos = []; malla = None

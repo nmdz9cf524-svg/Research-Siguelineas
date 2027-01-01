@@ -1,7 +1,7 @@
 # Continuación del proyecto Siguetetas
 
 Archivo permanente. Se actualiza en cada avance importante para poder seguir en otra sesión sin repetir trabajo.
-Última actualización: 1 de enero de 2027, iteración 5 en curso.
+Última actualización: 1 de enero de 2027, v5 publicada.
 
 ## Objetivo
 Seguidor de línea de carreras con el chasis hecho en la propia placa de circuito, el menor peso posible y la mayor velocidad real en pista, sin perder rigidez, estabilidad ni confiabilidad.
@@ -27,33 +27,41 @@ Seguidor de línea de carreras con el chasis hecho en la propia placa de circuit
 | Turbina | 21.8 g, 180 g de empuje a 8.4 V | Tienda |
 
 ## Estado
-- **Última versión publicada y validada en simulación: v4.** 203.0 g con cables supuestos, 9.60 s y 500/500 en normal, 10.67 s y 499/500 en día difícil.
-- **En curso: v5, turbina sobre el eje de las ruedas y batería atrás.** 206.0 g, 9.30 s y 500/500 en normal, 10.16 s y 499/500 en día difícil. Supera a v4 por 0.30 y 0.51 s. Falta cerrar resistencia, pasos de armado y publicar.
+- **Última versión publicada y validada en simulación: v5.** 206.3 g con cables supuestos; 9.32 s y 10.18 s en día difícil, 500/500 en las dos. Está en el artefacto y en `hardware/modelo_3d_siguetetas_v3/versiones/v5/`.
+- **Respaldo: v4**, en `versiones/v4/`. Nada se ha construido.
 
 ## Iteración 5, cambios
-1. Turbina al eje (antes 33.5 mm adelante): su succión cae en las llantas y no en la bola. La carga en la bola baja de 20 % a 11 %.
-2. Batería de 34.6 mm atrás del eje; centro de masa a 15.6 mm (antes 26.8).
-3. Medidas de la regleta corregidas con el dibujo oficial; conector a 17.05 mm y tornillos a 8.2 mm de la línea de sensores.
-4. Placa con **todas las pistas**: cada módulo se une con cables cortos a una fila de pads, así que no hace falta conocer la posición de sus barrenos. 0 redes sin conectar y 0 errores de separación en KiCad. Ruteador propio en `placa/trazador.py`.
-5. Franjas de soldadura de los brazos alineadas con sus ranuras: estaban 0.35 mm desviadas en la nariz.
-6. Abrazadera de motor más gruesa: **descartada**. El pico de esfuerzo es del borde de la unión que impone el modelo; a 1.5 mm de ahí el margen es 2.0, igual que en v4.
+1. Turbina al eje (antes 33.5 mm adelante): la carga en la bola baja de 20 % a 11 %.
+2. Batería 34.6 mm atrás del eje; centro de masa a 15.8 mm (antes 26.9).
+3. Medidas de la regleta según el dibujo oficial.
+4. Placa con todas las pistas, con ruteador propio (`placa/trazador.py`). Módulos unidos con cables cortos a filas de pads.
+5. Franjas de soldadura de los brazos alineadas: estaban 0.35 mm desviadas en la nariz.
+6. Diagonal entre los brazos: quita el meneo de lado de 36 Hz.
+7. Asiento de la rueda loca más largo: su factor sube de 0.94 a 1.47.
+8. Programa propio en `sim/veloz/firmware/robot_siguetetas_v5/`; pasa las pruebas de PC.
+9. Abrazadera de motor más gruesa: **descartada**, mismo pico.
 
-## Resultados de v5 (calculados o simulados; nada construido)
+## Resultados (calculados o simulados)
 | Prueba | v4 | v5 |
 |---|---|---|
-| Vuelta normal, 500 vueltas | 9.60 s, 500 | 9.30 s, 500 |
-| Vuelta en día difícil | 10.67 s, 499 | 10.16 s, 499 |
+| Vuelta normal, 500 vueltas | 9.60 s, 500 | 9.32 s, 500 |
+| Vuelta en día difícil | 10.67 s, 499 | 10.18 s, 500 |
 | Curva de 15, 20 y 40 cm | 1.18, 1.33, 1.72 m/s | 1.26, 1.43, 1.88 m/s |
-| De 0 a 2 m/s | 0.581 s | 0.569 s |
-| Golpe en una rueda, margen de la placa | 3.94 | 4.07 |
+| De 0 a 2 m/s | 0.58 s | 0.57 s |
+| Peor factor de la placa, 20 N | 3.7 | 3.4 |
 | Primeras vibraciones | 38, 51, 81 Hz | 36, 37, 69 Hz |
+| Inercia de giro | 0.00076 | 0.00085 kg m2 |
+
+## Problemas conocidos
+- Dos picos chicos bajo la meta en el cálculo del conjunto: 0.45 en la orilla de la abrazadera derecha (a 1.5 mm da 2.0) y 1.47 en la punta del asiento. Parecen efecto de suponer las piezas pegadas; romper una de prueba.
+- Las primeras vibraciones son de las puntas de la regleta, que es comprada.
+- La resistencia con 2.2 mm de malla y todos los pesos usa unos 6 GB: correr **un caso a la vez**.
 
 ## Pendientes, por prioridad
-1. Subir la vibración lateral de la nariz de v5: se prueban una diagonal y una barra entre los brazos.
-2. Repetir golpes de bola, nariz, atrás y carga con la geometría final.
-3. Pasos de armado, pruebas de piezas y publicación de v5 en el artefacto.
-4. STEP, STL, 3MF, Gerber con pistas y firmware de v5.
-5. Bajar la inercia de giro: cada 12 % menos vale cerca de 0.1 s.
+1. Medir piezas (abajo) y repetir simulación con esos valores.
+2. Que alguien con experiencia revise la placa y el cableado antes de pedirla.
+3. Bajar la inercia de giro: cada 12 % menos vale cerca de 0.1 s. Ideas: ESC y regulador más cerca del centro; recortar la orilla de atrás de la placa.
+4. Agrandar ventanas de la placa donde no pasan pistas, sin bajar del factor de 3.
 
 ## Hipótesis abiertas
 - Agarre 0.9, inercia del rotor, 8 g de cables y 180 g de empuje.
@@ -63,8 +71,8 @@ Seguidor de línea de carreras con el chasis hecho en la propia placa de circuit
 Diámetro del labio de la turbina, caja del motor, regleta, bola y grueso de cada módulo. Antes de dar corriente, que alguien con experiencia revise la placa y el cableado.
 
 ## Siguiente paso exacto
-Terminar los seis casos de `analisis/resistencia.py` sobre `salida/siguetetas_v3.step` (ya es la geometría de v5), grabar la prueba de golpes del artefacto, publicar v5 y cerrar `versiones/v5/`.
+Con las medidas: corregir `tab_pitch` en `sensor.part.txt`, `box` en `abrazadera.part.txt` y `lip_d` en `jaula.part.txt`. Sin medidas: copiar `versiones/v5/fuente` a una carpeta de trabajo v6 y mover ESC y regulador hacia el centro; comparar inercia con `analisis/masas.py` antes de gastar en búsquedas.
 
 ## Bitácora
 - v1 a v4: ver `hardware/modelo_3d_siguetetas_v3/REGISTRO.md`.
-- v5, 1 de enero de 2027: barrido de 15 arreglos en `sim/veloz/ultraligero/resultados/exploracion/v5/`. Ruedas de 18, 22, 24 y 26 mm: ninguna mejora a la de 20 mm.
+- v5, 1 de enero de 2027, publicada en el artefacto: barrido de 15 arreglos en `sim/veloz/ultraligero/resultados/exploracion/v5/`. Ruedas de 18, 22, 24 y 26 mm: ninguna mejora a la de 20 mm.

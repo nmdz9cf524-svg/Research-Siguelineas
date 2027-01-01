@@ -1,0 +1,13 @@
+   masa del modelo 206.4 g, centro x = -2.0 mm; aceleración 10 g
+golpe de 20 N hacia arriba en la rueda loca: 295823 nodos; desplazamiento máx 8.217 mm
+   chasis           von Mises máx  102.5 MPa (99.9 %:  60.7)  margen 3.36 (5.68)  en [-31.7, -33.7, 6.8]
+   refuerzo1        von Mises máx   86.2 MPa (99.9 %:  65.8)  margen 4.00 (5.24)  en [28.8, -60.6, 6.8]
+   refuerzo2        von Mises máx   81.5 MPa (99.9 %:  55.3)  margen 4.24 (6.24)  en [-31.6, -34.1, 7.2]
+   refuerzo3        von Mises máx   30.2 MPa (99.9 %:  24.8)  margen 11.43 (13.90)  en [16.3, -167.8, 6.8]
+   refuerzo4        von Mises máx   28.3 MPa (99.9 %:  25.4)  margen 12.18 (13.56)  en [-27.3, 22.2, 6.8]
+   refuerzo5        von Mises máx   78.7 MPa (99.9 %:  74.2)  margen 4.38 (4.65)  en [-27.3, -22.2, 6.8]
+   abraz_der        von Mises máx   36.9 MPa (99.9 %:   9.1)  margen 1.08 (4.39)  en [42.0, -8.8, 6.8]; 4/16440 nodos con margen < 2, por cubos de 6 mm: {(np.int64(42), np.int64(-12), np.int64(6)): 3, (np.int64(42), np.int64(6), np.int64(6)): 1}
+   abraz_izq        von Mises máx   49.6 MPa (99.9 %:  11.9)  margen 0.81 (3.35)  en [-42.0, -8.8, 6.8]; 6/16465 nodos con margen < 2, por cubos de 6 mm: {(np.int64(-42), np.int64(-12), np.int64(6)): 3, (np.int64(-42), np.int64(-18), np.int64(6)): 2, (np.int64(-42), np.int64(6), np.int64(6)): 1}
+   soporte          von Mises máx   24.4 MPa (99.9 %:  15.3)  margen 1.64 (2.61)  en [-15.7, -17.9, 6.8]; 4/21441 nodos con margen < 2, por cubos de 6 mm: {(np.int64(-18), np.int64(-18), np.int64(6)): 2, (np.int64(6), np.int64(-24), np.int64(6)): 1, (np.int64(-6), np.int64(-24), np.int64(6)): 1}
+   asiento_loca     von Mises máx   27.2 MPa (99.9 %:  27.1)  margen 1.47 (1.48)  en [14.8, -138.0, 6.8]; 12/1807 nodos con margen < 2, por cubos de 6 mm: {(np.int64(-18), np.int64(-138), np.int64(6)): 4, (np.int64(12), np.int64(-138), np.int64(6)): 4, (np.int64(-18), np.int64(-144), np.int64(6)): 2, (np.int64(12), np.int64(-144), np.int64(6)): 2}
+   regleta          von Mises máx   48.5 MPa (99.9 %:  26.1)  margen 7.11 (13.21)  en [14.0, -176.7, 6.0]

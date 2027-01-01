@@ -1,6 +1,6 @@
 # Contexto técnico de Siguetetas
 
-Punto de partida obligatorio de la siguiente sesión. Fecha: 1 de enero de 2027 (UTC). Rama: `claude/beautiful-babbage-2cflke`, que parte de `claude/intelligent-lamport-fhdg29`. La sección 0 describe el **diseño vigente (V3)**; la 0-B, una propuesta descartada; las secciones 1 a 14, el **diseño original**.
+Punto de partida obligatorio de la siguiente sesión. Fecha: 1 de enero de 2027 (UTC). Rama: `claude/beautiful-babbage-2cflke`, que parte de `claude/intelligent-lamport-fhdg29`. La sección 0 describe el **diseño vigente (V5)**; la 0-B, una propuesta descartada; las secciones 1 a 14, el **diseño original**.
 
 **Nada se ha construido ni medido.** No existe ningún resultado experimental. Todo tiempo de vuelta de este documento es simulado.
 
@@ -14,35 +14,35 @@ Etiquetas: **[C]** comprobado en archivos, CAD u hoja del fabricante · **[S]** 
 4. El "límite teórico" de 9.2 s que dan `informe.html` y el README **está mal planteado**: no es un límite (sección 9).
 5. Antes de seguir optimizando conviene **medir**: inercia, torque, agarre, succión, batería y separación de sensores.
 
-## 0. Diseño vigente: Siguetetas V3, la PCB es el chasis (1 de enero de 2027)
+## 0. Diseño vigente: Siguetetas V5, la PCB es el chasis (1 de enero de 2027)
 
 **Qué es.** Rediseño mecánico con **exactamente los componentes originales**. La PCB personalizada es el chasis y las ruedas se hacen en casa. Detalle, tablas e imágenes: `hardware/modelo_3d_siguetetas_v3/README.md`. Iteraciones y variantes: `REGISTRO.md` de esa carpeta.
 
-| | Original | V3 |
+| | Original | V5 |
 |---|---|---|
-| Peso para correr, con 8 g supuestos de cables [C, H] | 258.5 g | **203.0 g** |
-| Centro de gravedad, adelante del eje / alto [C] | 23.1 / 13.7 mm | 26.9 / 13.0 mm |
-| Inercia de giro [C] | 0.00127 kg·m² | **0.00076 kg·m²** |
-| Vuelta normal, 500 simuladas [S] | 10.58 s, 493 | **9.60 s, 500** |
-| Día difícil [S] | 11.41 s, 489 | **10.67 s, 499** |
-| Peor factor de la placa ante 20 N [S] | no calculado | 3.7 |
-| Primeras vibraciones, robot suelto y todos los pesos [S] | no calculadas | 38, 51 y 81 Hz |
+| Peso para correr, con 8 g supuestos de cables [C, H] | 258.5 g | **206.3 g** |
+| Centro de gravedad, adelante del eje / alto [C] | 23.1 / 13.7 mm | 15.8 / 12.9 mm |
+| Inercia de giro [C] | 0.00127 kg·m² | **0.00085 kg·m²** |
+| Vuelta normal, 500 simuladas [S] | 10.58 s, 493 | **9.32 s, 500** |
+| Día difícil [S] | 11.41 s, 489 | **10.18 s, 500** |
+| Peor factor de la placa ante 20 N [S] | no calculado | 3.4 |
+| Primeras vibraciones, robot suelto y todos los pesos [S] | no calculadas | 36, 37 y 69 Hz |
 
 **Decisiones del usuario, fijas:** no tocar componentes (motores ProFast, XLINE 16 V2, rueda loca, HC-05, regulador, fusibles, todo igual); la PCB personalizada es el chasis; las ruedas las fabrica el equipo; CAD, pruebas y simulaciones van en el artefacto.
 
 **Ruedas:** núcleo de PETG, 2.2 mm de silicón espumado (Soma Foama 15) y piel de 0.8 mm (Dragon Skin 10 NV). 5.5 g cada una. Agarre **sin medir** [H].
 
-**Qué falta:** la placa **no tiene pistas** ni pads de los módulos. Antes hay que medir motores, regleta y módulos. Orden exacto en la sección 10 del README.
+**Qué falta:** la placa ya tiene todas sus pistas, pero nadie la ha revisado. Antes de pedirla hay que medir motores, regleta, turbina y módulos. Estado y pendientes al día: `CONTINUACION_PROYECTO.md`. Orden exacto en la sección 10 del README.
 
 **Siguiente paso exacto:** medir con calibrador los barrenos y pines de la regleta y la caja del motor; corregir `tab_pitch` en `sensor.part.txt` y `box` en `abrazadera.part.txt`; regenerar STEP y placa; correr `analisis/verificar.py`.
 
 | Ruta | Contenido |
 |---|---|
 | `hardware/modelo_3d_siguetetas_v3/fuente/` | CAD editable, pruebas y pestañas del artefacto |
-| `hardware/modelo_3d_siguetetas_v3/placa/` | KiCad 7, panel, DXF, Gerber sin pistas y los scripts que los generan del CAD |
+| `hardware/modelo_3d_siguetetas_v3/placa/` | KiCad 7, panel, DXF, Gerber con pistas y los scripts que los generan del CAD |
 | `hardware/modelo_3d_siguetetas_v3/analisis/` | Elementos finitos, masas y verificación |
-| `sim/veloz/ultraligero/` | Simulación: diseño `siguetetas_v3.json`, ajustes, examen, maniobras y sensibilidad |
-| `sim/veloz/firmware/robot_siguetetas_v3/parametros.h` | Programa de la tarjeta, **solo pista del equipo** |
+| `sim/veloz/ultraligero/` | Simulación: diseño `siguetetas_v5.json`, ajustes, examen, maniobras y sensibilidad |
+| `sim/veloz/firmware/robot_siguetetas_v5/parametros.h` | Programa de la tarjeta, **solo pista del equipo** |
 | `hardware/modelo_3d_siguetetas/` | Diseño original, sin tocar: es el respaldo |
 
 ## 0-B. Propuesta descartada: ultraligero con otros componentes
