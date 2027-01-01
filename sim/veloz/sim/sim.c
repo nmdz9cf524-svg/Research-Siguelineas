@@ -30,6 +30,12 @@
 #ifndef J_RUEDA
 #define J_RUEDA 3.5e-6 /* kg m2: rueda más el rotor visto desde la rueda */
 #endif
+#ifndef ROCE
+#define ROCE 0.0       /* N m: roce constante de motor y caja, visto en la rueda (0 = modelo anterior) */
+#endif
+#ifndef R_BAT
+#define R_BAT 0.0      /* ohms: batería y cables; baja el voltaje con la corriente de los motores (0 = modelo anterior) */
+#endif
 #ifndef SALIDA
 #define SALIDA 0.045
 #endif
@@ -152,7 +158,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
     double gl = 1 + m->desajuste * azar(&s), gr = 1 + m->desajuste * azar(&s), gan[16];
     sim_res q = {0}; double i2 = 0; int pat = 0; double aire = 0;
     double gir = 0, gesc = 1 + 0.02 * azar(&s), gsesgo = 0.02 * azar(&s); int ENCODER = c->modo != SL_GIRO || m->encoder > 0.5;
-    double D_[13] = {0};
+    double D_[13] = {0}, ibat = 0;
     double sax = 0, say = 0, ac1 = 0.4 * azar(&s), acb = 1 + 0.02 * azar(&s), ac0 = 0.4 * azar(&s), il_ = 0, ir_ = 0, cg[2] = {1 + 0.075 * azar(&s), 1 + 0.075 * azar(&s)}, cz[2] = {0.03 * azar(&s), 0.03 * azar(&s)};
     for (i = 0; i < 16; i++) gan[i] = 1; for (i = 0; i < SL_SENSORES; i++) ant[i] = 0;
 #ifdef SL_REGLETA16
@@ -227,16 +233,17 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             nl = nr = 0.5 * (P + F - nc);
             dn = m->masa * u * w * m->altura / VIA_R; /* carga hacia la llanta de afuera */
             nl -= dn; nr += dn; if (nl < 0) nl = 0; if (nr < 0) nr = 0;
-            double lim = PWM_MAX * m->volt, li, ld;  /* PWM de 95 % como máximo, para poder medir la corriente al frenar */
+            const double VB = m->volt - R_BAT * ibat;
+            double lim = PWM_MAX * VB, li, ld;  /* PWM de 95 % como máximo, para poder medir la corriente al frenar */
 #ifdef V_SUPUESTA      /* el programa no mide la batería: supone este voltaje */
-            double kb = m->volt / V_SUPUESTA;
+            double kb = VB / V_SUPUESTA;
 #else
             double kb = 1;
 #endif
             li = ld = lim;
 #ifdef PWM_LLENO       /* 100 % al empujar; el tope de 95 % solo al frenar */
-            if (z.v_izq * ol > 0) li = m->volt;
-            if (z.v_der * or_ > 0) ld = m->volt;
+            if (z.v_izq * ol > 0) li = VB;
+            if (z.v_der * or_ > 0) ld = VB;
 #endif
             double vl = fmax(-li, fmin(li, kb * z.v_izq)), vr = fmax(-ld, fmin(ld, kb * z.v_der));
             double il = I0_6V * (vl / 6 - ol / W0_6V), ir = I0_6V * (vr / 6 - or_ / W0_6V);
@@ -244,6 +251,8 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
             il = fmax(-I_DRIVER, fmin(I_DRIVER, il)); ir = fmax(-I_DRIVER, fmin(I_DRIVER, ir));
 #endif
             double tl = gl * m->par * il / I0_6V, tr = gr * m->par * ir / I0_6V;
+            if (ROCE > 0) { tl -= ROCE * tanh(ol / 2); tr -= ROCE * tanh(or_ / 2); }
+            ibat = fmax(0, (il * vl + ir * vr) / m->volt);
             { i2 += fmax(il * il, ir * ir); il_ += DT / 0.0005 * (il - il_) * 0.3; ir_ += DT / 0.0005 * (ir - ir_) * 0.3; }
             double lat = v - w * m->com; /* velocidad lateral en el eje */
             /* Cada llanta se parte en 3 franjas a lo largo: al girar, las de los extremos
