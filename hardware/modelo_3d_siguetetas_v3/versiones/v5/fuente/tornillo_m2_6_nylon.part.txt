@@ -1,0 +1,16 @@
+partdown 3
+part "Tornillo M2 de nylon" {
+  bought
+  designation "ISO 4762 M2 x 6, nylon"
+  material "PA12"
+  color "#e8e6df"
+  // Se compra de 6 mm y se recorta donde haga falta
+  param largo = 6 mm in 2.5..6 mm "Largo ya recortado"
+  sketch head_plan on xy { outline = circle(d: 3.8 mm) }
+  head = extrude(head_plan, 2 mm)
+  sketch shank_plan on xy { outline = circle(d: 2 mm) }
+  shank = extrude(shank_plan, largo, down: true)
+  sketch key_plan on head.top { outline = ngon(6, across: 1.5 mm) }
+  key = cut(key_plan, depth: 1.0 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

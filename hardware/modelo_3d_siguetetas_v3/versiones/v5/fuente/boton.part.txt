@@ -1,0 +1,15 @@
+partdown 3
+part "Botón de arranque" {
+  bought
+  designation "Microinterruptor táctil de 6 x 6 mm, 9.5 mm de alto, soldado a la placa"
+  material "PA12"
+  // rough: peso estimado; pesar la pieza comprada
+  mass 0.4 g
+  color "#2b2e33"
+  sketch body_plan on xy(-5 mm) { outline = rect(6 mm, 6 mm, corner: 0.4 mm) }
+  body = extrude(body_plan, 3.5 mm)
+  sketch cap_plan on xy(-1.5 mm) { outline = circle(d: 3.4 mm) }
+  cap = extrude(cap_plan, 6 mm)
+  color cap.end + cap.sides "#1f9d55"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

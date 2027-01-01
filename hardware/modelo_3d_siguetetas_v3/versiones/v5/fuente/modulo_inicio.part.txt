@@ -1,0 +1,29 @@
+partdown 3
+part "Módulo de inicio infrarrojo" {
+  bought
+  designation "Módulo de inicio JSumo MicroStart, 12.6 x 15.4 x 8 mm (12.1 x 14.3 la versión de 2026), 3 mA a 3.3 V"
+  material "FR4"
+  mass 2 g
+  color "#b3202a"
+  // Solo avisa al programa: no corta la corriente
+  sketch board_plan on xy { outline = rect(12.6 mm, 15.4 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  // rough: lugar y forma de los componentes, tomados de las fotos y el manual del fabricante
+  sketch eye_plan on xy(1.6 mm) { outline = rect(6 mm, 6.6 mm, center: [-0.6 mm, 0]) }
+  eye = extrude(eye_plan, 3.6 mm)
+  color eye.end + eye.sides "#15171a"
+  sketch lens_plan on xy(5.2 mm) { outline = circle(d: 5 mm, center: [-0.6 mm, 0]) }
+  lens = extrude(lens_plan, 2.8 mm)
+  round_lens = fillet(edges(lens.end, lens.sides), 2.2 mm)
+  color lens.end + lens.sides + round_lens "#15171a"
+  sketch key_plan on xy(1.6 mm) { outline = rect(5 mm, 2.8 mm, center: [-0.6 mm, 5.6 mm]) }
+  key = extrude(key_plan, 3 mm)
+  color key.end + key.sides "#efe9d8"
+  sketch led_a_plan on xy(1.6 mm) { outline = rect(1.6 mm, 2.6 mm, center: [5 mm, 5.6 mm]) }
+  led_a = extrude(led_a_plan, 1 mm)
+  color led_a.end + led_a.sides "#3b82f6"
+  sketch led_b_plan on xy(1.6 mm) { outline = rect(1.6 mm, 2.6 mm, center: [5 mm, -5.8 mm]) }
+  led_b = extrude(led_b_plan, 1 mm)
+  color led_b.end + led_b.sides "#ef4444"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -4,7 +4,7 @@ part "Cinta de batería" {
   color "#2b2c2e"
   made by cut
   // Pasa por dos ranuras de la placa; se dibuja ya cerrada
-  sketch plan on yz(-3.5 mm) { outline = polygon([[-13.8 mm, 5.4 mm], [12.2 mm, 5.4 mm], [12.2 mm, 21.5 mm], [-13.8 mm, 21.5 mm]]) - polygon([[-13.1 mm, 6 mm], [11.5 mm, 6 mm], [11.5 mm, 20.9 mm], [-13.1 mm, 20.9 mm]]) }
+  sketch plan on yz(-3.5 mm) { outline = polygon([[-11.8 mm, 5.4 mm], [11.4 mm, 5.4 mm], [11.4 mm, 21.5 mm], [-11.8 mm, 21.5 mm]]) - polygon([[-11.1 mm, 6 mm], [10.8 mm, 6 mm], [10.8 mm, 20.9 mm], [-11.1 mm, 20.9 mm]]) }
   band = extrude(plan, 7 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

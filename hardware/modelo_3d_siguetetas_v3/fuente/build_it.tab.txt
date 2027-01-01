@@ -24,7 +24,7 @@
     "chasis.part",
     "refuerzo.part"
    ],
-   "note": "Panel con la placa y sus cinco refuerzos. Los archivos están en hardware/modelo_3d_siguetetas_v3/placa. Todavía no tienen pistas: no la pidas hasta dibujarlas."
+   "note": "Panel con la placa y sus cinco refuerzos. Los archivos están en hardware/modelo_3d_siguetetas_v3/placa. Ya trae todas sus pistas. Revísala con las piezas en la mano antes de pedirla."
   },
   {
    "name": "Espuma de silicón Soma Foama 15",
@@ -138,7 +138,7 @@
    "steps": [
     {
      "title": "Pide el panel al fabricante",
-     "note": "Espesor {chasis.plate as length}, dos caras, estaño sin plomo.\nAntes hay que medir los módulos y dibujar las pistas en siguetetas_v3.kicad_pcb.\nNunca cortes FR4 con láser: suelta humo tóxico y puede arder.\nLa corriente de la turbina va por cable grueso, no por la placa.",
+     "note": "Espesor {chasis.plate as length}, dos caras, estaño sin plomo.\nManda los Gerber de hardware/modelo_3d_siguetetas_v3/placa/fabricacion.\nAntes compara la regleta, la Black Pill, el botón y la rueda loca con un dibujo impreso de la placa a tamaño real.\nPide a alguien con experiencia que la revise antes de pagarla.\nNunca cortes FR4 con láser: suelta humo tóxico y puede arder.\nLa corriente de la turbina va por cable grueso, no por la placa.",
      "do": {
       "tool": "cnc_router"
      }
@@ -154,14 +154,14 @@
    ],
    "mark": false,
    "blank": [
-    "91 mm",
-    "91 mm",
+    "110 mm",
+    "110 mm",
     "0.3 mm"
    ],
    "steps": [
     {
      "title": "Corta el faldón",
-     "note": "Une dos tiras y corta un cuadro de 91 mm: 53 mm se pegan y quedan unos 2 cm flexibles por lado.\nAbre el centro de 41 mm para la turbina.\nRecorta junto a los motores, los tornillos y los pines.",
+     "note": "Une tiras y corta un rectángulo de 62 por 109 mm. Se pegan 46 por 71 mm al centro.\nQuedan unos 2 cm flexibles adelante y atrás, y 8 mm junto a los motores: no cabe más.\nAbre el centro dejando un marco de 4 mm a los lados y 6 mm adelante y atrás.\nRecorta junto a los pines y a la cinta de la batería.",
      "do": {
       "tool": "scissors",
       "on": "all"
@@ -294,7 +294,7 @@
   },
   {
    "title": "Fija el giroscopio",
-   "note": "Eje X hacia los sensores, Y a la izquierda.\nVa debajo de la Black Pill: pégalo y suelda sus orillas a la placa.\nNo debe moverse al empujarlo con el dedo.",
+   "note": "Eje X hacia los sensores, Y a la izquierda.\nVa debajo de la Black Pill: pégalo y une sus pines a la fila J8 con cables cortos.\nSuelda también ahora las resistencias R1 a R6: quedan debajo de la Black Pill.\nNo debe moverse al empujarlo con el dedo.",
    "moves": [
     {
      "add": "giroscopio",
@@ -327,7 +327,7 @@
   },
   {
    "title": "Monta los demás módulos",
-   "note": "Drivers, regulador ya ajustado, ESC, Bluetooth y módulo de inicio.\nApóyalos en las orillas de sus ventanas.\nEl módulo de inicio va con el receptor hacia arriba y sus costados forrados con cinta negra.\nNada metálico debe tocar otra pista.",
+   "note": "Drivers, regulador ya ajustado, ESC, Bluetooth y módulo de inicio.\nVan pegados con cinta doble cara en las orillas de sus ventanas. Cada uno se une a la placa con cables cortos.\nEl módulo de inicio va con el receptor hacia arriba y sus costados forrados con cinta negra.\nNada metálico debe tocar otra pista.",
    "moves": [
     {
      "add": [
@@ -395,7 +395,7 @@
   },
   {
    "title": "Conecta las señales",
-   "note": "Regleta: PA1 a PA4 a S0 a S3, cada una con 2.2 k a 5 V. + a 5 V y - a GND.\nOUT2 (analógica) a PA0 con divisor: 10 k en serie y 15 k a tierra. Nunca directo: da hasta 5 V. OUT1 no se usa.\nDrivers: PB6 y PB12 derecho, PB7 y PB14 izquierdo, PA8 a SLEEP, PMODE a tierra.\nCorriente: PA7 derecho, PA6 izquierdo.\nGiroscopio: PB3 reloj, PB4 SDO, PB5 SDA, PA15 CS. VCC a 5 V.\nMódulo de inicio: + a PB15, GND a GND y S a PB13.\nBotón PB10. Bluetooth PA9 y PA10. ESC PB0, todavía sin conectar.\nCuando la placa tenga pistas, solo hay que comprobar esta lista con el multímetro.",
+   "note": "Une cada pin del módulo al pad que tiene el mismo nombre, con cable 28 AWG de 1 a 3 cm.\nDrivers, filas J2 derecho y J3 izquierdo: VM, GND, EN, PH, SLP, CS y PM. VM y GND con cable 22 AWG.\nRegulador, fila J4: IN, GND, 5V, GND. Bluetooth J6 y módulo de inicio J7.\nGiroscopio J8: suéldalo antes de poner la Black Pill, que lo tapa.\nESC J5: déjalo sin conectar por ahora.\nResistencias R1 a R6 acostadas junto al giroscopio: cuatro de 2.2 k, R5 de 10 k y R6 de 15 k. También van antes que la Black Pill.\nLa salida OUT2 da hasta 5 V: R5 y R6 la bajan para la Black Pill. Revisa con multímetro que no haya cortos.",
    "show": [
     "blackpill",
     "giroscopio",
@@ -539,7 +539,7 @@
   },
   {
    "title": "Cablea la corriente",
-   "note": "Batería (+), fusible de 20 A, ESC. En ese orden.\nDespués del fusible de 20 A sale el ramal: fusible de 5 A, y de ahí drivers y regulador.\nLa mitad del XT30 que va al fusible es la que entra en la batería, normalmente la macho.\nEse conector es el corte de corriente. Va parado en la orilla de atrás: pega la mitad del fusible al refuerzo con cinta doble cara y amarra su cable con un cincho. La mitad de la batería queda suelta y sale de lado.\nDeja unos 4 cm de cable libre y ponle una pestaña de cinta roja a cada mitad.\nAmarra fusibles y cables con cinchos, lejos de las llantas.",
+   "note": "Batería (+), fusible de 20 A, ESC. En ese orden.\nDespués del fusible de 20 A sale el ramal: fusible de 5 A, y de ahí al pad F5 de la placa. El negro va al pad GND, a un lado.\nLa mitad del XT30 que va al fusible es la que entra en la batería, normalmente la macho.\nEse conector es el corte de corriente. Va parado junto a la batería, atrás a la izquierda: pega la mitad del fusible a la placa con cinta doble cara y amarra su cable con un cincho. La mitad de la batería queda atrás, a la mano.\nDeja unos 4 cm de cable libre y ponle una pestaña de cinta roja a cada mitad.\nAmarra fusibles y cables con cinchos, lejos de las llantas.",
    "moves": [
     {
      "add": [
@@ -552,8 +552,9 @@
     },
     {
      "add": "xt30",
-     "on": "refuerzo_atras",
-     "from": "+y"
+     "on": "chasis",
+     "from": "+z",
+     "glue": true
     }
    ]
   },
@@ -576,7 +577,7 @@
   },
   {
    "title": "Pon la batería",
-   "note": "Una sola batería: LiPo 2S (7.4 V) de 400 mAh, 65C, 21 g. No la conectes todavía.\nAntes de cada uso mídela: de 7.6 a 8.4 V, y cada celda casi igual. El robot no la mide.\nNunca pongas una 3S: la turbina de 14,000 KV giraría a unas 176,000 rpm.\nNo la uses si está golpeada o inflada.\nVa sobre la placa, entre los motores, apretada con su cinta por las dos ranuras.\nRevisa que ninguna punta soldada la toque por abajo. Cubre con cinta lisa la orilla de la ventana bajo la batería.",
+   "note": "Una sola batería: LiPo 2S (7.4 V) de 400 mAh, 65C, 21 g. No la conectes todavía.\nAntes de cada uso mídela: de 7.6 a 8.4 V, y cada celda casi igual. El robot no la mide.\nNunca pongas una 3S: la turbina de 14,000 KV giraría a unas 176,000 rpm.\nNo la uses si está golpeada o inflada.\nVa atrás de la turbina, acostada a lo ancho, apretada con su cinta por las dos ranuras.\nRevisa que ninguna punta soldada la toque por abajo. Cubre con cinta lisa las orillas de las tres ventanas bajo la batería.",
    "moves": [
     {
      "add": "bateria",
@@ -592,7 +593,7 @@
   },
   {
    "title": "Pon la alarma",
-   "note": "Va sobre la batería, con velcro. No debe tapar el XT30, que queda atrás. Pesa 9 g. Se conecta al balanceador.\nPonla en 3.5 V por celda y úsala en todas las pruebas.\nPara correr sin ella, quítala, mide la batería después de cada carrera y deja el conector del balanceador cubierto con Kapton.\nPégalo a la batería, lejos de las llantas: que ningún contacto quede al aire.",
+   "note": "Va sobre la batería, con velcro. No debe tapar el XT30, que queda a un lado. Pesa 9 g. Se conecta al balanceador.\nPonla en 3.5 V por celda y úsala en todas las pruebas.\nPara correr sin ella, quítala, mide la batería después de cada carrera y deja el conector del balanceador cubierto con Kapton.\nPégalo a la batería, lejos de las llantas: que ningún contacto quede al aire.",
    "moves": [
     {
      "add": "alarma",
@@ -603,7 +604,7 @@
   },
   {
    "title": "Carga el programa de este robot",
-   "note": "Usa solo robot_siguetetas_v3: trae las medidas y ajustes de este diseño.\nMarca el robot y su Black Pill con ese nombre. No uses el de otro robot: cambian el peso, las medidas y la batería.\nUSB solo con el XT30 desconectado: nunca los dos a la vez.\nPrimero carga prueba.ino. Sube la turbina solo hasta 30 %.",
+   "note": "Usa solo robot_siguetetas_v5: trae las medidas y ajustes de este diseño.\nMarca el robot y su Black Pill con ese nombre. No uses el de otro robot: cambian el peso, las medidas y la batería.\nUSB solo con el XT30 desconectado: nunca los dos a la vez.\nPrimero carga prueba.ino. Sube la turbina solo hasta 30 %.",
    "show": [
     "blackpill"
    ]

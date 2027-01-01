@@ -1,0 +1,29 @@
+partdown 3
+part "Regleta JSumo XLINE 16 V2" {
+  bought
+  designation "JSumo XLINE 16 V2: 15 sensores al frente y uno atrás, 139.3 x 37.1 mm, 5 V, 240 mA"
+  material "FR4" (density: 1850 kg/m3)
+  // Medidas del dibujo oficial de JSumo de 2026 (139.3 x 37.1 x 5.9 mm), a escala: los pines de 2.54 mm la confirman. Su hoja dice 7.2 g y la tienda 8 g: se usa 8
+  mass 8 g
+  color "#eef0f1"
+  sketch plan on xy { outline = polygon([[30.32 mm, -4.23 mm], [69.65 mm, 17.98 mm], [69.65 mm, 25.25 mm], [66.47 mm, 28.48 mm], [63.46 mm, 28.48 mm], [26.10 mm, 5.56 mm], [14.06 mm, 5.56 mm], [12.75 mm, 9.10 mm], [12.75 mm, 20.00 mm], [4.32 mm, 20.00 mm], [3.41 mm, 32.87 mm], [-3.41 mm, 32.87 mm], [-4.32 mm, 20.00 mm], [-12.75 mm, 20.00 mm], [-12.75 mm, 9.10 mm], [-14.06 mm, 5.56 mm], [-26.10 mm, 5.56 mm], [-63.46 mm, 28.48 mm], [-66.47 mm, 28.48 mm], [-69.65 mm, 25.25 mm], [-69.65 mm, 17.98 mm], [-30.32 mm, -4.23 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  // rough: medida del dibujo oficial; comprobar con la pieza
+  param tab_pitch = 19.9 mm in 19..21 mm "Distancia entre los barrenos del centro"
+  tab_holes = hole(board.end, at: [[tab_pitch / 2, 8.2 mm], [-tab_pitch / 2, 8.2 mm]], d: 2.8 mm)
+  end_holes = hole(board.end, at: [[66.60 mm, 21.10 mm], [-66.60 mm, 21.10 mm], [66.60 mm, 26.30 mm], [-66.60 mm, 26.30 mm]], d: 2.8 mm)
+  sketch eyes_plan on xy { outline = repeat(rect(2.9 mm, 3.6 mm), at: [[-63.98 mm, 20.28 mm], [-54.84 mm, 15.21 mm], [-45.70 mm, 10.14 mm], [-36.56 mm, 5.07 mm], [-27.42 mm, 0.00 mm], [-18.28 mm, 0.00 mm], [-9.14 mm, 0.00 mm], [0.00 mm, 0.00 mm], [9.14 mm, 0.00 mm], [18.28 mm, 0.00 mm], [27.42 mm, 0.00 mm], [36.56 mm, 5.07 mm], [45.70 mm, 10.14 mm], [54.84 mm, 15.21 mm], [63.98 mm, 20.28 mm], [0.00 mm, 26.50 mm]]) }
+  eyes = extrude(eyes_plan, 1.4 mm, down: true)
+  color eyes.end + eyes.sides "#15171a"
+  sketch mux_plan on xy { outline = rect(8 mm, 6 mm, center: [0, 10.6 mm]) }
+  mux = extrude(mux_plan, 1.8 mm, down: true)
+  color mux.end + mux.sides "#2b2e33"
+  // Un tornillito azul ajusta la salida digital, que este robot no usa
+  sketch trim_plan on xy(1.6 mm) { outline = rect(5 mm, 5 mm, center: [0, 26.5 mm]) }
+  trim = extrude(trim_plan, 3 mm)
+  color trim.end + trim.sides "#d9d2bf"
+  sketch header_plan on xy(1.6 mm) { outline = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-8.89 mm, 17.05 mm], to: [8.89 mm, 17.05 mm], count: 8)) }
+  header = extrude(header_plan, 5 mm)
+  color header.end + header.sides "#d8b45a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

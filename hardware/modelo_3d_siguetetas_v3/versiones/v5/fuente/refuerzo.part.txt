@@ -1,0 +1,16 @@
+partdown 3
+part "Refuerzo de PCB" {
+  // why: se corta en el mismo panel de la PCB; puesto de canto da rigidez casi sin peso
+  material "FR4" (density: 1850 kg/m3, modulus: 20 GPa, yield: 345 MPa)
+  color "#1f4a3b"
+  made by cnc_router
+  param inicio = 0 mm in -60..60 mm "Inicio"
+  param fin = 96 mm in 10..130 mm "Fin"
+  param alto = 5 mm in 3..8 mm "Alto"
+  param plate = 0.8 mm in 0.6..1.6 mm "Espesor de la placa"
+  param paso = 42 mm in 10..60 mm "Entre pestañas"
+  param primera = 6 mm in -60..60 mm "Primera pestaña"
+  sketch plan on xz(-plate / 2) { outline = polygon([[inicio, 0], [fin, 0], [fin, 1.5 mm], [fin - alto + 1.5 mm, alto], [inicio + alto - 1.5 mm, alto], [inicio, 1.5 mm]]) + repeat(rect(6 mm, plate + 0.4 mm), at: row(from: [primera, 0.2 mm - plate / 2], to: [primera + 2 * paso, 0.2 mm - plate / 2], count: 3)) }
+  web = extrude(plan, plate)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

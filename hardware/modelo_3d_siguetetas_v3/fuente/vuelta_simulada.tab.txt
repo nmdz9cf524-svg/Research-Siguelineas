@@ -3,10 +3,10 @@
  "about": "Simulación en la pista del equipo, comparada con el diseño original",
  "show": "model",
  "format": "4.163",
- "headline": "9.60 s por vuelta",
+ "headline": "9.31 s por vuelta",
  "note": "Promedio de 500 vueltas simuladas, sin robot real. El original hizo 10.58 s en la misma prueba. La gráfica es una vuelta típica.",
  "let": {
-  "Tf": "9.570 s",
+  "Tf": "9.240 s",
   "xr": "X(t)",
   "yr": "Y(t)",
   "hr": "H(t)",
@@ -34,7 +34,7 @@
   },
   {
    "name": "Máxima",
-   "value": "{1.737 m/s as speed (m/s):2}"
+   "value": "{1.961 m/s as speed (m/s):2}"
   },
   {
    "name": "Vueltas completas",
@@ -43,22 +43,22 @@
   },
   {
    "name": "Día difícil",
-   "value": "10.67 s",
+   "value": "10.18 s",
    "note": "Menos agarre, batería baja y sensores con más ruido. El original: 11.41 s."
   },
   {
    "name": "Completas, día difícil",
-   "value": "499 de 500",
+   "value": "500 de 500",
    "note": "Original: 489 de 500."
   },
   {
    "name": "Peso para correr",
-   "value": "203 g",
+   "value": "206 g",
    "note": "Sin alarma y con 8 g supuestos de cables y soldadura. El original: 258 g."
   },
   {
    "name": "De 0 a 2 m/s",
-   "value": "0.58 s",
+   "value": "0.57 s",
    "note": "Original: 0.69 s."
   },
   {
@@ -68,12 +68,12 @@
   },
   {
    "name": "Curva de 20 cm",
-   "value": "{1.325 m/s as speed (m/s):2}",
+   "value": "{1.428 m/s as speed (m/s):2}",
    "note": "Tope antes de derrapar. Original: 1.25 m/s."
   },
   {
    "name": "Girar a 8 rad/s",
-   "value": "91 ms",
+   "value": "86 ms",
    "note": "Original: 124 ms."
   }
  ],

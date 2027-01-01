@@ -17,7 +17,7 @@ Seguidor de línea de carreras con el chasis hecho en la propia placa de circuit
 | Pieza | Dato | Origen |
 |---|---|---|
 | 2 motores JSumo ProFast 12 V | 5900 rpm, 12:1, 28 g, 48.7 mm de largo, 15 x 15 mm, eje 3 x 8.26 mm, 150 mA en vacío, 1200 mA detenido | Hoja de JSumo |
-| Inercia del rotor | 4.5e-6 kg m2 reflejada | **Supuesta**: JSumo no la publica. Se probó de 2.5e-6 a 7e-6 |
+| Inercia del rotor | 5.1e-6 kg m2 por rueda, ya reflejada | **Supuesta**: JSumo no la publica. Se probó de 2.5e-6 a 7e-6 |
 | Regleta JSumo XLINE 16 V2 | 139.3 x 37.1 x 5.9 mm, 7.2 g (la tienda dice 8 g), 5 V y 240 mA, tornillos M2 | Dibujo oficial de JSumo, 2026 |
 | Pines de la regleta, vistos desde arriba | OUT2, S3, S2, S1, S0, OUT1, +, - | Dibujo oficial de JSumo |
 | Separación entre sensores | 9.14 mm a lo ancho | Medida sobre el dibujo oficial a escala. El texto de la tienda dice 7 mm: **medir la pieza** |
@@ -63,7 +63,7 @@ Seguidor de línea de carreras con el chasis hecho en la propia placa de circuit
 Diámetro del labio de la turbina, caja del motor, regleta, bola y grueso de cada módulo. Antes de dar corriente, que alguien con experiencia revise la placa y el cableado.
 
 ## Siguiente paso exacto
-Leer las vibraciones de las variantes con diagonal y con barra; quedarse con la que suba más por gramo y repetir `analisis/resistencia.py` completo.
+Terminar los seis casos de `analisis/resistencia.py` sobre `salida/siguetetas_v3.step` (ya es la geometría de v5), grabar la prueba de golpes del artefacto, publicar v5 y cerrar `versiones/v5/`.
 
 ## Bitácora
 - v1 a v4: ver `hardware/modelo_3d_siguetetas_v3/REGISTRO.md`.

@@ -1,0 +1,13 @@
+partdown 3
+part "Molde de rueda (tapa)" {
+  material "PETG"
+  color "#1f6feb"
+  made by print(walls: 3, infill: 40)
+  // Centra la punta abierta del núcleo y deja salir el material sobrante
+  param plug = 10.8 mm in 9..13 mm "Tapón que entra al núcleo"
+  sketch plate_plan on xy { outline = rect(34 mm, 34 mm, corner: 2 mm) - repeat(circle(d: 2.4 mm), at: [[8.4 mm, 0], [-8.4 mm, 0], [0, 8.4 mm], [0, -8.4 mm]]) }
+  plate = extrude(plate_plan, 2 mm)
+  sketch plug_plan on xy(2 mm) { outline = circle(d: plug) }
+  plug_body = extrude(plug_plan, 5 mm)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

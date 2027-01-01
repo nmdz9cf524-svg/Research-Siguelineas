@@ -1,0 +1,50 @@
+{
+ "title": "Dedo en la rejilla",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "1.5 mm",
+ "body": "soporte_turbina",
+ "inputs": [
+  "soporte_turbina.bar <= 2 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d58m2zi2166136261;axis=z;parts=2exv5,2,0 2l25h,1,0 2wg8e,1,0 64mjz,1,0 6g44a,1,0 6niq5,1,0 7bpvw,5,2 9pd1v,12,0 b14xs,1,0 b5uka,1,1 be56m,2,0 cj8s6,1,0 eke6i,2,0 eo1av,2,0 fcill,20,6 fdh4a,1,0 loy5c,1,0 o6rr9,1,1 o9n0k,1,0 rrj1e,1,0 t874j,1,1 uk0lo,1,1 uq1bg,1,0 vt5bn,1,0 vyrmf,1,1 we5o9,1,0 wlqf7,1,0 xl76m,2,0 xnkpn,2,0 yud2a,1,0;7bpvw:contact=-20.9,20.9,-20.9,-20.9,20.9,20.9 -20.9,20.9,-20.9,20.9,-20.9,20.9 -3.3,8.6,-0.8,-0.8,5,5;b5uka:contact=-20.9,20.9,-14.8,14.8 -20.9,20.9,-14.4,14.4 -3.3,8.6,2,8.6;fcill:contact=-20.9,20.9,-17.5,-17.5,-17.5,13.7,13.7,13.7,-13.7,-13.7,-13.7,17.5,17.5,17.5 -20.9,20.9,-17.5,-17.5,-17.5,13.7,13.7,13.7,-13.7,-13.7,-13.7,17.5,17.5,17.5 -3.3,8.6,-2.8,-2.8,5.4,5.4,5.4,5.4,4.2,4.2,8.6,8.6,8.6,8.6;o6rr9:contact=-20.9,20.9,-20.9,20.9 -20.9,20.9,-20.9,20.9 -3.3,8.6,-0.8,0;t874j:contact=-20.9,20.9,-19.2,19.3 -20.9,20.9,-19.2,19.2 -3.3,8.6,7,8.6;uk0lo:contact=-20.9,20.9,-20.9,20.9 -20.9,20.9,-20.9,20.9 -3.3,8.6,-3.3,-0.8;vyrmf:contact=-20.9,20.9,-20.4,20.4 -20.9,20.9,-20.4,20.4 -3.3,8.6,8.6,8.6;t874j:material=PA12;fcill:material=PA12;soporte_turbina.bar <%3D 2 mm @ soporte_turbina.bar:mm1:1.25 @ soporte_turbina.bar <%3D 2=true;uk0lo:layout=6730,0,0,-9.3,-3.3,41.8,41.8,11.9;#=14gkaow",
+  "touches": "0=1;0:t874j=0.3;0:fcill=1;1=1;1:t874j=0.3;1:fcill=1;2=1;2:uk0lo=1",
+  "strength": "formed=",
+  "answer": "source=d58m2zi2166136261;axis=z;solid=3851001250;strength=163073509;up=[0,0,1];asked=1213089298;seconds=31",
+  "edges": "aoo1mw=x 0~0 -17.9~17.9 middle min0:-2.95 min1:2.95,y 3.45~3.45 -17.9~17.9 near min2:2.95 min3:4.15,z -3.3~-3.3 -3.3~-3.3 near min:-3.3 min:-3.3|grid flat [1,0,0] from [-2.95,-2.95,-3.3] to [-2.95,2.95,0] 0t7z-zxxm-100-k9s6-maw7-@406k|grid flat [-1,0,0] from [2.95,-2.95,-3.3] to [2.95,2.95,0] 0t7z-q1ku-100-7tcv-ffus-@2oot|grid flat [0,-1,0] from [-2.95,2.95,-3.3] to [2.95,2.95,0] 0t7z-q80e-100-a4jd-3ts7-@248y|grid flat [0,1,0] from [-2.95,4.2,-3.3] to [2.95,4.2,0] 0t7z-q80e-100-ax1h-m2kb-@lqir"
+ },
+ "partBox": [
+  [-20.9,-20.9,-3.3],
+  [20.9,20.9,8.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Tornillo 1",
+   "faces": [
+    "lug_holes hole [0,0,-1] from [14.75,-16.45,0] to [16.45,-14.75,8.6] 0t7z-em1k-313-qfln-1z2b-@0o85"
+   ]
+  },
+  {
+   "name": "Tornillo 2",
+   "faces": [
+    "lug_holes hole [0,0,-1] from [-16.45,14.75,0] to [-14.75,16.45,8.6] 0t7z-bkrc-313-1z2b-qfln-@mbgw"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Dedo",
+   "faces": [
+    "ring flat [0,0,-1] from [-17.9,-17.9,-3.3] to [17.9,17.9,-3.3] 0t7z-m3x4-35-j0bz-@rvho"
+   ],
+   "spot": [0,"3.45 mm","-3.3 mm"],
+   "force": [0,0,"30 N"]
+  }
+ ]
+}

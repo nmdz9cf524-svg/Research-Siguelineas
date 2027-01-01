@@ -1,0 +1,16 @@
+partdown 3
+part "Giroscopio BMI270" {
+  bought
+  designation "UNIT DevLab BMI270, 22.83 x 13.34 mm. VCC a 5 V, señales SPI a 3.3 V"
+  material "FR4" (density: 1850 kg/m3)
+  mass 2 g
+  color "#1d5fb0"
+  param width = 22.83 mm in 21..25 mm "Ancho"
+  param length = 13.34 mm in 12..15 mm "Largo"
+  sketch plan on xy { outline = rect(width, length, corner: 0.6 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch c0_plan on xy(1.6 mm) { outline = rect(2.5 mm, 3 mm, center: [0 mm, 0 mm]) }
+  c0 = extrude(c0_plan, 0.8 mm)
+  color c0.end + c0.sides "#141517"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

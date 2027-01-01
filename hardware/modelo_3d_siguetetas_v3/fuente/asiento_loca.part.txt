@@ -6,7 +6,8 @@ part "Asiento de la rueda loca" {
   or made by print(walls: 3, infill: 100), material "ABS"
   // why: levanta las orejas para que la bola y los sensores queden a la misma altura que en el diseño original
   param height = 1.2 mm in 0.2..2 mm "Alto"
-  sketch plan on xy { outline = slot(from: [-9 mm, 0], to: [9 mm, 0], width: 6.4 mm) + circle(d: 16 mm) - circle(d: 13.6 mm) - circle(d: 2.2 mm, center: [9 mm, 0]) - circle(d: 2.2 mm, center: [-9 mm, 0]) }
+  // why: las puntas pasan de las orejas de la rueda loca para que su filo no lo marque en un golpe
+  sketch plan on xy { outline = slot(from: [-11.5 mm, 0], to: [11.5 mm, 0], width: 7 mm) + circle(d: 16 mm) - circle(d: 13.6 mm) - circle(d: 2.2 mm, center: [9 mm, 0]) - circle(d: 2.2 mm, center: [-9 mm, 0]) }
   ring = extrude(plan, height)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(ring.bottom, at: [0, 0])

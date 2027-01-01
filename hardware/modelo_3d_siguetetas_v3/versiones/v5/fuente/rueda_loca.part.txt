@@ -1,0 +1,21 @@
+partdown 3
+part "Rueda loca de bola" {
+  bought
+  designation "Mini rueda loca de bola metálica 3/8 in, altura aprox. 10 mm"
+  material "1018 steel"
+  mass 5 g
+  color "#24272b"
+  // rough: medida no encontrada; medir la pieza comprada
+  param height = 10 mm in 9..12 mm "Altura total"
+  // rough: medida no encontrada; medir la pieza comprada
+  param pitch = 18 mm in 12..20 mm "Distancia entre tornillos"
+  sketch ear_plan on xy { outline = slot(from: [-pitch / 2, 0], to: [pitch / 2, 0], width: 5 mm) }
+  ears = extrude(ear_plan, 2 mm, down: true)
+  sketch cup_plan on xy { outline = circle(d: 13 mm) }
+  cup = extrude(cup_plan, height - 2.6 mm, down: true)
+  sketch ball_plan on xz { outline = path([0, -height], arc([0, -height + 9.5 mm], through: [4.75 mm, -height + 4.75 mm])) }
+  bead = revolve(ball_plan, axis: y)
+  color bead.sides "#d5d8dc"
+  screws = hole(ears.end, at: [[-pitch / 2, 0], [pitch / 2, 0]], d: 2.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

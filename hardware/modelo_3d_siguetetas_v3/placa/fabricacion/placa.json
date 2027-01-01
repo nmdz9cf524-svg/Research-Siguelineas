@@ -1,11 +1,11 @@
 {
- "area_placa_mm2": 8395.6,
+ "area_placa_mm2": 10462.0,
  "zona_cobre_mm2": {
-  "arriba": 1314.8,
-  "abajo": 5728.1
+  "arriba": 0.0,
+  "abajo": 4713.3
  },
- "cobertura": 0.419,
- "masa_cobre_zonas_g": 2.21,
+ "cobertura": 0.225,
+ "masa_cobre_zonas_g": 1.48,
  "barrenos": 64,
  "ranuras": 15,
  "ventanas": 16

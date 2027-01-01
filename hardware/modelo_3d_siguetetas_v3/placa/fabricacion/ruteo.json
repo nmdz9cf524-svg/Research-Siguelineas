@@ -1,0 +1,13 @@
+{
+ "completo": true,
+ "pistas": 815,
+ "vias": 73,
+ "largo_mm": 2396.0,
+ "sin_conectar": 0,
+ "drc": {
+  "silk_over_copper": 7,
+  "solder_mask_bridge": 9,
+  "lib_footprint_issues": 20,
+  "silk_edge_clearance": 3
+ }
+}

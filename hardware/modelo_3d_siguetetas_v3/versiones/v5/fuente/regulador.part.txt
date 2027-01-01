@@ -1,0 +1,21 @@
+partdown 3
+part "Regulador 5 V" {
+  bought
+  designation "Mini regulador buck 5 V 3 A"
+  material "FR4" (density: 1850 kg/m3)
+  mass 3 g
+  color "#1f3f8f"
+  // rough: medida no encontrada; medir la pieza comprada
+  param width = 17 mm in 10..45 mm "Ancho"
+  // rough: medida no encontrada; medir la pieza comprada
+  param length = 22 mm in 10..45 mm "Largo"
+  sketch plan on xy { outline = rect(width, length, corner: 0.6 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch coil_plan on xy(1.6 mm) { outline = rect(7 mm, 7 mm, center: [0, -3 mm], corner: 1 mm) }
+  coil = extrude(coil_plan, 3 mm)
+  color coil.end + coil.sides "#6a6e75"
+  sketch chip_plan on xy(1.6 mm) { outline = rect(4 mm, 5 mm, center: [0, 5 mm]) }
+  chip = extrude(chip_plan, 1.4 mm)
+  color chip.end + chip.sides "#141517"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
