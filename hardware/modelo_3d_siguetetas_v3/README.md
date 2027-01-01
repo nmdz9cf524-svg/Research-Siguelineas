@@ -50,7 +50,7 @@ La alarma de voltaje (9 g) va sobre la batería en las pruebas y se quita para c
 - **Una sola PCB** de FR4, 0.8 mm, dos caras, 140 × 202 mm. Sustituye al chasis, la cuna, las guías, los tubos de carbono y el portasensor.
 - Los motores entran en dos ranuras; la placa queda a la altura de su costado.
 - Dos brazos llegan a la regleta, que se atornilla y se **suelda por sus pines** directo a la placa. No lleva cable ni soporte.
-- **Cinco refuerzos** de la misma placa, de 5 mm de alto, soldados de canto. Salen del mismo panel. Pesan 3.3 g y suben la segunda y tercera vibración de 35 y 49 Hz a 88 y 104 Hz.
+- **Cinco refuerzos** de la misma placa, de 5 mm de alto, soldados de canto. Salen del mismo panel. Pesan 3.3 g y suben la segunda y tercera vibración de la estructura sola de 35 y 49 Hz a 88 y 104 Hz.
 - 64 barrenos, 15 ranuras con cobre y 16 ventanas.
 - Cobre: tierra abajo en todo el cuerpo; arriba, zonas para la corriente de motores y 5 V. Cubre 42 % de las dos caras.
 - La corriente de la turbina, de hasta unos 20 A, va por cable 14 AWG. **No** pasa por la placa.
@@ -127,7 +127,7 @@ Golpes de 20 N con el robot suelto, y dedo de 30 N. Meta: factor de 2.
 | Dedo de 30 N en la rejilla | Soporte, capa por capa | 2.1 | Pasa, justo |
 
 - **Rigidez:** con la succión de la turbina, 2.5 N, nada se mueve más de 0.15 mm.
-- **Vibración:** 38, 88 y 104 Hz para la estructura sola, sin el peso de batería, turbina, tarjetas ni cables. Recalculando con todos los pesos.
+- **Vibración** con el robot suelto y todos los pesos: 38 Hz (la nariz se tuerce), 51 Hz y 81 Hz. Antes se publicó 38, 88 y 104 Hz, sin contar batería, turbina, tarjetas ni cables.
 - En el cálculo del conjunto hay dos picos muy chicos bajo la meta: 0.65 en la orilla de la abrazadera derecha y 1.0 en el asiento de la rueda loca. Están justo donde el modelo supone las piezas pegadas. Engrosar la abrazadera no los cambió, lo que apunta a un efecto del modelo. Conviene romper una de prueba.
 - **No se revisó:** impacto real, soldaduras, tornillos, pegamento, cansancio ni calor. Son valores típicos de material, no medidos.
 

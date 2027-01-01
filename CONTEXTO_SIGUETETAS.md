@@ -26,7 +26,7 @@ Etiquetas: **[C]** comprobado en archivos, CAD u hoja del fabricante · **[S]** 
 | Vuelta normal, 500 simuladas [S] | 10.58 s, 493 | **9.60 s, 500** |
 | Día difícil [S] | 11.41 s, 489 | **10.67 s, 499** |
 | Peor factor de la placa ante 20 N [S] | no calculado | 3.7 |
-| Primera vibración, robot suelto [S] | no calculada | 38 Hz |
+| Primeras vibraciones, robot suelto y todos los pesos [S] | no calculadas | 38, 51 y 81 Hz |
 
 **Decisiones del usuario, fijas:** no tocar componentes (motores ProFast, XLINE 16 V2, rueda loca, HC-05, regulador, fusibles, todo igual); la PCB personalizada es el chasis; las ruedas las fabrica el equipo; CAD, pruebas y simulaciones van en el artefacto.
 

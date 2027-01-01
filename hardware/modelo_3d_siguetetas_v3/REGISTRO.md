@@ -25,9 +25,9 @@ Cada arreglo se reajustó y corrió 200 vueltas nuevas. Pesos estimados, no de C
 | v1 | 192.6 g | 32, 35, 49 Hz | Una sola placa de 1.0 mm sustituye chasis, cuna, guías, tubos y portasensor | Los brazos y la zona de motores se doblan; abrazadera con margen 0.4 | Descartada |
 | v2 | 192.2 g | 39, 90, 105 Hz | Placa de 0.8 mm con refuerzos de canto: el doble de rígida con el mismo peso | Cinco piezas más que soldar | Base de la v3 |
 | **v3** | **194.7 g**² | 38, 88, 104 Hz | Piezas impresas que pasan la prueba por capas; cobre contado; ranuras fabricables | 2.5 g más, de los que 2.1 son cobre que antes no se contaba | Sustituida por la v4 |
-| **v4** | **195.0 g**² | Recalculando | La jaula aprieta la turbina; 5 mm libres sobre su motor; XT30 atrás y destapado | 0.3 g más; en día difícil completa 499 de 500, antes 500 | **Final** |
+| **v4** | **195.0 g**² | 38, 88, 104 Hz; con todos los pesos³, 38, 51, 81 Hz | La jaula aprieta la turbina; 5 mm libres sobre su motor; XT30 atrás y destapado | 0.3 g más; en día difícil completa 499 de 500, antes 500 | **Final** |
 
-¹ Sin alarma ni cables. ² Con cobre en la placa; las otras no lo cuentan.
+¹ Sin alarma ni cables. ² Con cobre en la placa; las otras no lo cuentan. ³ Las vibraciones de v1 a v3 y de las variantes son de la estructura sola: sirven para compararlas entre sí. Solo la v4 se calculó también con batería, turbina, tarjetas y cables.
 
 ## Variantes probadas y desechadas
 
