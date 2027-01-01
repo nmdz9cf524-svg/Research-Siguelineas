@@ -40,7 +40,7 @@ Con los motores actuales (ProFast) la estructura nueva pesa 198 g en CAD y da 10
 |---|---|
 | Batería sobre el eje, entre los motores; una viga hace de cuna, caja y guía de tubos | Quita piezas y masa lejos del centro |
 | Motores Pololu 10:1 HPCB de 6 V, 9.5 g | El ProFast es de 12 V y con 2S da menos de la mitad del torque, con el triple de peso. Es lo que más baja el tiempo: de 1.2 a 1.5 s de los 1.7 |
-| Patín de PTFE en lugar de rueda loca | 5 g menos en la punta. En una ronda terminó 195/200 contra 179/200 en malo; en otra, 192 contra 199. Es casi empate: decidió el peso |
+| Patín de PTFE en lugar de rueda loca | 5 g menos en la punta. En dos búsquedas el patín terminó 195/200 en malo; la rueda loca, 179 y 199, con vueltas 0.2 a 0.3 s más lentas. Es casi empate: decidió el peso |
 | Vía de 185 mm | 160 mm dio lo mismo dentro del ruido (8.93 s) y mide 202 mm de ancho: sirve si el reglamento pide robot angosto |
 | PETG en viga y puente | Con ABS los márgenes quedaban cerca de 1.3 a 1.5. Cuesta 2.6 g |
 
