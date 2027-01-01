@@ -1,6 +1,6 @@
 # Contexto técnico de Siguetetas
 
-Punto de partida obligatorio de la siguiente sesión. Fecha: 1 de enero de 2027 (UTC). Rama: `claude/intelligent-lamport-fhdg29`. Último cambio técnico: commit `5bcd84c`.
+Punto de partida obligatorio de la siguiente sesión. Fecha: 1 de enero de 2027 (UTC). Rama: `claude/beautiful-babbage-2cflke`, que parte de `claude/intelligent-lamport-fhdg29`. Las secciones 1 a 14 describen el **diseño anterior**; la sección 0, la propuesta ultraligera.
 
 **Nada se ha construido ni medido.** No existe ningún resultado experimental. Todo tiempo de vuelta de este documento es simulado.
 
@@ -13,6 +13,73 @@ Etiquetas: **[C]** comprobado en archivos, CAD u hoja del fabricante · **[S]** 
 3. La **inercia del rotor** (`J_RUEDA`) es la incógnita que más pesa. El valor actual se heredó de otro motor.
 4. El "límite teórico" de 9.2 s que dan `informe.html` y el README **está mal planteado**: no es un límite (sección 9).
 5. Antes de seguir optimizando conviene **medir**: inercia, torque, agarre, succión, batería y separación de sensores.
+
+## 0. Propuesta ultraligera (1 de enero de 2027)
+
+**Qué es.** Rediseño mecánico completo, sin borrar el anterior. Falta que el equipo lo apruebe. README con imágenes y tablas: `hardware/modelo_3d_siguetetas_ul/README.md`.
+
+| Parámetro | Diseño anterior | Nuevo diseño |
+|---|---|---|
+| Peso total en CAD, sin alarma ni cables [C, E] | 250 g | **159 g** |
+| Peso en la simulación, con 8 g de cables [H] | 258.5 g | **167 g** |
+| Peso del chasis [C] | 43 g | **19 g** |
+| Peso de soportes [C] | 22 g | **13 g** |
+| Peso de tornillería y amarres [C] | 5.6 g | **0.9 g** |
+| Centro de gravedad, adelante del eje / alto | 23.1 / 13.7 mm | 31.9 / 13.6 mm |
+| Inercia de giro | 0.00127 kg·m² | **0.00075 kg·m²** |
+| Materiales | ABS, PETG, FR4 0.8, carbono, aluminio | PETG, ABS en la jaula, FR4 0.6, carbono, nylon, PTFE |
+| Número de piezas en el CAD | 72 | **49** |
+| Vuelta normal, mismos supuestos [S] | 10.58 s, 493/500 | **8.83 s, 500/500** |
+| Vuelta mala [S] | 11.41 s, 489/500 | **10.10 s, 482/500** |
+
+Con los motores actuales (ProFast) la estructura nueva pesa 198 g en CAD y da 10.02 s, 500/500, y 10.90 s, 500/500 [S].
+
+**Qué cambió y por qué**
+
+| Cambio | Motivo |
+|---|---|
+| Batería sobre el eje, entre los motores; una viga hace de cuna, caja y guía de tubos | Quita piezas y masa lejos del centro |
+| Motores Pololu 10:1 HPCB de 6 V, 9.5 g | El ProFast es de 12 V y con 2S da menos de la mitad del torque, con el triple de peso. Es lo que más baja el tiempo: de 1.2 a 1.5 s de los 1.7 |
+| Patín de PTFE en lugar de rueda loca | 5 g menos en la punta. En una ronda terminó 195/200 contra 179/200 en malo; en otra, 192 contra 199. Es casi empate: decidió el peso |
+| Vía de 185 mm | 160 mm dio lo mismo dentro del ruido (8.93 s) y mide 202 mm de ancho: sirve si el reglamento pide robot angosto |
+| PETG en viga y puente | Con ABS los márgenes quedaban cerca de 1.3 a 1.5. Cuesta 2.6 g |
+
+**Supuestos nuevos [H]**, en `sim/veloz/ultraligero/modelo.py`: batería 7.6 V con carga y 0.06 Ω; roce de motor separado; rotor 5.9e-6 (ProFast) y 3.5e-6 kg·m² (HPCB); patín con fricción de 0.15. **No comparar 8.83 s con el 9.5 s publicado:** aquel usa supuestos más favorables.
+
+**Archivos**
+
+| Ruta | Contenido |
+|---|---|
+| `hardware/modelo_3d_siguetetas_ul/siguetetas_ul.py` | CAD paramétrico en CadQuery: geometría, masas, inercia y choques |
+| `hardware/modelo_3d_siguetetas_ul/salida/` | STEP de las dos variantes, STL, DXF de placa, masas por pieza, imágenes, resistencia |
+| `hardware/modelo_3d_siguetetas_ul/resistencia.py` | Elementos finitos |
+| `hardware/modelo_3d_siguetetas/fuente/` | **Fuente editable del CAD anterior**, copiada del artefacto. Ya no vive solo ahí |
+| `sim/veloz/ultraligero/` | Simulaciones, ajustes, maniobras y sensibilidad, con README |
+| `sim/veloz/firmware/robot_siguetetas_ul/parametros.h` | Ajustes para la tarjeta, **solo para la pista del equipo y motores HPCB**. Generado con `exportar.py` |
+
+También cambiaron, sin alterar los resultados viejos: `sim/sim.c` (opciones `ROCE`, `R_BAT`, `ESC_SX`, apagadas de fábrica), `siguelineas.h` (`SL_PASO16` se puede cambiar al compilar), `robots.py`, `robot.py` y `correr.sh`. Pruebas de PC: 240 "bien", 0 fallas, los siete robots.
+
+**Problemas encontrados**
+
+| Problema | Solución |
+|---|---|
+| El puente y la unión viga-tubo fallaban con golpes de 20 N | Cuello más largo y grueso, escuadra, puente más alto, PETG. Quedan en 1.8 y 1.9 (peor punto 1.5 y 1.1). **No llegan a 2** |
+| El cálculo con ruedas empotradas exageraba el golpe | El robot se calcula suelto, con su propia inercia |
+| La simulación del ProFast salía optimista | Roce y rotor aparte; se compara todo con los mismos supuestos |
+| Torque del HPCB en el repositorio: 0.0216 N·m | Pololu publica 0.17 kg·cm (0.0167 N·m). El nuevo usa el publicado; los robots B2 siguen con el viejo |
+| JSumo da dos pesos para la regleta, 8 y unos 20 g | Sin resolver. Con 20 g la vuelta sube a 9.6 s y en malo termina 108/150 |
+
+**Falta**
+
+1. Que el equipo decida: motores HPCB, patín, Bluetooth y regulador chicos.
+2. Pesar la regleta y medir su separación de sensores. Después, agarre, succión y batería.
+3. Pistas de cobre de la placa de 0.6 mm; ver que el cobre de 20 A quepa entre las ventanas.
+4. Imprimir viga y puente y romper uno de prueba.
+5. Revisar en laminador la jaula en rombos y los soportes.
+6. Variante ProFast: con el golpe en la rueda hay un punto de la viga, en la esquina de una ventana, con margen 0.7 (1.9 en el 99.9 %). Reforzarlo si se elige. Ajustes para pista común: no se hicieron.
+7. Medir temperatura del motor HPCB a 7.6 V: trabaja arriba de su voltaje.
+
+**Siguiente paso exacto:** pesar la regleta. Si no son 8 g, cambiar su masa en `siguetetas_ul.py` (`s.add('regleta', ...)`), correr `a_disenos.py ul=hpcb` y luego `lote.sh 420 "11 12" "ul:inicio/ul.json"`.
 
 ## 1. Objetivo y filosofía
 
@@ -86,7 +153,7 @@ Pruebas de resistencia calculadas, margen pedido de 2 [S]: rejilla 2.39, nariz 2
 | `hardware/modelo_3d_siguetetas/README.md` | Medidas, pruebas y riesgos |
 | `hardware/modelo_3d_siguetetas/siguetetas_en_base_banco.png` | **Imagen vieja**, con las ruedas más juntas |
 
-**La fuente editable del CAD no está en el repositorio.** Vive en el artefacto privado <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM>, carpeta `project/` (`main.asm.txt`, `*.part.txt`). Versión al cerrar: `1798764206-e4ce`. El parámetro `alcance` mueve la regleta (0.138 a 0.180 m).
+**La fuente editable del CAD anterior** está en `hardware/modelo_3d_siguetetas/fuente/`, copiada del artefacto privado <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM>, carpeta `project/` (`main.asm.txt`, `*.part.txt`). Versión al cerrar: `1798764206-e4ce`. El parámetro `alcance` mueve la regleta (0.138 a 0.180 m).
 
 Otros STEP, de robots distintos: `hardware/modelo_3d_veloz/robot_veloz.step`, `modelo_3d_robot_b1/robot_b1.step`, `modelo_3d_robot_b2/robot_b2.step`, `modelo_3d_robot_b2_14k/robot_b2_14k.step`, `modelo_3d_robot_b2_e/robot_b2_e.step`.
 

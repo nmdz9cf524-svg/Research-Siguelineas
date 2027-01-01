@@ -1,0 +1,14 @@
+   (8 tetraedros aplastados de 83183 descartados)
+   masa del modelo 192.6 g, centro x = 27.3 mm; aceleración 15 g
+golpe en la nariz, robot suelto: 156919 nodos; desplazamiento máx 7.598 mm
+   viga             von Mises máx   22.2 MPa (99.9 %:  10.5)  margen 1.80 (3.80)  en [19.6, 29.9, 10.1]; 2/46049 nodos con margen < 2, por cubos de 6 mm: {((18), (24), (6)): 2}
+   tubo_izq         von Mises máx  106.3 MPa (99.9 %:  83.8)  margen 4.70 (5.96)  en [88.7, 28.2, 6.7]
+   tubo_der         von Mises máx  105.7 MPa (99.9 %:  83.0)  margen 4.73 (6.03)  en [88.7, -28.2, 6.7]
+   puente           von Mises máx   28.0 MPa (99.9 %:  22.8)  margen 1.43 (1.75)  en [161.7, -27.8, 10.4]; 16/11730 nodos con margen < 2, por cubos de 6 mm: {((156), (-30), (6)): 9, ((156), (24), (6)): 7}
+   (8 tetraedros aplastados de 83198 descartados)
+   masa del modelo 192.6 g, centro x = 27.3 mm; aceleración 12 g
+golpe en una rueda, robot suelto: 156934 nodos; desplazamiento máx 4.284 mm
+   viga             von Mises máx   54.8 MPa (99.9 %:  20.7)  margen 0.73 (1.93)  en [7.4, 33.2, 2.6]; 52/46055 nodos con margen < 2, por cubos de 6 mm: {((6), (24), (6)): 13, ((6), (30), (0)): 12, ((6), (30), (6)): 8, ((18), (24), (6)): 7, ((18), (30), (6)): 3, ((-12), (24), (6)): 2, ((6), (36), (0)): 2}
+   tubo_izq         von Mises máx   46.1 MPa (99.9 %:  39.4)  margen 10.85 (12.70)  en [20.3, 26.6, 8.3]
+   tubo_der         von Mises máx   28.6 MPa (99.9 %:  27.4)  margen 17.48 (18.24)  en [92.2, -26.5, 8.7]
+   puente           von Mises máx   18.0 MPa (99.9 %:   8.6)  margen 2.23 (4.66)  en [168.9, 25.0, 6.6]

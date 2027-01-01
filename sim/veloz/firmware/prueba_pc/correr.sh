@@ -2,7 +2,7 @@
 # Prueba el programa de la Black Pill sin tarjeta, con los ajustes de cada robot.
 set -e
 cd "$(dirname "$0")"; t=$(mktemp -d)
-for r in ${@:-a b1 b2 b2_14k b2_e siguetetas}; do
+for r in ${@:-a b1 b2 b2_14k b2_e siguetetas siguetetas_ul}; do
   echo "== Robot $r"; I="-I../robot_$r"
   gcc -Wall -O2 $I -I../core -c ../core/siguelineas.c -o "$t/s.o"
   g++ -Wall -O2 -I. $I -I../core prueba.cpp "$t/s.o" -o "$t/p"

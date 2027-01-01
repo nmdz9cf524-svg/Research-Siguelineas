@@ -1,5 +1,7 @@
 # Modelo 3D del Siguetetas
 
+> Hay una propuesta ultraligera, sin aprobar todavía: [`modelo_3d_siguetetas_ul`](../modelo_3d_siguetetas_ul/).
+
 ![Siguetetas](siguetetas.png)
 
 > **Todavía no se arma.** Nada se ha construido ni medido. Alguien con experiencia debe revisar el diseño antes de fabricarlo o usarlo.

@@ -39,8 +39,10 @@ def preparar(d, pistas=('reto:150',), extra=''):
     for k in ('LLENA', 'FIJO', 'VOLT'): os.environ.pop(k, None)
     os.chdir(SIM)
     import robot as R
+    d = d | json.loads(os.environ.get('DX', '{}'))      # sensibilidad: cambia el robot, no lo que el programa cree de él
+    empuje *= d.get('f_empuje', 1)
     R.CUERPOS['ul'] = {k: d[k] for k in 'masa com altura inercia loca via ancho mu mu_loca com_turbina sensor'.split()} | dict(radio=rad, empuje=empuje)
-    return R, [(q, *R.cargar(q)) for q in pistas], par
+    return R, [(q, *R.cargar(q)) for q in pistas], par * d.get('f_par', 1)
 
 def vuelta(R, lib, p, par, i, malo, dv=0):
     r = (R.duro if malo else R.variado)(i, par, 'ul')

@@ -123,6 +123,9 @@ static double negro(double x, double y) {
     return ix < 0 || iy < 0 || ix >= NX || iy >= NY ? 0 : MAPA[iy * NX + ix] * (1 / 255.0);
 }
 double sim_ver(double x, double y) { return negro(x, y); }   /* para dibujar la pista */
+#ifndef ESC_SX
+#define ESC_SX 1.0   /* separación real de sensores entre la supuesta */
+#endif
 #ifndef CURVA
 #define CURVA 1.0
 #endif
@@ -171,7 +174,7 @@ static sim_res vuelta(sl_robot *c, const sim_robot *m, unsigned long long semill
 #ifdef SL_REGLETA16
             float f16[SL_FISICOS];
             for (i = 0; i < SL_FISICOS; i++) { /* izquierda a derecha; las puntas del arco quedan atrás */
-                int h = i < 8 ? 7 - i : i - SL_FISICOS / 2; double o = i < 8 ? -SX_[h] : SX_[h], b = -SY_[h] * CURVA;
+                int h = i < 8 ? 7 - i : i - SL_FISICOS / 2; double o = (i < 8 ? -SX_[h] : SX_[h]) * ESC_SX, b = -SY_[h] * CURVA;
                 f16[i] = (float)fmin(1, fmax(0, gan[i] * negro(sx + b * cos(th) + o * sin(th), sy + b * sin(th) - o * cos(th)) + m->ruido * azar(&s)));
             }
             sl_regleta(c, f16, adc, 0.001f);

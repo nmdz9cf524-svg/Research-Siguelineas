@@ -1,0 +1,32 @@
+base;                     normal 150/150 media 8.86 mejor 8.27 vmax 1.82 nariz_ms 0 A 0.95
+base;                     malo   144/150 media 10.25 mejor 8.67 vmax 1.77 nariz_ms 0 A 0.95
+rotor 2.5e-6;                     normal 150/150 media 8.88 mejor 8.27 vmax 1.84 nariz_ms 0 A 0.88
+rotor 2.5e-6;                     malo   144/150 media 10.20 mejor 8.66 vmax 1.81 nariz_ms 0 A 0.86
+rotor 7e-6;                     normal 150/150 media 8.91 mejor 8.34 vmax 1.77 nariz_ms 0 A 1.15
+rotor 7e-6;                     malo   150/150 media 10.30 mejor 8.74 vmax 1.72 nariz_ms 0 A 1.14
+rotor 5e-6;                     normal 150/150 media 8.86 mejor 8.28 vmax 1.79 nariz_ms 0 A 1.04
+rotor 5e-6;                     malo   148/150 media 10.29 mejor 8.69 vmax 1.75 nariz_ms 0 A 1.05
+sin turbina;                     normal 1/150 media 13.13 mejor 13.13 vmax 1.77 nariz_ms 0 A 1.20
+sin turbina;                     malo   6/150 media 14.02 mejor 12.43 vmax 1.68 nariz_ms 0 A 1.06
+agarre 1.1;                     normal 150/150 media 8.16 mejor 7.77 vmax 1.79 nariz_ms 0 A 0.90
+agarre 1.1;                     malo   150/150 media 9.17 mejor 8.05 vmax 1.77 nariz_ms 0 A 0.88
+agarre 0.7;                     normal 144/150 media 10.34 mejor 9.35 vmax 1.81 nariz_ms 0 A 1.07
+agarre 0.7;                     malo   104/150 media 12.00 mejor 9.71 vmax 1.76 nariz_ms 0 A 1.03
+succion -30 %;                     normal 145/150 media 9.63 mejor 8.85 vmax 1.82 nariz_ms 0 A 1.04
+succion -30 %;                     malo   129/150 media 11.15 mejor 9.19 vmax 1.77 nariz_ms 0 A 1.02
+bateria 7.2 V;                     normal 149/150 media 9.05 mejor 8.45 vmax 1.79 nariz_ms 0 A 0.89
+bateria 7.2 V;                     malo   143/150 media 10.40 mejor 8.90 vmax 1.74 nariz_ms 0 A 0.89
+bateria 8.0 V;                     normal 150/150 media 8.70 mejor 8.12 vmax 1.86 nariz_ms 0 A 1.01
+bateria 8.0 V;                     malo   147/150 media 10.11 mejor 8.47 vmax 1.80 nariz_ms 0 A 1.02
+par de motor -20 %;                     normal 150/150 media 8.78 mejor 8.25 vmax 1.77 nariz_ms 0 A 1.02
+par de motor -20 %;                     malo   150/150 media 10.08 mejor 8.63 vmax 1.73 nariz_ms 0 A 1.00
+patin 0.05;                     normal 150/150 media 8.81 mejor 8.20 vmax 1.82 nariz_ms 0 A 0.96
+patin 0.05;                     malo   135/150 media 10.16 mejor 8.61 vmax 1.78 nariz_ms 0 A 0.96
+patin 0.30;                     normal 150/150 media 8.96 mejor 8.33 vmax 1.81 nariz_ms 0 A 0.94
+patin 0.30;                     malo   144/150 media 10.32 mejor 8.76 vmax 1.77 nariz_ms 0 A 0.93
+robot 15 g mas pesado;                     normal 150/150 media 8.99 mejor 8.41 vmax 1.81 nariz_ms 0 A 0.97
+robot 15 g mas pesado;                     malo   142/150 media 10.39 mejor 8.80 vmax 1.77 nariz_ms 0 A 0.96
+regleta de 20 g (+12 g en la nariz);                     normal 150/150 media 9.62 mejor 8.84 vmax 1.81 nariz_ms 0 A 1.05
+regleta de 20 g (+12 g en la nariz);                     malo   108/150 media 11.05 mejor 9.29 vmax 1.75 nariz_ms 0 A 0.98
+sensores a 7 mm;                     normal 149/150 media 9.33 mejor 8.46 vmax 1.79 nariz_ms 0 A 0.90
+sensores a 7 mm;                     malo   119/150 media 10.85 mejor 8.88 vmax 1.73 nariz_ms 0 A 0.86

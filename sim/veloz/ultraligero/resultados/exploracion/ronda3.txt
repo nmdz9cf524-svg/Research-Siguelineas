@@ -1,0 +1,24 @@
+resultados/ul_s11.json gen 72 [10.27, 9.68]
+resultados/ul_pf_s11.json gen 65 [10.51, 11.25]
+resultados/anterior_hpcb_s11.json gen 71 [9.89, 11.58]
+resultados/anterior_s11.json gen 63 [12.26, 11.02]
+s11 ul                     normal 200/200 media 8.88 mejor 8.45 vmax 1.79 nariz_ms 0 A 0.98
+s11 ul                     malo   193/200 media 10.06 mejor 8.70 vmax 1.76 nariz_ms 0 A 0.94
+s11 anterior_hpcb          normal 196/200 media 9.07 mejor 8.66 vmax 1.73 nariz_ms 0 A 0.98
+s11 anterior_hpcb          malo   196/200 media 10.32 mejor 8.87 vmax 1.65 nariz_ms 0 A 0.94
+s11 ul_pf                  normal 200/200 media 10.01 mejor 9.32 vmax 1.90 nariz_ms 0 A 0.58
+s11 ul_pf                  malo   200/200 media 10.89 mejor 9.44 vmax 1.69 nariz_ms 0 A 0.53
+s11 anterior               normal 198/200 media 10.57 mejor 9.96 vmax 1.67 nariz_ms 0 A 0.60
+s11 anterior               malo   199/200 media 11.42 mejor 10.04 vmax 1.52 nariz_ms 0 A 0.55
+resultados/ul_s12.json gen 77 [9.26, 10.68]
+resultados/anterior_s12.json gen 63 [11.58, 12.33]
+resultados/ul_pf_s12.json gen 67 [10.41, 10.51]
+resultados/anterior_hpcb_s12.json gen 75 [9.53, 10.24]
+s12 ul                     normal 200/200 media 8.80 mejor 8.36 vmax 1.81 nariz_ms 0 A 0.94
+s12 ul                     malo   192/200 media 10.02 mejor 8.62 vmax 1.78 nariz_ms 0 A 0.93
+s12 anterior               normal 193/200 media 10.50 mejor 9.90 vmax 1.72 nariz_ms 0 A 0.60
+s12 anterior               malo   194/200 media 11.34 mejor 10.01 vmax 1.57 nariz_ms 0 A 0.55
+s12 ul_pf                  normal 200/200 media 10.01 mejor 9.38 vmax 1.82 nariz_ms 0 A 0.57
+s12 ul_pf                  malo   200/200 media 10.90 mejor 9.49 vmax 1.65 nariz_ms 0 A 0.52
+s12 anterior_hpcb          normal 200/200 media 9.09 mejor 8.59 vmax 1.76 nariz_ms 0 A 1.01
+s12 anterior_hpcb          malo   189/200 media 10.30 mejor 8.87 vmax 1.71 nariz_ms 0 A 0.99

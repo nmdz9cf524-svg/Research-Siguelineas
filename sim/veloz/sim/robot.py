@@ -92,6 +92,8 @@ CUERPOS = {
     "b2_14k": dict(masa=0.2060, com=0.0259, altura=0.0141, inercia=0.00072, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=1.93, ancho=0.04, via=0.117),
     "b2_e": dict(masa=0.2220, com=0.0244, altura=0.0144, inercia=0.00077, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=1.93, ancho=0.04, via=0.117),
     "siguetetas": dict(masa=0.2581, com=0.0211, altura=0.0137, inercia=0.00112, com_turbina=0.038, loca=0.165, sensor=0.152, mu=0.9, mu_loca=0.05, radio=0.010, empuje=2.157, ancho=0.04, via=0.185),
+    # Ultraligero con motores Pololu 10:1 HPCB de 6 V. Medidas de hardware/modelo_3d_siguetetas_ul, con 8 g supuestos de cables.
+    "siguetetas_ul": dict(masa=0.1671, com=0.0319, altura=0.0136, inercia=0.0007516, com_turbina=0.036, loca=0.1852, sensor=0.18, mu=0.9, mu_loca=0.15, radio=0.010, empuje=1.766, ancho=0.04, via=0.185),
     "d": dict(masa=0.2410, com=0.0204, altura=0.0115, inercia=0.00074, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
     "a": dict(masa=0.2350, com=0.0209, altura=0.0115, inercia=0.00073, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=2.16, ancho=0.04, via=0.135),
     "c": dict(masa=0.2120, com=0.0238, altura=0.0115, inercia=0.00076, com_turbina=0.038, loca=0.122, sensor=0.152, mu=0.9, radio=0.010, empuje=4.9, ancho=0.04, via=0.117),
