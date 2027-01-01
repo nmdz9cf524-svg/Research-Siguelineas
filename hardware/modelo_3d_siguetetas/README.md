@@ -6,7 +6,7 @@
 
 Robot para **pista común de velocista**: línea negra continua, curvas de 15 a 40 cm y de 0 a 2 cruces. No lee figuras, tramos punteados ni colores al revés: si se acaba la línea, se detiene.
 
-Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM> (privado hasta que se comparta). **Build it** trae el armado paso a paso y **Try it** repite una vuelta del simulador en la pista acotada del equipo (9.1 s). Lista de compra: [`lista_siguetetas.md`](../lista_siguetetas.md).
+Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/artifact/WeGbFoNqgJZXwN4h7FjcmM> (privado hasta que se comparta). **Build it** trae el armado paso a paso y **Try it** repite una vuelta del simulador en la pista acotada del equipo (9.4 s). Lista de compra: [`lista_siguetetas.md`](../lista_siguetetas.md).
 
 > **Nunca conectar una batería 3S.** La turbina es de 7.4 V y podría reventar. El programa no puede detectarlo: no hay sensor de batería.
 
@@ -22,7 +22,7 @@ Usa las piezas elegidas por el equipo. Modelo interactivo: <https://claude.ai/ar
 | Arranque | [Módulo infrarrojo MicroStart](../modulo_inicio.md) |
 | Control | Black Pill, BMI270, 2 DRV8874, Bluetooth |
 | Peso | **258 g** con alarma, **249 g** sin ella. La simulación suma 8 g supuestos de cables |
-| Ancho y largo | 227 × 227 mm con la regleta a 165 mm del eje, para la pista del equipo. **Para los otros ajustes va a 152 mm** |
+| Ancho y largo | 227 × 242 mm con la regleta a 180 mm del eje, para la pista del equipo. **Para los otros ajustes va a 152 mm** |
 
 La placa es la misma del [B2-14K](../modelo_3d_robot_b2_14k/).
 
@@ -43,6 +43,7 @@ El margen pedido es 2. Son cálculos: la impresión real puede aguantar mucho me
 |---|---|
 | Dedo que empuja la rejilla con 30 N | 2.39 |
 | Golpe en la nariz, 20 N hacia atrás y 20 N hacia arriba | 2.12 |
+| El mismo golpe en las guías de los tubos | 2.09 |
 | Golpe por atrás, 20 N | 3.55 |
 | Golpe en el módulo de inicio, 20 N de lado y 20 N hacia arriba | 2.02 |
 | Golpe en una rueda, 20 N hacia atrás y 10 N hacia arriba | 2.37 |
@@ -78,7 +79,7 @@ Estas medidas salieron de fotos o se supusieron:
 
 - `siguetetas.step`: robot completo.
 - `placa.dxf`: contorno, barrenos y ventanas. **Faltan las pistas de cobre.** Que la corte el fabricante de PCB, nunca con láser.
-- `stl/`: 11 piezas, con la base de banco. La **rejilla va en PETG macizo**; las demás en ABS con ventilación, o PETG. La cuna va maciza y sus huecos cerrados deben quedar vacíos.
+- `stl/`: 11 piezas, con la base de banco. La **rejilla va en PETG macizo**; las demás en ABS con ventilación, o PETG. Las **guías van paradas** sobre su cara de atrás: acostadas se despegan entre capas. La cuna va maciza y sus huecos cerrados deben quedar vacíos.
 - Programa: [`firmware/robot_siguetetas/parametros.h`](../../sim/veloz/firmware/robot_siguetetas/parametros.h).
 
 ![Siguetetas en la base de banco](siguetetas_en_base_banco.png)

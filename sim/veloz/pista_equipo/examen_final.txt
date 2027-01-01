@@ -1,3 +1,16 @@
+Ajustes actuales: sensores a 180 mm, bateria recien cargada, pista de 150 cm, semillas 97 y 98
+ reto:150 normal 499/500 media 9.48 mejor 8.97 vmax 1.68 v 1.45 fallas [(7.7, 1)]
+ reto:150 malo 498/500 media 10.13 mejor 9.04 vmax 1.68 v 1.36 fallas [(7.7, 2)]
+ reto:150 normal 500/500 media 9.47 mejor 8.90 vmax 1.68 v 1.45 fallas []
+ reto:150 malo 497/500 media 10.09 mejor 8.93 vmax 1.68 v 1.36 fallas [(4.4, 2), (7.7, 1)]
+Bateria en 7.4 V exactos, semilla 99
+ reto:150 normal 300/300 media 9.88 mejor 9.30 vmax 1.59 v 1.39 fallas []
+ reto:150 malo 300/300 media 10.46 mejor 9.38 vmax 1.60 v 1.31 fallas []
+Bateria entre 7.2 y 8.06 V, semilla 99
+ reto:150 normal 300/300 media 9.70 mejor 9.05 vmax 1.62 v 1.42 fallas []
+ reto:150 malo 299/300 media 10.52 mejor 9.30 vmax 1.59 v 1.31 fallas [(7.7, 1)]
+
+Anteriores
 Ajustes al maximo (sensores a 165 mm, bateria recien cargada), semilla 92
 op_bM2.json reto:110 normal 499/500 media 9.19 mejor 8.77 vmax 1.72 v 1.41 fallas [(6.7, 1)]
 op_bM2.json reto:110 malo 499/500 media 10.02 mejor 8.81 vmax 1.72 v 1.29 fallas [(3.6, 1)]

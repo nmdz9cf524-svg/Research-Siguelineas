@@ -27,7 +27,7 @@ with open(f"{D}/parametros.h", "w") as f:
         f.write("/* PISTA_ABIERTA 1: solo si TODAS las curvas tienen 40 cm de radio o más. En una pista común se sale. */\n"
                 "/* PISTA_EQUIPO 1: la pista acotada del equipo (curvas de 15 y 20 cm, dos esquinas de 90 grados, huecos de 2 cm). No sirve con barras ni figuras. */\n"
                 "#ifndef PISTA_EQUIPO\n#define PISTA_EQUIPO 0\n#endif\n#ifndef PISTA_ABIERTA\n#define PISTA_ABIERTA 0\n#endif\n#if PISTA_ABIERTA\n" + lista(json.load(open(otra))) + (
-                    "#elif PISTA_EQUIPO\n#define SIN_REVERSA 1   /* en las esquinas de 90 grados gira avanzando */\n#define PWM_LLENO       /* 100 % de PWM al empujar, 95 % al frenar */\n#undef BRAZO\n#define BRAZO 0.165f    /* regleta a 165 mm del eje, con tubos de 87 mm */\n#undef V_SUPUESTA\n#define V_SUPUESTA 8.0f /* bateria recien cargada */\n#undef V_MOTOR\n#define V_MOTOR 8.0f\n" + lista(json.load(open(equipo))) if os.path.exists(equipo) else "") + "#else\n" + lista(p) + "#endif\n")
+                    "#elif PISTA_EQUIPO\n#define SIN_REVERSA 1   /* en las esquinas de 90 grados gira avanzando */\n#define PWM_LLENO       /* 100 % de PWM al empujar, 95 % al frenar */\n#undef BRAZO\n#define BRAZO 0.180f    /* regleta a 180 mm del eje, con tubos de 102 mm */\n#undef V_SUPUESTA\n#define V_SUPUESTA 8.0f /* bateria recien cargada */\n#undef V_MOTOR\n#define V_MOTOR 8.0f\n" + lista(json.load(open(equipo))) if os.path.exists(equipo) else "") + "#else\n" + lista(p) + "#endif\n")
     else:
         f.write(lista(p))
     f.write("#endif\n")

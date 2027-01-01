@@ -2,21 +2,22 @@
 
 **Todo es simulación. El robot no se ha construido ni medido.** Informe con animación y gráficas: [`informe.html`](informe.html) (abrir en un navegador).
 
+Batería 2S de 7.4 V y 220 g de succión. Pista de 13.74 m, con la cota vertical de 150 cm confirmada por el equipo.
+
 | | Tiempo | Velocidad |
 |---|---|---|
-| **A. Máximo teórico**, batería recién cargada (8.0 V), cálculo ideal sin retrasos | 8.9 s | 2.5 m/s en la recta más larga; 1.27 m/s en curva de 15 cm y 1.46 m/s en la de 20 cm |
-| **B. Máximo práctico**, día normal | **9.2 s**, 499 de 500 | 1.41 m/s promedio, 1.72 m/s máximo |
-| B, día malo (llanta sucia, menos succión, más ruido), también recién cargada | 10.0 s, 499 de 500 | 1.29 m/s promedio |
-| B, día normal con la batería ya usada (7.2 a 8.06 V) | 9.4 s, 250 de 250 | 1.38 m/s promedio |
-| Versión anterior, sensores a 152 mm | 9.7 s, 499 de 500 | 1.34 m/s promedio |
-| Ajustes originales en esta pista | 10.5 s, 48 de 100 | |
+| **A. Máximo teórico**, batería recién cargada (8.0 V con carga), cálculo ideal sin retrasos | 9.2 s | 2.8 m/s en la recta más larga; 1.27 m/s en curva de 15 cm y 1.45 m/s en la de 20 cm |
+| **B. Máximo práctico**, día normal, recién cargada | **9.5 s**, 999 de 1000 | 1.45 m/s promedio, 1.68 m/s máximo |
+| B, día malo (llanta sucia, menos succión, más ruido) | 10.1 s, 995 de 1000 | 1.36 m/s promedio |
+| B, día normal con la batería en 7.4 V exactos | 9.9 s, 300 de 300 | 1.39 m/s promedio |
+| Versión con sensores a 165 mm | 9.7 s | 1.42 m/s promedio |
+| Versión con sensores a 152 mm | 10.2 s | 1.35 m/s promedio |
 
-Con la cota vertical de 150 cm (13.74 m de pista): 9.7 s en día normal. En total terminó 1994 de 2000 vueltas entre las dos pistas.
 No incluye caída de voltaje en driver, cables y batería. Con 5 % de caída tarda unos 0.2 s más.
 
 ## Pista
-12.94 m, curvas de 15 y 20 cm, dos esquinas de 90 grados y siete huecos de 2 cm. En código: `pista.reto(110)` en `sim/pista.py`.
-**Sin confirmar:** la cota de "150 cm" mide unos 110 cm a la escala de las demás. El dibujo tampoco dice el ancho de la línea; se usó 19 mm.
+13.74 m, curvas de 15 y 20 cm, dos esquinas de 90 grados y siete huecos de 2 cm. En código: `pista.reto(150)` en `sim/pista.py`.
+**Sin confirmar:** el ancho de la línea; se usó 19 mm.
 
 ## Qué cambió en el programa
 - Ajustes nuevos en `resultados/ajustes_robot_siguetetas_equipo.json`. Se activan con `PISTA_EQUIPO` en `1` en `firmware/robot_siguetetas/parametros.h`. De fábrica está en `0` y las otras pistas corren igual que antes.
@@ -27,7 +28,7 @@ No incluye caída de voltaje en driver, cables y batería. Con 5 % de caída tar
 - `V_SUPUESTA` y `V_MOTOR` en 8.0 V: el programa supone la batería recién cargada.
 
 ## Qué cambió en el robot
-Los sensores van a **165 mm** del eje, antes 152: los dos tubos de carbono miden 87 mm en vez de 74. **Con los otros ajustes (`PISTA_EQUIPO` en 0) hay que regresarlos a 152 mm.** Los ajustes para 152 mm en esta pista están en `ajustes_sensores_152mm.json`.
+Los sensores van a **180 mm** del eje, antes 152: los dos tubos de carbono miden 102 mm en vez de 74. Más lejos empeora: a 210 mm pierde la línea más seguido. Las guías de los tubos tienen base de 3 mm y se imprimen paradas, porque con la base de 2 mm no llegaban al margen de resistencia. **Con los otros ajustes (`PISTA_EQUIPO` en 0) hay que regresarlos a 152 mm.** Los ajustes para 152 mm en esta pista están en `ajustes_sensores_152mm.json`.
 
 ## Supuestos sin medir
 Agarre de 0.9, torque del motor (8.5 mN·m a 6 V en la rueda), roce del faldón, 8 g de cables e inercia de la rueda.
