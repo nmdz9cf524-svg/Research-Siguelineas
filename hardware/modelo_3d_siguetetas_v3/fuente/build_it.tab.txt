@@ -187,7 +187,7 @@
     },
     {
      "title": "Vacía la espuma",
-     "note": "Usa los moldes de 18.4 mm con desmoldante y el núcleo adentro, con su base abajo.\nMezcla 2A:1B en volumen, 15 segundos. Vierte una cuarta parte del hueco: crece cuatro veces.\nPon la tapa y aprieta el molde con ligas. Espera 1 hora.\nTrabaja con ventilación.",
+     "note": "Imprime antes los moldes: archivos molde_*.stl en hardware/modelo_3d_siguetetas_v3/salida/stl.\nUsa las dos mitades de 18.4 mm con desmoldante y el núcleo adentro, con su base abajo.\nMezcla 2A:1B en volumen, 15 segundos. Vierte una cuarta parte del hueco: crece cuatro veces.\nPon la tapa y aprieta el molde con ligas. Espera 1 hora.\nTrabaja con ventilación.",
      "do": "mixing_cup"
     },
     {
