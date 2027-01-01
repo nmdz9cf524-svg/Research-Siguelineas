@@ -1,0 +1,53 @@
+partdown 3
+part "Portasensor" {
+  material "ABS"
+  color "#ff5a1f"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 60), material "PETG"
+  // rough: medida de la foto; medir la regleta comprada
+  param sensor_pitch = 19.9 mm in 19..21 mm "Distancia entre barrenos de la regleta"
+  // rough: medida no encontrada; medir la rueda loca comprada
+  param caster_pitch = 18 mm in 12..20 mm "Distancia entre tornillos de la rueda loca"
+  let tubes = [[29.2 mm, 4.75 mm], [-29.2 mm, 4.75 mm]]
+  let tabs = [[sensor_pitch / 2, 9.3 mm], [-sensor_pitch / 2, 9.3 mm]]
+  // Armadura de barras: une los dos tubos con la regleta y la rueda loca, que va al frente y recibe los golpes
+  sketch wing_plan on xy(10 mm) {
+    arms = stroke([[-29.2 mm, 1.5 mm], [0, -10.8 mm], [29.2 mm, 1.5 mm]], width: 5.4 mm)
+    bar = rect(60 mm, 4.6 mm, center: [0, 9.6 mm])
+    ties = stroke([[-9.95 mm, 9.3 mm], [0, -10.8 mm], [9.95 mm, 9.3 mm]], width: 3 mm)
+    outline = arms + bar + ties + repeat(circle(d: 6.8 mm), at: tabs)
+  }
+  wing = extrude(wing_plan, 3 mm)
+  // Nariz: recibe las dos orejas de la rueda loca
+  sketch nose_plan on xy(10 mm) { outline = slot(from: [-caster_pitch / 2, -10.8 mm], to: [caster_pitch / 2, -10.8 mm], width: 8 mm) }
+  nose = extrude(nose_plan, 3.7 mm)
+  // Fundas cerradas al frente: tapan la punta de cada tubo
+  sketch socket_plan on xy(7.3 mm) { outline = repeat(rect(6.6 mm, 17 mm, corner: 1 mm), at: tubes) }
+  sockets = extrude(socket_plan, 6.4 mm)
+  // Apoyos: la regleta no cabecea entre sus dos tornillos
+  sketch pad_plan on xy(6 mm) { outline = repeat(rect(5 mm, 5 mm), at: [[29.2 mm, 3.4 mm], [-29.2 mm, 3.4 mm]]) }
+  pads = extrude(pad_plan, 1.5 mm)
+  sketch post_plan on xy(6 mm) { outline = repeat(circle(d: 6.8 mm), at: tabs) }
+  posts = extrude(post_plan, 7 mm)
+  sketch bore_plan on xz(-13.5 mm) { outline = repeat(circle(d: 4.2 mm), at: [[29.2 mm, 10.5 mm], [-29.2 mm, 10.5 mm]]) }
+  bores = cut(bore_plan, depth: 15 mm, from: -15 mm)
+  sketch sink_plan on xy(8 mm) { outline = repeat(circle(d: 4.6 mm), at: tabs) }
+  sinks = cut(sink_plan, depth: 8 mm, from: -8 mm)
+  sketch tab_plan on xy(9 mm) { outline = repeat(circle(d: 2.3 mm), at: tabs) }
+  tab_holes = cut(tab_plan, depth: 6 mm)
+  let ears = [[-caster_pitch / 2, -10.8 mm], [caster_pitch / 2, -10.8 mm]]
+  // Cabezas hundidas: el tornillo M2 x 6 alcanza la tuerca
+  sketch ear_sink on xy(12.4 mm) { outline = repeat(circle(d: 4.6 mm), at: ears) }
+  ear_sinks = cut(ear_sink, depth: 3 mm, from: -3 mm)
+  sketch ear_plan on xy(13 mm) { outline = repeat(circle(d: 2.3 mm), at: ears) }
+  ear_holes = cut(ear_plan, depth: 4 mm)
+  frame ear_a = place(origin: [caster_pitch / 2, -10.8 mm, 12.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ear_b = place(origin: [-caster_pitch / 2, -10.8 mm, 12.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame caster_mount = place(origin: [0, -10.8 mm, 10 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tab_a = place(origin: [sensor_pitch / 2, 9.3 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tab_b = place(origin: [-sensor_pitch / 2, 9.3 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tube_r = place(origin: [29.2 mm, -1.3 mm, 10.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame tube_l = place(origin: [-29.2 mm, -1.3 mm, 10.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(sockets.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

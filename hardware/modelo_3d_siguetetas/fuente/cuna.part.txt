@@ -1,0 +1,110 @@
+partdown 3
+part "Cuna trasera" {
+  material "ABS"
+  color "#ff5a1f"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  // Tamaño según la tienda: 12.6 x 15.4 x 8 mm
+  param mod_w = 12.6 mm in 11..13.4 mm "Ancho del módulo de inicio"
+  param mod_l = 15.4 mm in 14..17 mm "Largo del módulo de inicio"
+  let up = [0, 0, 1]
+  let east = [1, 0, 0]
+  // Viga: pasa como arco por encima del motor derecho y une la charola con los tornillos de la placa
+  sketch beam_side on yz(22.1 mm) { outline = polygon([[-8.4 mm, 3.4 mm], [-8.4 mm, 6.8 mm], [-34 mm, 6.8 mm], [-34 mm, 10 mm], [-27 mm, 10 mm], [-19 mm, 19.4 mm], [-17 mm, 26 mm], [-15.8 mm, 28 mm], [6 mm, 28 mm], [23 mm, 22.8 mm], [23 mm, 3.4 mm]]) }
+  beam = extrude(beam_side, 39.3 mm)
+  sketch beam_top on xy(3 mm) { outline = rect(41 mm, 70 mm, center: [42.2 mm, 0]) - polygon([[24.4 mm, -34.5 mm], [33.6 mm, -34.5 mm], [33.6 mm, -17.3 mm], [45.9 mm, -9 mm], [45.9 mm, 13 mm], [47.5 mm, 13 mm], [51.5 mm, 20 mm], [51.5 mm, 22 mm], [42.6 mm, 18.2 mm], [40 mm, 17 mm], [36.6 mm, 17 mm], [24.2 mm, 10.2 mm], [24.2 mm, -7.8 mm], [23 mm, -10.5 mm], [23 mm, -17 mm], [24.4 mm, -19 mm]]) }
+  beam_trim = cut(beam_top, depth: 30 mm, from: -30 mm)
+  // Canal que une los dos lados y carga la parte de atrás de los motores
+  sketch channel_plan on xy(3.4 mm) { outline = rect(72 mm, 17.3 mm) - rect(80 mm, 15.5 mm) }
+  channel = extrude(channel_plan, 7.6 mm)
+  sketch floor_plan on xy(3.4 mm) { outline = rect(89.8 mm, 17.3 mm) - rect(12 mm, 6.6 mm) }
+  floor = extrude(floor_plan, 0.8 mm)
+  // Centro: topes para que el motor no se meta, apoyo de la alarma y paso de su cinta
+  sketch mid_plan on xy(3.4 mm) { outline = rect(16 mm, 17.3 mm) - rect(20 mm, 15.5 mm) + rect(9 mm, 17.3 mm) - rect(7 mm, 15.5 mm) - rect(20 mm, 12 mm) }
+  middle = extrude(mid_plan, 14.3 mm)
+  // Lado izquierdo: arco a la placa, como el del derecho, y anillo que sujeta el motor
+  sketch left_side on yz(-36.4 mm) { outline = polygon([[-8.4 mm, 3.4 mm], [-8.4 mm, 6.8 mm], [-34 mm, 6.8 mm], [-34 mm, 10 mm], [-27 mm, 10 mm], [-19 mm, 19.4 mm], [-17 mm, 26 mm], [-15.8 mm, 28 mm], [-9.6 mm, 28 mm], [-3 mm, 21 mm], [8.8 mm, 21 mm], [8.8 mm, 3.4 mm]]) }
+  left_wing = extrude(left_side, 14.2 mm)
+  sketch left_ring on yz(-44.9 mm) { outline = polygon([[-8.6 mm, 3.4 mm], [8.8 mm, 3.4 mm], [8.8 mm, 15.6 mm], [4.4 mm, 20.3 mm], [-4.4 mm, 20.3 mm], [-8.6 mm, 15.6 mm]]) }
+  left_grip = extrude(left_ring, 22.1 mm)
+  // Anillos largos: los motores van 25 mm más afuera por lado, para girar con más palanca
+  sketch far_left on yz(-69.9 mm) { outline = polygon([[-9.8 mm, 3.4 mm], [9.8 mm, 3.4 mm], [9.8 mm, 16 mm], [5 mm, 20.8 mm], [-5 mm, 20.8 mm], [-9.8 mm, 16 mm]]) }
+  far_left_grip = extrude(far_left, 36 mm)
+  sketch far_right on yz(33.9 mm) { outline = polygon([[-9.8 mm, 3.4 mm], [9.8 mm, 3.4 mm], [9.8 mm, 16 mm], [5 mm, 20.8 mm], [-5 mm, 20.8 mm], [-9.8 mm, 16 mm]]) }
+  far_right_grip = extrude(far_right, 36 mm)
+  sketch left_boss on xy(20 mm) { outline = repeat(circle(d: 5.6 mm), at: [[-55 mm, 0], [55 mm, 0]]) }
+  left_screw = extrude(left_boss, 4.6 mm)
+  sketch tie_left on xy(3.4 mm) { outline = rect(1.2 mm, 9.2 mm, center: [-30 mm, 12.7 mm]) }
+  left_rib = extrude(tie_left, 8.6 mm)
+  // Libra las aletas del faldón, que caen hacia atrás
+  sketch skirt_plan on yz(-60 mm) { outline = polygon([[-5.6 mm, 3.2 mm], [-6 mm, 3.35 mm], [-9.5 mm, 4.4 mm], [-17.1 mm, 6.7 mm], [-17.1 mm, 3 mm], [-5.6 mm, 3 mm]]) }
+  skirt_room = cut(skirt_plan, depth: 120 mm, from: -120 mm)
+  // Hueco de los motores: entran por fuera, con la rueda quitada, y descansan en sus dos esquinas de abajo. Su centro queda a 10 mm del piso
+  sketch bore_plan on yz(29.4 mm) { outline = polygon([[7.65 mm, 14.95 mm], [5 mm, 17.6 mm], [-5 mm, 17.6 mm], [-7.65 mm, 14.95 mm], [-7.65 mm, 5.05 mm], [-5.05 mm, 2.45 mm], [5.05 mm, 2.45 mm], [7.65 mm, 5.05 mm]]) }
+  bore = cut(bore_plan, depth: 45 mm, from: -45 mm)
+  bore_b = mirror(bore, across: yz)
+  // Más angosto atrás: es el tope del motor, y por ahí salen sus cables
+  sketch tail_plan on yz(4.5 mm) { outline = rect(12.4 mm, 12.4 mm, center: [0, 10.4 mm], corner: 2.5 mm) }
+  tail = cut(tail_plan, depth: 26 mm, from: -26 mm)
+  tail_b = mirror(tail, across: yz)
+  // Ranura de la tapa, arriba del motor
+  sketch slot_plan on yz(41.5 mm) { outline = polygon([[-3 mm, 13 mm], [3 mm, 13 mm], [3 mm, 18.35 mm], [2.35 mm, 19 mm], [-2.35 mm, 19 mm], [-3 mm, 18.35 mm]]) }
+  slot = cut(slot_plan, depth: 30 mm, from: -30 mm)
+  slot_b = mirror(slot, across: yz)
+  // Paso de la cinta de la alarma, y de los cables de los motores hacia la placa
+  sketch band_plan on xy(20 mm) { outline = rect(11 mm, 20 mm) }
+  band_way = cut(band_plan, depth: 4.9 mm)
+  sketch wire_plan on xz(12 mm) { outline = rect(6.4 mm, 8 mm, center: [0, 9.6 mm]) }
+  wire_way = cut(wire_plan, depth: 24 mm)
+  // Charola: cuida la batería por abajo y lleva los fusibles
+  sketch tray_plan on xy(3.4 mm) { outline = rect(55.4 mm, 28.2 mm, center: [-9 mm, 31.1 mm], corner: 1 mm) + rect(31 mm, 29.5 mm, center: [33 mm, 30.45 mm], corner: 1 mm) + rect(15.4 mm, 18.2 mm, center: [53.8 mm, 29.7 mm], corner: 1 mm) + rect(9 mm, 11.4 mm, center: [-29.5 mm, 13.6 mm]) - rect(9 mm, 9.6 mm, center: [27.6 mm, 27 mm], corner: 2 mm) - rect(11 mm, 1.7 mm, center: [-14 mm, 42.3 mm]) }
+
+  tray = extrude(tray_plan, 0.8 mm)
+  // Defensa trasera: recibe los golpes en lugar de la batería
+  sketch guard_plan on xy(3.4 mm) { outline = rect(84.8 mm, 1.6 mm, center: [5.7 mm, 44.4 mm]) + rect(1.6 mm, 37.2 mm, center: [-35.9 mm, 26.6 mm]) + rect(1.6 mm, 7 mm, center: [47.3 mm, 41.7 mm]) }
+  guard = extrude(guard_plan, 12 mm)
+  // Torre del módulo de inicio: hueca, lo deja arriba y con el receptor hacia el cielo
+  sketch mod_tower on xy(3.4 mm) { outline = rect(15.4 mm, 18.2 mm, center: [53.8 mm, 29.7 mm], corner: 1 mm) - rect(13 mm, 15.8 mm, center: [53.8 mm, 29.7 mm]) }
+  mod_walls = extrude(mod_tower, 18.6 mm)
+  // Repisa donde se pega; por el hueco bajan sus tres cables
+  sketch mod_shelf on xy(19 mm) { outline = rect(14.4 mm, 17.2 mm, center: [53.8 mm, 29.7 mm]) - rect(6 mm, 9 mm, center: [53.8 mm, 29.7 mm], corner: 1 mm) }
+  mod_roof = extrude(mod_shelf, 1.2 mm)
+  sketch mod_room on xy(22 mm) { outline = rect(mod_w + 0.4 mm, mod_l + 0.4 mm, center: [53.8 mm, 29.7 mm]) }
+  mod_pocket = cut(mod_room, depth: 1.8 mm)
+  // Salida de los cables, hacia el centro y lejos de la llanta
+  sketch exit_plan on yz(44 mm) { outline = rect(5 mm, 5 mm, center: [29.7 mm, 8 mm], corner: 1.4 mm) }
+  exits = cut(exit_plan, depth: 4 mm, from: -4 mm)
+  // Huecos cerrados donde el plástico no trabaja
+  sketch void_rear on xy(4.6 mm) { outline = polygon([[31 mm, 8.4 mm], [44.2 mm, 8.4 mm], [44.2 mm, 13 mm], [41.4 mm, 13 mm], [39.6 mm, 15.4 mm], [37.2 mm, 15.6 mm], [31 mm, 10.2 mm]]) }
+  void_a = cut(void_rear, depth: 16.4 mm, from: -16.4 mm)
+  sketch void_neck on xy(5 mm) { outline = polygon([[41.4 mm, 14.7 mm], [47.2 mm, 14.7 mm], [47.2 mm, 18.2 mm], [43.6 mm, 16.4 mm], [41.4 mm, 16 mm]]) }
+  void_n = cut(void_neck, depth: 15.6 mm, from: -15.6 mm)
+  sketch void_block on xy(8.4 mm) { outline = polygon([[33 mm, -15.4 mm], [33 mm, -9.7 mm], [42.6 mm, -9.7 mm]]) }
+  void_k = cut(void_block, depth: 12 mm, from: -12 mm)
+  sketch void_front on yz(25.4 mm) { outline = polygon([[-26.6 mm, 7.8 mm], [-18 mm, 7.8 mm], [-18.2 mm, 17.4 mm]]) }
+  void_c = cut(void_front, depth: 7.2 mm, from: -7.2 mm)
+  void_d = mirror(void_c, across: yz)
+  sketch void_top on xy(20.9 mm) { outline = rect(5.4 mm, 10.4 mm, center: [36 mm, 0], corner: 1 mm) }
+  void_b = cut(void_top, depth: 4.6 mm, from: -4.6 mm)
+  // Tornillos M3 a la placa, y un M2 por lado que aprieta la tapa contra la caja de engranes
+  screws = hole(place(origin: [0, 0, 29 mm], z: up, x: east), at: [[28 mm, -13 mm], [-28 mm, -13 mm], [29 mm, -30 mm], [-29 mm, -30 mm]], d: 3.3 mm)
+  sketch cap_bolts on xy(24.6 mm) { outline = repeat(circle(d: 1.7 mm), at: [[55 mm, 0], [-55 mm, 0]]) }
+  cap_holes = cut(cap_bolts, depth: 6 mm)
+  // Topes de la tapa de la batería
+  sketch stop_plan on xy(3.8 mm) { outline = repeat(rect(52 mm, 0.9 mm), at: [[-9.4 mm, 17.05 mm], [-9.4 mm, 40.55 mm]]) + rect(0.9 mm, 4 mm, center: [18.2 mm, 20 mm]) + rect(0.9 mm, 8 mm, center: [-35.2 mm, 28.8 mm]) }
+  stops = extrude(stop_plan, 2.4 mm)
+  // Amarres: fusible de 20 A, fusible de 5 A y los cables
+  sketch tie_plan on xy(3.4 mm) { outline = repeat(rect(3.4 mm, 1.4 mm), at: [[27.6 mm, 19.4 mm], [27.6 mm, 34.4 mm], [42.6 mm, 28.4 mm], [42.6 mm, 35.4 mm], [40.6 mm, 24.6 mm]]) + rect(2.4 mm, 1.4 mm, center: [45 mm, 20.9 mm]) + repeat(rect(1.4 mm, 3.4 mm), at: [[19.9 mm, 39.4 mm], [38.1 mm, 39.4 mm]]) }
+  ties = cut(tie_plan, depth: 2 mm, from: -2 mm)
+  sketch label_plan on xy(4.2 mm) { words = text("5 A", height: 3.4 mm, font: bold, at: [43.6 mm, 38.6 mm], align: center) }
+  label = extrude(label_plan, 0.4 mm)
+  color label.end "#ffffff"
+  frame cap_screw_r = place(origin: [55 mm, 0, 24.6 mm], z: up, x: east)
+  frame cap_screw_l = place(origin: [-55 mm, 0, 24.6 mm], z: up, x: east)
+  frame mod_seat = place(origin: [53.8 mm, 29.7 mm, 20.4 mm], z: up, x: east)
+  frame fuse_seat = place(origin: [27.6 mm, 27 mm, 4.3 mm], z: up, x: [0, 1, 0])
+  frame small_fuse_seat = place(origin: [29 mm, 39.4 mm, 4.3 mm], z: up, x: east)
+  frame plug_seat = place(origin: [29.8 mm, 27 mm, 19.6 mm], z: up, x: east)
+  frame print_bed = place(origin: [0, 0, 3.4 mm], z: [0, 0, -1], x: east)
+  frame seat = place(origin: [0, 0, 0], z: up, x: east)
+}

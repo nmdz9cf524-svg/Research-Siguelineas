@@ -1,0 +1,36 @@
+partdown 3
+part "Base de banco" {
+  material "PETG"
+  color "#e9b91c"
+  made by print(walls: 3, infill: 40)
+  // La placa se apoya en la cinta pegada, por dentro de las aletas del faldón, que cuelgan por fuera.
+  // El robot descansa aquí para probar la turbina: ruedas al aire, placa plana y dos tornillos que lo sujetan
+  param height = 45 mm in 42..55 mm "Altura"
+  // Pie con dos orejas para prensas o tornillos de 5 mm a la mesa
+  sketch foot_plan on xy { outline = rect(100 mm, 100 mm, center: [0, -52 mm], corner: 6 mm) + rect(150 mm, 30 mm, center: [0, -45 mm], corner: 6 mm) - rect(43.4 mm, 48.1 mm, center: [0, -43.95 mm]) - repeat(circle(d: 5.4 mm), at: [[64 mm, -45 mm], [-64 mm, -45 mm]]) }
+  foot = extrude(foot_plan, 4 mm)
+  // Pared en cuadro, abierta arriba: nada toca la rejilla, sus orejas ni las cabezas de los tornillos
+  sketch wall_plan on xy { outline = rect(50 mm, 54.8 mm, center: [0, -44 mm], corner: 1 mm) - rect(43.4 mm, 48.1 mm, center: [0, -43.95 mm]) }
+  walls = extrude(wall_plan, height)
+  // Hueco de 6.3 mm de hondo: ni la rejilla ni sus orejas, cabezas o tuercas tocan la base
+  sketch guard_room on xy(height) { outline = circle(r: 20.9 mm, center: [0, -38 mm]) + (repeat(circle(d: 16 mm), at: [[13.4 mm, -24.6 mm], [-13.4 mm, -24.6 mm], [13.4 mm, -51.4 mm], [-13.4 mm, -51.4 mm]]) & circle(r: 22.5 mm, center: [0, -38 mm])) + repeat(circle(d: 12.6 mm), at: [[15.9 mm, -22.1 mm], [-15.9 mm, -22.1 mm], [15.9 mm, -53.9 mm], [-15.9 mm, -53.9 mm]]) }
+  guard_rooms = cut(guard_room, depth: 6.3 mm)
+  sketch nut_room on xy(height) { outline = repeat(circle(d: 11.8 mm), at: [[28 mm, -13 mm], [-28 mm, -13 mm], [29 mm, -30 mm], [-29 mm, -30 mm]]) }
+  nut_rooms = cut(nut_room, depth: 6.3 mm)
+  // Lugar para las puntas soldadas de la Black Pill que caen sobre la pared
+  sketch pin_room on xy(height) { outline = repeat(rect(8 mm, 4 mm), at: [[23 mm, -61.9 mm], [-23 mm, -61.9 mm]]) }
+  pin_rooms = cut(pin_room, depth: 4 mm)
+  // Poste delantero: dos tornillos M3 x 12 desde arriba y sus tuercas atrapadas
+  sketch post_plan on xy { outline = rect(25 mm, 8 mm, center: [-6 mm, -97 mm], corner: 1 mm) }
+  post = extrude(post_plan, height + 0.4 mm)
+  sketch bolt_plan on xy(height + 0.4 mm) { outline = repeat(circle(d: 3.4 mm), at: [[-13 mm, -97 mm], [1 mm, -97 mm]]) }
+  bolts = cut(bolt_plan, depth: 14 mm)
+  sketch trap_plan on xz(102 mm) { outline = repeat(rect(5.8 mm, 2.8 mm), at: [[-13 mm, height - 7 mm], [1 mm, height - 7 mm]]) }
+  traps = cut(trap_plan, depth: 8.6 mm)
+  // Rendijas de 5 mm, abajo de donde cuelga el faldón: pasa el aire, no los dedos
+  sketch slot_x on yz(40 mm) { outline = repeat(rect(5 mm, 17 mm, corner: 1 mm), at: row(from: [-63 mm, 14 mm], to: [-23 mm, 14 mm], count: 6)) }
+  slots_x = cut(slot_x, depth: 80 mm)
+  sketch slot_y on xz(80 mm) { outline = repeat(rect(5 mm, 17 mm, corner: 1 mm), at: row(from: [-16 mm, 14 mm], to: [16 mm, 14 mm], count: 5)) }
+  slots_y = cut(slot_y, depth: 75 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

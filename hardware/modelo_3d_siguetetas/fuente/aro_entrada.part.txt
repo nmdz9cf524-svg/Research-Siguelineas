@@ -1,0 +1,13 @@
+partdown 3
+part "Aro de entrada" {
+  material "ABS"
+  color "#f3eee0"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  // why: levanta la turbina para que la punta que gira no toque la rejilla
+  param rise = 7 mm in 3..9 mm "Altura"
+  sketch wall_plan on xz { outline = polygon([[16.7 mm, 0], [18.4 mm, 0], [19.1 mm, rise], [17.9 mm, rise]]) }
+  wall = revolve(wall_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turbine = place(origin: [0, 0, rise], z: [0, 0, 1], x: [1, 0, 0])
+}

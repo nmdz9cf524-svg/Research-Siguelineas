@@ -1,0 +1,31 @@
+partdown 3
+part "Rejilla inferior" {
+  material "PETG"
+  color "#e9b91c"
+  made by print(walls: 3, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // why: aberturas cuadradas de hasta 6 mm, a más de 5 mm de las aspas, para que no entre un dedo
+  param opening = 5.9 mm in 4..6 mm "Abertura"
+  param bar = 1.7 mm in 0.8..2.4 mm "Ancho de cada barra"
+  // Barras altas y delgadas: tapan poco aire y se doblan poco
+  param tall = 3.4 mm in 1.8..3.4 mm "Alto de cada barra"
+  let pitch = opening + bar
+  sketch grid_plan on xy(6.8 mm - tall) {
+    disc = circle(d: 32.6 mm)
+    cells = repeat(rect(opening, opening), at: grid(center: [0, 0], count: [4, 4], step: [pitch, pitch])) & circle(d: 31 mm)
+    outline = disc - cells
+  }
+  mesh = extrude(grid_plan, tall)
+  // Aro y cuatro orejas: los mismos tornillos de la jaula la sujetan bajo la placa
+  let bolts = [[15.9 mm, 15.9 mm], [-15.9 mm, 15.9 mm], [15.9 mm, -15.9 mm], [-15.9 mm, -15.9 mm]]
+  sketch ring_plan on xy(5 mm) {
+    ring = circle(d: 35.4 mm) + repeat(circle(d: 7 mm), at: bolts) + repeat(circle(d: 8 mm), at: [[14 mm, 14 mm], [-14 mm, 14 mm], [14 mm, -14 mm], [-14 mm, -14 mm]])
+    outline = ring - circle(d: 31.4 mm) - repeat(circle(d: 3.3 mm), at: bolts)
+  }
+  ring = extrude(ring_plan, 1 mm)
+  // Refuerzo del aro, por dentro de las cabezas de los tornillos
+  sketch collar_plan on xy(6.8 mm - tall) { outline = circle(d: 36 mm) + (repeat(circle(d: 10 mm), at: [[13.4 mm, 13.4 mm], [-13.4 mm, 13.4 mm], [13.4 mm, -13.4 mm], [-13.4 mm, -13.4 mm]]) & circle(d: 38.8 mm)) - circle(d: 31.4 mm) }
+  collar = extrude(collar_plan, tall - 0.8 mm)
+  frame seat = place(origin: [0, 0, 6.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 3.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

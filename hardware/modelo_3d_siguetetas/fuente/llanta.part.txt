@@ -1,0 +1,12 @@
+partdown 3
+part "Llanta larga de silicón" {
+  bought
+  designation ""
+  material "Silicone rubber" (density: 1150 kg/m3)
+  mass 7.4 g
+  color "#2b2c2e"
+  param od = 20 mm in 18..24 mm "Diámetro"
+  sketch tire_plan on xz { outline = polygon([[7 mm, 1 mm], [9.5 mm, 1 mm], [10 mm, 1.6 mm], [10 mm, 40.4 mm], [9.5 mm, 41 mm], [7 mm, 41 mm]]) }
+  tire = revolve(tire_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

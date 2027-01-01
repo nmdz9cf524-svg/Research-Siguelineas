@@ -1,0 +1,42 @@
+partdown 3
+part "PCB chasis" {
+  material "FR4" (density: 1850 kg/m3)
+  // La placa la corta el fabricante de PCB, con barrenos y pistas de cobre. Nunca con láser.
+  color "#17212b"
+  made by cnc_router
+  param floor_gap = 6 mm in 5..8 mm "Altura libre bajo la placa"
+  param plate = 0.8 mm in 0.8..2 mm "Espesor de la placa"
+  // rough: medida de anuncio; medir la turbina antes de cortar
+  param fan_bore = 33 mm in 30..34 mm "Orificio de la turbina, totalmente abierto"
+  sketch plan on xy(floor_gap) {
+    // Placa corta: solo turbina y electrónica. La regleta va adelante, sobre dos tubos
+    outline = polygon([[-50 mm, -17.3 mm], [-31.5 mm, -17.3 mm], [-31.5 mm, -8.7 mm], [31.5 mm, -8.7 mm], [31.5 mm, -17.3 mm], [50 mm, -17.3 mm], [50 mm, -88 mm], [42 mm, -101 mm], [-42 mm, -101 mm], [-50 mm, -88 mm]], corner: 1.4 mm)
+  }
+  floor = extrude(plan, plate)
+  fan_hole = hole(floor.top, at: [[0, -38 mm]], d: fan_bore)
+  cage_screws = hole(floor.top, at: [[15.9 mm, -22.1 mm], [-15.9 mm, -22.1 mm], [15.9 mm, -53.9 mm], [-15.9 mm, -53.9 mm]], d: 3.3 mm)
+  clamp_front = hole(floor.top, at: [[28 mm, -13 mm], [-28 mm, -13 mm]], d: 3.3 mm)
+  clamp_side = hole(floor.top, at: [[29 mm, -30 mm], [-29 mm, -30 mm]], d: 3.3 mm)
+  // Dos tornillos M2 por guía, delante de donde cae el faldón
+  guide_screws = hole(floor.top, at: [[23 mm, -97 mm], [35.4 mm, -90 mm], [-23 mm, -97 mm], [-35.4 mm, -90 mm]], d: 2.3 mm)
+  // Dos tornillos M3 sujetan el robot a la base de banco
+  stand_screws = hole(floor.top, at: [[-13 mm, -97 mm], [1 mm, -97 mm]], d: 3.3 mm)
+  // Botón de arranque y Black Pill, soldados directo a la placa
+  pin_holes = hole(floor.top, at: grid(center: [0, -69.5 mm], count: [20, 2], step: [2.54 mm, 15.24 mm]), d: 1 mm)
+  // Ventanas para bajar peso, bajo los módulos y por fuera de la banda del faldón: ahí ya no hay succión
+  sketch window_plan on xy(20 mm) { outline = repeat(rect(8 mm, 12 mm, corner: 1.5 mm), at: [[42.2 mm, -26.4 mm], [42.2 mm, -44.9 mm]]) + rect(9 mm, 15 mm, center: [41.3 mm, -67 mm], corner: 1.5 mm) + rect(6 mm, 19 mm, center: [-43 mm, -31 mm], corner: 1.5 mm) + rect(8 mm, 28 mm, center: [-42 mm, -66 mm], corner: 1.5 mm) + rect(14 mm, 7 mm, center: [14 mm, -86 mm], corner: 1.5 mm) }
+  windows = cut(window_plan, depth: 20 mm)
+  let up = [0, 0, 1]
+  let east = [1, 0, 0]
+  frame print_bed = place(floor.bottom, at: [0, 0])
+  frame world = place(origin: [0, 0, 0], z: up, x: east)
+  frame motor_r = place(origin: [34 mm, 0, 10 mm], z: east, x: up)
+  frame motor_l = place(origin: [-34 mm, 0, 10 mm], z: [-1, 0, 0], x: up)
+  frame top = place(origin: [0, 0, floor_gap + plate], z: up, x: east)
+  frame under = place(origin: [0, 0, floor_gap], z: up, x: east)
+  frame fan_seat = place(origin: [0, -38 mm, floor_gap + plate], z: up, x: east)
+  frame cage_holes = axis(cage_screws, at: floor.bottom)
+  frame guide_nuts = axis(guide_screws, at: floor.top)
+  frame clamp_front_top = axis(clamp_front, at: floor.top)
+  frame clamp_side_top = axis(clamp_side, at: floor.top)
+}

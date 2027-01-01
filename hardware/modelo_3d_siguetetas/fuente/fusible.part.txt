@@ -1,0 +1,23 @@
+partdown 3
+part "Fusible principal de 20 A" {
+  bought
+  designation "Portafusible en línea para fusible mini de navaja, cable 14 AWG, con fusible de 20 A"
+  material "PA12"
+  mass 5 g
+  color "#1f2226"
+  // rough: medida no encontrada; medir la pieza comprada
+  param width = 12 mm in 9..13 mm "Ancho"
+  // rough: medida no encontrada; medir la pieza comprada
+  param length = 18 mm in 14..18.4 mm "Largo"
+  // Va en el positivo, pegado a la batería: todo lo que sigue queda después del fusible
+  sketch plan on xy { outline = rect(width, length, corner: 1.5 mm) }
+  body = extrude(plan, 13 mm)
+  soft = fillet(edges(body.end, body.sides), 1 mm)
+  sketch blade_plan on body.end { outline = rect(4 mm, 11 mm, corner: 0.6 mm) }
+  blade = extrude(blade_plan, 1.6 mm)
+  color blade.end + blade.sides "#f0c419"
+  sketch mark_plan on blade.end { words = turn(text("20", height: 3 mm, font: bold, at: [0, -1.5 mm], align: center), 90 deg) }
+  mark = extrude(mark_plan, 0.15 mm)
+  color mark.end + mark.sides "#ffffff"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Rin de aluminio" {
+  bought
+  designation "JSumo JS2042: par de ruedas de 20 x 42 mm, silicón Shore 15, eje de 3 mm"
+  material "6061 aluminum"
+  mass 7 g
+  color "#c5cbd3"
+  sketch rim_plan on xy { outline = circle(d: 14 mm) - circle(d: 3.05 mm) }
+  rim = extrude(rim_plan, 42 mm)
+  sketch hollow_plan on xy(14 mm) { outline = circle(d: 11 mm) }
+  hollow = cut(hollow_plan, depth: 40 mm, from: -40 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

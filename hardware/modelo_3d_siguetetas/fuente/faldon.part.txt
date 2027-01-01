@@ -1,0 +1,46 @@
+partdown 3
+part "Faldón de cinta americana" {
+  material "Duct tape" (density: 1000 kg/m3)
+  color "#8f949b"
+  made by cut
+  // why: el usuario pidió un cuadro de cinta americana con 2 cm flexibles por lado
+  param flap = 20 mm in 12..25 mm "Parte flexible por lado"
+  param side = 55 mm in 50..58 mm "Lado del cuadro pegado a la base"
+  let thick = 0.4 mm
+  // Se dibuja 0.6 mm arriba del piso; la cinta real es flexible y baja hasta tocarlo
+  let fall = 5 mm
+  let out = 8 mm + (flap - 9 mm)
+  // Banda pegada bajo la placa, alrededor del orificio abierto
+  sketch band_plan on xy { outline = rect(side, side, center: [0, -44 mm]) - rect(side - 12 mm, side - 12 mm, center: [0, -44 mm], corner: 1 mm) }
+  band = extrude(band_plan, thick, down: true)
+  // Aletas: bajan junto a la placa y luego se tienden hacia afuera; el aire las aprieta contra la pista
+  let near = 8 mm
+  let drop = 4.2 mm
+  sketch top_o on xy { outline = rect(side, side, center: [0, -44 mm]) }
+  sketch mid_o on xy(-drop) { outline = rect(side + 2 * near, side + 2 * near, center: [0, -44 mm]) }
+  flaps = loft([top_o, mid_o])
+  sketch low_a on xy(-drop) { outline = rect(side + 2 * near, side + 2 * near, center: [0, -44 mm]) }
+  sketch low_b on xy(-fall) { outline = rect(side + 2 * out, side + 2 * out, center: [0, -44 mm]) }
+  tips = loft([low_a, low_b])
+  sketch top_i on xy(-thick) { outline = rect(side, side, center: [0, -44 mm]) }
+  sketch mid_i on xy(-drop - thick) { outline = rect(side + 2 * near, side + 2 * near, center: [0, -44 mm]) }
+  inside = cut(loft: [top_i, mid_i])
+  sketch low_c on xy(-drop - thick) { outline = rect(side + 2 * near, side + 2 * near, center: [0, -44 mm]) }
+  sketch low_d on xy(-fall - thick) { outline = rect(side + 2 * out, side + 2 * out, center: [0, -44 mm]) }
+  inside_tips = cut(loft: [low_c, low_d])
+  sketch hollow_plan on xy(-6 mm) { outline = rect(side - 12 mm, side - 12 mm, center: [0, -44 mm], corner: 1 mm) }
+  hollow = cut(hollow_plan)
+  // Esquinas traseras recortadas para no rozar las ruedas
+  sketch wheel_plan on xy { outline = rect(20 mm, 24 mm, center: [46 mm, 0]) + rect(20 mm, 24 mm, center: [-46 mm, 0]) }
+  wheel_room = cut(wheel_plan)
+  // Recortes alrededor de tornillos y tuercas
+  sketch screw_plan on xy { outline = repeat(circle(d: 8.4 mm), at: [[15.9 mm, -22.1 mm], [-15.9 mm, -22.1 mm]]) + repeat(circle(d: 7 mm), at: [[28 mm, -13 mm], [-28 mm, -13 mm], [29 mm, -30 mm], [-29 mm, -30 mm]]) }
+  screw_room = cut(screw_plan, depth: 4 mm)
+  // Muescas para los pines soldados de la Black Pill
+  sketch pins_plan on xy { outline = repeat(rect(6 mm, 3 mm), at: [[23.4 mm, -61.9 mm], [-23.4 mm, -61.9 mm]]) }
+  pins_room = cut(pins_plan, depth: 1 mm)
+  // Deja libre todo el orificio de la turbina
+  sketch mouth_plan on xy { outline = circle(d: 36.6 mm, center: [0, -38 mm]) + repeat(circle(d: 11.8 mm), at: [[13.5 mm, -24.5 mm], [-13.5 mm, -24.5 mm], [13.5 mm, -51.5 mm], [-13.5 mm, -51.5 mm]]) }
+  mouth = cut(mouth_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

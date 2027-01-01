@@ -1,0 +1,31 @@
+partdown 3
+part "Guía del tubo" {
+  material "ABS"
+  color "#ff5a1f"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG"
+  // rough: el tubo comprado varía una décima; medirlo antes de imprimir
+  param tube_d = 4 mm in 3.8..4.2 mm "Diámetro del tubo de carbono"
+  let cx = 29.2 mm
+  // Funda corta: abraza 30 mm de tubo y queda más baja que el conector USB
+  sketch body_plan on xy(6.8 mm) { outline = rect(6.6 mm, 33 mm, center: [cx, -94.5 mm], corner: 0.6 mm) }
+  body = extrude(body_plan, 6.9 mm)
+  soft = fillet(edges(body.top, body.sides), 1 mm)
+  sketch pad_plan on xy(6.8 mm) { outline = slot(from: [23 mm, -97 mm], to: [cx, -97 mm], width: 7.1 mm) + slot(from: [35.4 mm, -90 mm], to: [cx, -90 mm], width: 7.1 mm) }
+  pads = extrude(pad_plan, 3 mm)
+  // Orejas: un tornillo M2 aprieta el tubo en la distancia elegida
+  sketch ear_plan on xy(13 mm) { outline = rect(4.2 mm, 7 mm, center: [cx, -106.5 mm], corner: 0.6 mm) }
+  ears = extrude(ear_plan, 5.6 mm)
+  sketch bore_plan on xz(120 mm) { outline = circle(d: tube_d + 0.2 mm, center: [cx, 10.5 mm]) }
+  bore = cut(bore_plan, depth: 69 mm)
+  sketch slit_plan on xy(10.5 mm) { outline = rect(1 mm, 12 mm, center: [cx, -106 mm]) }
+  slit = cut(slit_plan, depth: 9 mm, from: -9 mm)
+  sketch pinch_plan on yz(40 mm) { outline = circle(d: 2.2 mm, center: [-106.5 mm, 16.4 mm]) }
+  pinch = cut(pinch_plan, depth: 20 mm)
+  screws = hole(pads.end, at: [[23 mm, -97 mm], [35.4 mm, -90 mm]], d: 2.3 mm)
+  frame heads = axis(screws, at: pads.end)
+  frame pinch_head = place(origin: [cx + 2.1 mm, -106.5 mm, 16.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pinch_nut = place(origin: [cx - 2.1 mm, -106.5 mm, 16.4 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [cx, -78 mm, 10 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

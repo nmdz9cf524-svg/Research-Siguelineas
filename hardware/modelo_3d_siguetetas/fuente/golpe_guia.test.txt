@@ -1,0 +1,55 @@
+{
+ "title": "Golpe en la nariz, guía",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "1.5 mm",
+ "body": "guia_der",
+ "inputs": [],
+ "partMaterial": "ABS",
+ "madeFor": {
+  "loads": "source=dcap1c72166136261;axis=z;parts=2exv5,2,0 2l25h,1,0 2wg8e,1,1 4mtr6,1,0 63w56,1,0 64mjz,1,0 6g44a,1,0 9dxts,2,1 9pd1v,2,0 ak385,2,0 b14xs,1,0 b5uka,1,0 cj8s6,1,0 dlagn,2,0 fcill,2,0 fdh4a,1,1 foqmf,1,0 gy0qe,2,0 jraxk,2,0 loy5c,1,0 lwe82,8,3 m6cqo,10,3 me2d7,1,0 nmp5m,4,0 o6rr9,1,1 o9n0k,1,0 p9feh,4,0 pqhia,2,0 qqqnz,1,0 t874j,1,0 uk0lo,1,1 uq1bg,1,0 vt5bn,1,1 vyrmf,1,0 we5o9,1,0 wlqf7,1,0 x03o2,1,0 xl76m,2,0 yud2a,1,0;2wg8e:contact=19.463,38.95,19.463,26.4 -111,-78,-79.9,-78 6.8,18.6,6.8,18.6;9dxts:contact=19.463,38.95,27.2,31.2 -111,-78,-111,-79.3 6.8,18.6,8.53,12.47;fdh4a:contact=19.463,38.95,19.463,25.415 -111,-78,-92.67,-79.33 6.8,18.6,6.9,9.3;lwe82:contact=19.463,38.95,20.691,25.5,33.091,25.309,27.1,37.709 -111,-78,-108.809,-99,-92,-104.191,-95,-88 6.8,18.6,6.8,6.8,14.4,6.8,6.8,18.4;m6cqo:contact=19.463,38.95,21.103,25.3,33.503,24.9,33.3,37.3 -111,-78,-108.397,-98.899,-91.899,-104.6,-95.101,-88.101 6.8,18.6,6.8,6.8,14.501,11.8,11.8,18.299;o6rr9:contact=19.463,38.95,19.463,38.95 -111,-78,-101,-78 6.8,18.6,6.8,6.8;uk0lo:contact=19.463,38.95,19.463,38.95 -111,-78,-90.5,-78 6.8,18.6,6.8,6.8;vt5bn:contact=19.463,38.95,32.8,38.95 -111,-78,-78,-78 6.8,18.6,6.9,11.5;o6rr9:material=FR4;m6cqo:material=7075 aluminum;uk0lo:material=Duct tape;9dxts:layout=816,29.2,0,-130.3,10.5,19.5,33,11.8;#=19aw1tz",
+  "touches": "0=1;0:o6rr9=0.36;0:m6cqo=1;1=1;1:o6rr9=0.34;1:m6cqo=1;2=0.79;2:o6rr9=0.79;2:uk0lo=0.39;3=0.99;3:9dxts=0.99",
+  "strength": "formed=",
+  "answer": "source=dcap1c72166136261;axis=z;solid=1707555678;strength=3595203883;up=[0,0,1];asked=87557043;seconds=10",
+  "edges": "1n514oa=x 29.2~29.2 27.1~31.3 middle min:27.1 max:31.3,y -190.8~-190.8 -111~-78 near min:-111 min:-111,z 6~6 8.4~12.6 near min:8.4 min:8.4"
+ },
+ "partBox": [
+  [19.45,-111,6.8],
+  [38.95,-78,18.6]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "35 °C",
+ "clamps": [
+  {
+   "name": "Tornillo de adentro",
+   "faces": [
+    "screws hole [0,0,-1] from [21.85,-98.15,6.8] to [24.15,-95.85,9.8] 0t7z-m3x4-314-2cvi-@p8lg"
+   ]
+  },
+  {
+   "name": "Tornillo de afuera",
+   "faces": [
+    "screws hole [0,0,-1] from [34.25,-91.15,6.8] to [36.55,-88.85,9.8] 0t7z-ahhc-314-hbyu-@qtuz"
+   ]
+  },
+  {
+   "name": "Placa",
+   "faces": [
+    "pads flat [0,0,-1] from [19.45,-111,6.8] to [38.95,-78,6.8] 0t7z-lpm3-45-@rkz7"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Golpe en la rueda loca",
+   "faces": [
+    "bore hole [0,1,0] from [27.1,-111,8.4] to [31.3,-78,12.6] 0t7z-lpm3-306-@vs4e"
+   ],
+   "through": ["29.2 mm","-190.8 mm","6 mm"],
+   "force": [0,"10 N","10 N"]
+  }
+ ]
+}

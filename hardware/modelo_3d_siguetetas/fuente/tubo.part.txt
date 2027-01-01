@@ -1,0 +1,11 @@
+partdown 3
+part "Tubo de carbono" {
+  bought
+  designation "Tubo de fibra de carbono de 4 mm por fuera y 3 o 2 mm por dentro, cortado a {length:mm} mm"
+  material "Carbon fiber" (density: 1600 kg/m3)
+  color "#2a2d31"
+  param length = 102 mm in 60..110 mm "Largo"
+  sketch plan on xy { outline = circle(d: 4 mm) - circle(d: 3 mm) }
+  tube_body = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

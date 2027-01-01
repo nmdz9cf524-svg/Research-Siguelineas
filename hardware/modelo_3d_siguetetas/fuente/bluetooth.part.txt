@@ -1,0 +1,21 @@
+partdown 3
+part "Bluetooth HC-05" {
+  bought
+  designation "Módulo Bluetooth HC-05"
+  material "FR4" (density: 1850 kg/m3)
+  mass 4 g
+  color "#1d5fb0"
+  // rough: medida no encontrada; medir la pieza comprada
+  param width = 37 mm in 10..45 mm "Ancho"
+  // rough: medida no encontrada; medir la pieza comprada
+  param length = 15.6 mm in 10..45 mm "Largo"
+  sketch plan on xy { outline = rect(width, length, corner: 0.6 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch radio_plan on xy(1.6 mm) { outline = rect(27 mm, 13 mm, center: [4 mm, 0]) }
+  radio = extrude(radio_plan, 0.8 mm)
+  color radio.end + radio.sides "#2f8f5b"
+  sketch chip_plan on xy(2.4 mm) { outline = rect(6 mm, 6 mm, center: [-2 mm, 0]) + rect(5 mm, 7 mm, center: [6 mm, 0]) }
+  chips = extrude(chip_plan, 0.9 mm)
+  color chips.end + chips.sides "#141517"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

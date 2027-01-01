@@ -1,0 +1,29 @@
+partdown 3
+part "Tapa de la batería" {
+  use bateria = part("bateria.part")
+  material "ABS"
+  color "#f3eee0"
+  // Paredes de una sola línea de 0.6 mm; sin agujeros sobre la celda, para que nada la pique
+  made by print(walls: 1, infill: 100)
+  or made by print(walls: 3, infill: 100), material "PETG"
+  param wall = 0.6 mm in 0.6..2 mm "Espesor"
+  // Cámara para que los cables doblen sin aplastarse
+  param chamber = 10 mm in 8..14 mm "Cámara de cables"
+  let long = bateria.length + 1 mm + chamber
+  let mid = -13.8 mm + chamber / 2
+  let wide = bateria.width + 0.6 mm
+  // Caja cerrada sobre la batería: la cuida de golpes y puntas. La sujeta el cincho de velcro
+  sketch box_plan on xy(4.2 mm) { outline = rect(long + 2 * wall, wide + 2 * wall, center: [mid, 28.8 mm], corner: 1.6 mm) }
+  box = extrude(box_plan, bateria.height + 1.6 mm)
+  sketch room_plan on xy(4.2 mm) { outline = rect(long, wide, center: [mid, 28.8 mm]) }
+  room = cut(room_plan, depth: bateria.height + 0.8 mm, from: -bateria.height - 0.8 mm)
+  let end = mid + long / 2
+  // Salida principal redondeada, hacia el conector XT30; abierta abajo para poner la tapa con todo conectado
+  sketch lead_plan on yz(end + 3 mm) { outline = rect(11 mm, 22 mm, center: [28.8 mm, 13 mm], corner: 3 mm) }
+  leads = cut(lead_plan, depth: 5 mm)
+  // Salida del balanceador, hacia la alarma
+  sketch tap_plan on xz(-16 mm) { outline = rect(7 mm, 14 mm, center: [end - 5.4 mm, 9 mm], corner: 2 mm) }
+  tap = cut(tap_plan, depth: 4 mm)
+  frame print_bed = place(box.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

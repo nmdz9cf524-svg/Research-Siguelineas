@@ -1,0 +1,18 @@
+partdown 3
+part "Tapa del motor" {
+  material "ABS"
+  color "#f3eee0"
+  made by print(walls: 3, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  // Una por lado: entra por fuera, sobre el motor, y el tornillo M2 de arriba la aprieta contra el cuerpo del motor, sin cargar el eje
+  sketch plate_plan on xy(17.55 mm) { outline = rect(28.6 mm, 4.4 mm, center: [56.6 mm, 0]) }
+  plate = extrude(plate_plan, 1.3 mm)
+  // Gancho: el motor no sale al jalar la rueda
+  sketch hook_plan on xy(14 mm) { outline = rect(0.8 mm, 4.4 mm, center: [70.5 mm, 0]) }
+  hook = extrude(hook_plan, 4.85 mm)
+  // Huella donde asienta la punta del tornillo: la tapa no se sale
+  sketch dimple_plan on xy(18.85 mm) { outline = circle(d: 2.4 mm, center: [55 mm, 0]) }
+  dimple = cut(dimple_plan, depth: 0.4 mm)
+  frame print_bed = place(plate.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

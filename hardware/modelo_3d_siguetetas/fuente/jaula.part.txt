@@ -1,0 +1,44 @@
+partdown 3
+part "Jaula de la turbina" {
+  material "ABS"
+  color "#f3eee0"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param housing_d = 35 mm in 34..36 mm "Diámetro exterior de la turbina"
+  param rise = 7 mm in 3..9 mm "Altura del aro de entrada"
+  // rough: medir el motor antes de imprimir
+  param grille_z = 55 mm in 48..60 mm "Altura de la rejilla sobre la placa"
+  let ri = housing_d / 2
+  // Collar macizo alrededor de las aspas: aprieta la campana contra el aro de entrada
+  sketch collar_plan on xz { outline = polygon([[19.5 mm, 0.4 mm], [20.2 mm, 0.4 mm], [20.2 mm, rise + 5 mm], [ri + 1.45 mm, rise + 9 mm], [ri + 1.45 mm, rise + 17 mm], [ri + 0.25 mm, rise + 17 mm], [ri + 0.25 mm, rise + 8 mm], [19.05 mm, rise + 1.6 mm], [19.5 mm, rise + 1 mm]]) }
+  collar = revolve(collar_plan, axis: y)
+  // Arriba, pared con ventanas de menos de 6 mm: protege del motor que gira y deja salir el aire
+  sketch wall_plan on xy(rise + 16.5 mm) { outline = circle(r: ri + 1.45 mm) - circle(r: ri + 0.25 mm) }
+  tube = extrude(wall_plan, grille_z - rise - 15.5 mm)
+  sketch low_plan on xy(rise + 24 mm) { outline = spin(rect(6 mm, 5.4 mm, center: [ri + 0.8 mm, 0]), count: 12) }
+  low_windows = cut(low_plan, depth: 9.5 mm, from: -9.5 mm)
+  sketch high_plan on xy(rise + 35.5 mm) { outline = spin(rect(6 mm, 5.4 mm, center: [ri + 0.8 mm, 0]), count: 12) }
+  high_windows = cut(high_plan, depth: 9.5 mm, from: -9.5 mm)
+  // Aro ancho: reparte el golpe si el robot cae de cabeza
+  sketch rim_plan on xy(grille_z) { outline = circle(r: ri + 1.9 mm) - circle(r: ri - 1.2 mm) }
+  rim = extrude(rim_plan, 2.6 mm)
+  // Cuatro patas para los tornillos M3 que entran por abajo
+  sketch leg_plan on xy(0.2 mm) {
+    legs = spin(circle(d: 7 mm, center: [15.9 mm, 15.9 mm]), count: 4)
+    outline = legs - circle(d: 39.6 mm)
+  }
+  legs = extrude(leg_plan, rise + 4.8 mm)
+  // Rejilla para los dedos: aberturas de menos de 6 mm
+  sketch grille_plan on xy(grille_z) {
+    hoops = (circle(r: 6 mm) - circle(r: 4.8 mm)) + (circle(r: 11.8 mm) - circle(r: 10.6 mm))
+    bars = spin(rect(ri + 0.6 mm, 1.6 mm, center: [ri / 2 + 0.3 mm, 0]), count: 8)
+    outline = hoops + bars
+  }
+  grille = extrude(grille_plan, 2.6 mm)
+  let bolt_r = [[15.9 mm, 15.9 mm], [-15.9 mm, 15.9 mm], [15.9 mm, -15.9 mm], [-15.9 mm, -15.9 mm]]
+  sketch bolt_plan on xy { outline = repeat(circle(d: 2.6 mm), at: bolt_r) }
+  bolts = cut(bolt_plan, depth: 10 mm, from: -10 mm)
+  frame print_bed = place(rim.end, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

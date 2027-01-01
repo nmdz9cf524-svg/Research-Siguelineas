@@ -1,0 +1,20 @@
+partdown 3
+part "Alarma de voltaje LiPo" {
+  bought
+  designation "Alarma de bajo voltaje LiPo 2S-3S, conectada al balanceador"
+  material "PA12"
+  mass 9 g
+  color "#20242b"
+  // rough: medidas y peso típicos, no publicados por la tienda; medir la pieza comprada
+  param length = 40 mm in 25..42 mm "Largo"
+  param width = 25 mm in 11..27 mm "Ancho"
+  param height = 11 mm in 6..14 mm "Alto"
+  sketch plan on xy { outline = rect(length, width, corner: 1.5 mm) }
+  body = extrude(plan, height)
+  sketch horn_plan on body.end { outline = repeat(circle(d: 9 mm), at: [[-13 mm, 0], [13 mm, 0]]) }
+  horns = cut(horn_plan, depth: 1 mm)
+  sketch show_plan on body.end { outline = rect(10 mm, 6 mm) }
+  show = extrude(show_plan, 0.2 mm)
+  color show.end + show.sides "#c0392b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

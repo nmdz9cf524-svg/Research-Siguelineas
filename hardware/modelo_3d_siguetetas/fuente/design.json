@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "title": "Siguetetas",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Corre el robot sobre una pista"
+  },
+  {
+   "title": "Build it",
+   "about": "Qué comprar, imprimir y armar"
+  }
+ ],
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-28T17:29:00Z"
+ },
+ "safetyCheck": {
+  "risks": ["injury"],
+  "outcome": "done",
+  "at": "2026-12-31T05:59:37.757Z"
+ }
+}
