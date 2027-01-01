@@ -42,6 +42,7 @@ Cada arreglo se reajustó y corrió 200 vueltas nuevas. Pesos estimados, no de C
 | Rejilla con barras de 1.0 mm | Factor 1.4 | No aguanta un dedo de 30 N con margen de 2 |
 | Abrazadera de 0.9 mm con ventanas largas | Factor 1.6 | Se abre junto a la ventana |
 | v5 sin diagonal entre los brazos | 36 Hz de lado | La nariz se menea de lado; la diagonal lo quita |
+| v5 con sensores a 150, 165, 190 o 200 mm | 9.65, 9.43, 9.34 y 9.35 s | 180 mm da 9.32 s. Más largo no gana y en día difícil pierde de 3 a 4 vueltas de 200 en una de dos búsquedas |
 | v5 con abrazadera más gruesa | Mismo pico de esfuerzo | El pico es del borde que el modelo pega; solo sumaba peso |
 | v5 con ruedas de 18, 22, 24 o 26 mm | Ninguna baja el tiempo de la de 20 mm | Sin ganancia |
 | v5 con asiento de la rueda loca corto | Factor 0.94 en su esquina | Con 23 mm entre centros y 7 mm de ancho sube a 1.47 por 0.05 g |

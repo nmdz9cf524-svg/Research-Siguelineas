@@ -76,3 +76,4 @@ Con las medidas: corregir `tab_pitch` en `sensor.part.txt`, `box` en `abrazadera
 ## Bitácora
 - v1 a v4: ver `hardware/modelo_3d_siguetetas_v3/REGISTRO.md`.
 - v5, 1 de enero de 2027, publicada en el artefacto: barrido de 15 arreglos en `sim/veloz/ultraligero/resultados/exploracion/v5/`. Ruedas de 18, 22, 24 y 26 mm: ninguna mejora a la de 20 mm.
+- Iteración 6, 1 de enero de 2027: largo de nariz con v5. 150, 165, 190 y 200 mm no mejoran a 180 mm (`resultados/exploracion/v6/`). **No cambia el diseño.** Turbina, batería, ruedas y nariz ya están en su mejor punto dentro del ruido de la simulación; mover ESC y regulador valdría unas 3 centésimas.
