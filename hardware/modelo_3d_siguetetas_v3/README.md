@@ -85,7 +85,7 @@ Tres capas, 20 mm de diámetro y 40 mm de llanta, igual que las originales. **5.
 | PLA espumado (LW-PLA) | Ahorraría cerca de 1 g por rueda; su fabricante no publica resistencia. Probarlo después |
 | Hule espuma sin piel | Muy ligera, se desgasta rápido y suelta pedazos |
 
-**El agarre no se encontró publicado para estos silicones.** La simulación usa 0.9 para los dos diseños. Con 0.8 la vuelta sube a 9.47 s; con 0.7, a 9.79 s y en día difícil se pierden 4 de 200. Hay concursos que prohíben llantas pegajosas: revisar el reglamento.
+**El agarre no se encontró publicado para estos silicones.** La simulación usa 0.9 para los dos diseños. Con 0.8 la vuelta sube a 9.47 s; con 0.7, a 9.79 s y en día difícil se pierden 3 de 200. Hay concursos que prohíben llantas pegajosas: revisar el reglamento.
 
 ## 5. Materiales
 
@@ -147,15 +147,19 @@ Se corrió el programa real de la tarjeta dentro del simulador, con ruido, hueco
 | Si cambia esto, sin reajustar | Normal | Día difícil |
 |---|---|---|
 | Base | 9.31 s, 200/200 | 10.19 s, 200/200 |
-| Motor con menos inercia (2.5e-6) / más (7e-6) | 8.68 / 9.98 s (199/200) | 9.56 (199/200) / 10.79 s |
-| Par de motor −20 % | 10.49 s, 194/200 | 11.25 s, 199/200 |
-| Batería a 7.2 V | 9.66 s | 10.55 s |
-| Batería a 8.0 V | 9.00 s | 9.85 s, 196/200 |
-| Succión −30 % | 9.53 s | 10.53 s, 198/200 |
-| **Sin turbina** | 85 de 200 completas | 108 de 200 |
-| Rueda loca con el triple de roce | 9.35 s | 10.23 s |
+| Motor con menos inercia (2.5e-6) / más (7e-6) | 8.68 / 9.96 s | 9.57 / 10.79 s |
+| Par de motor −20 % | 10.52 s | 11.26 s |
+| Batería a 7.2 V | 9.66 s | 10.55 s, 199/200 |
+| Batería a 8.0 V | 9.02 s | 9.86 s, 198/200 |
+| Succión −30 % | 9.54 s | 10.56 s, 198/200 |
+| **Sin turbina** | 89 de 200 completas | 107 de 200 |
+| Rueda loca con el triple de roce | 9.36 s | 10.23 s |
 | Sensores a 7 mm, como dice el texto de la tienda | 9.44 s | 10.26 s |
 | 10 g más | 9.42 s | 10.30 s |
+
+**Cuánto falta para el límite.** Siguiendo la línea, sin errores ni retrasos, estos motores darían cerca de 9.0 s (`limite.py`). Con puro agarre serían 6.3 s: lo que limita es el motor. Cambiar radio de rueda, ancho o inercia 10 % mueve menos de 0.05 s.
+
+**Error corregido en el programa.** El paro por llanta atorada se disparaba con el robot sobre la línea, al salir despacio de una esquina con motor débil. Ahora corta en 0.8 s si el atasco es claro y en unos 2 s si es dudoso. En 12 escenarios y 3600 vueltas, las perdidas bajaron de 12 a 3.
 
 El programa pasó las pruebas de PC. Estos ajustes son **solo para la pista del equipo**.
 

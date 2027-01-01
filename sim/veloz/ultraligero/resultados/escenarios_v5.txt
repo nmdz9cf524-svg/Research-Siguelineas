@@ -1,0 +1,25 @@
+normal base               9.32 s  150/150
+normal agarre 0.7         9.78 s  150/150
+normal agarre 0.8         9.46 s  150/150
+normal agarre 1.1         9.21 s  150/150
+normal rotor 2.5e-6       8.68 s  149/150
+normal rotor 7e-6         10.01 s  150/150
+normal 7.2 V              9.66 s  150/150
+normal 8.0 V              9.03 s  150/150
+normal succion -30 %      9.54 s  150/150
+normal par -20 %          10.51 s  150/150
+normal +10 g              9.36 s  150/150
+normal bola con roce .15  9.36 s  150/150
+malo   base               10.18 s  150/150
+malo   agarre 0.7         11.00 s  149/150
+malo   agarre 0.8         10.47 s  150/150
+malo   agarre 1.1         9.90 s  150/150
+malo   rotor 2.5e-6       9.56 s  149/150
+malo   rotor 7e-6         10.76 s  150/150
+malo   7.2 V              10.57 s  150/150
+malo   8.0 V              9.84 s  150/150
+malo   succion -30 %      10.52 s  150/150
+malo   par -20 %          11.26 s  150/150
+malo   +10 g              10.24 s  150/150
+malo   bola con roce .15  10.23 s  150/150
+media 10.408 no terminadas 3 de 3600

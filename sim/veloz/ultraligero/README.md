@@ -41,6 +41,9 @@ Turbina sobre el eje y batería atrás, mismas piezas. `disenos/siguetetas_v5.js
 | `resultados/examen_v5.txt` | Examen de 500 vueltas |
 | `resultados/maniobras_v5.json`, `trazo_v5.txt`, `vuelta_v5.png` | Maniobras y vuelta típica |
 | `resultados/sensibilidad_v5.txt` | Un supuesto a la vez, con `sensibilidad_v5.sh` |
+| `resultados/escenarios_v5.txt`, `escenarios_v5_antes.txt` | 12 escenarios, 3600 vueltas, después y antes de corregir el paro por llanta atorada |
+| `limite.py`, `donde.py`, `fallas.py` | Cota ideal por la línea; tiempo por tramo; dónde y por qué falla |
+| `afinar_robusto.py`, `afinar_rectas.py`, `barrido_freno.py` | Búsquedas de la iteración 7; ninguna mejoró |
 | `resultados/exploracion/v5/` | 15 acomodos, diámetros de rueda y tres búsquedas de ajustes |
 
 ```

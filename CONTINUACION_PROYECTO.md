@@ -71,9 +71,10 @@ Seguidor de línea de carreras con el chasis hecho en la propia placa de circuit
 Diámetro del labio de la turbina, caja del motor, regleta, bola y grueso de cada módulo. Antes de dar corriente, que alguien con experiencia revise la placa y el cableado.
 
 ## Siguiente paso exacto
-Con las medidas: corregir `tab_pitch` en `sensor.part.txt`, `box` en `abrazadera.part.txt` y `lip_d` en `jaula.part.txt`. Sin medidas: copiar `versiones/v5/fuente` a una carpeta de trabajo v6 y mover ESC y regulador hacia el centro; comparar inercia con `analisis/masas.py` antes de gastar en búsquedas.
+**Medir.** La búsqueda con estas piezas está agotada: v5 queda a unas 0.2 s de la cota ideal (9.0 s) y ningún cambio de radio, ancho, inercia, nariz o ajustes da más de unas centésimas. Con las medidas: corregir `tab_pitch` en `sensor.part.txt`, `box` en `abrazadera.part.txt` y `lip_d` en `jaula.part.txt`; con la inercia y el par reales, cambiar `J` en `disenos/siguetetas_v5.json` y reajustar.
 
 ## Bitácora
 - v1 a v4: ver `hardware/modelo_3d_siguetetas_v3/REGISTRO.md`.
 - v5, 1 de enero de 2027, publicada en el artefacto: barrido de 15 arreglos en `sim/veloz/ultraligero/resultados/exploracion/v5/`. Ruedas de 18, 22, 24 y 26 mm: ninguna mejora a la de 20 mm.
 - Iteración 6, 1 de enero de 2027: largo de nariz con v5. 150, 165, 190 y 200 mm no mejoran a 180 mm (`resultados/exploracion/v6/`). **No cambia el diseño.** Turbina, batería, ruedas y nariz ya están en su mejor punto dentro del ruido de la simulación; mover ESC y regulador valdría unas 3 centésimas.
+- Iteración 7, 1 de enero de 2027: **error corregido** en `firmware/core/siguelineas.c`: paro falso por llanta atorada (`ATASCO_CLARO`, `ATASCO_DUDA`; los demás robots siguen igual de fábrica, y conviene revisarlos). Vueltas perdidas en 12 escenarios: de 12 a 3 de 3600. Prueba nueva en `prueba_pc`. Mismo tiempo: 9.32 y 10.18 s, 500/500. Descartado: impulso en rectas, freno anticipado, ajuste robusto, más ventanas.

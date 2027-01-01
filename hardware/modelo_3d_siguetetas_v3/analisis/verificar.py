@@ -35,5 +35,5 @@ for a, n in (('abrazadera_der', 'Abrazadera de motor'), ('soporte_turbina', 'Sop
     for i in range(nn): t = struct.unpack('<12f', d[84 + 50 * i:132 + 50 * i])[3:]; V += (t[0] * (t[4] * t[8] - t[5] * t[7]) - t[1] * (t[3] * t[8] - t[5] * t[6]) + t[2] * (t[3] * t[7] - t[4] * t[6])) / 6
     v = [q for m, q in P if m == n][0].Volume(); di(abs(V / v - 1) < .02, f'{a}.stl: {V:.0f} mm3, el modelo {v:.0f}')
 # 6. simulación
-a = json.load(open(R + '/salida/diseno_simulacion.json')); b = json.load(open(R + '/../../sim/veloz/ultraligero/disenos/siguetetas_v5.json')); di(a == b, f"el simulador usa las masas del modelo final ({a['masa'] * 1000:.1f} g)")
+a = json.load(open(R + '/salida/diseno_simulacion.json')); b = json.load(open(R + '/../../sim/veloz/ultraligero/disenos/siguetetas_v5.json')); b.pop("atasco", None); di(a == b, f"el simulador usa las masas del modelo final ({a['masa'] * 1000:.1f} g)")
 print('fallas:', mal); sys.exit(mal > 0)
