@@ -57,6 +57,11 @@ def correr(cuerpos, fijos, cargas, h, nombre, modos=0, libre=None):
         q = nodos[cuerpos[0][0]]; A = min(q, key=lambda n: X[n][1]); C = max(q, key=lambda n: X[n][1]); D = max(q, key=lambda n: X[n][0])
         o += ['*BOUNDARY', f'{A},1,3', f'{C},1', f'{C},3', f'{D},3']; fx = [A, C, D]
     elif fx: o += ['*NSET, NSET=FIJO'] + [f'{n},' for n in fx] + ['*BOUNDARY', 'FIJO,1,3']
+    if modos and libre:      # masas añadidas (batería, turbina, tarjetas, cables) como masas puntuales repartidas
+        ne = 10**7
+        for i, (b, g) in enumerate(libre):
+            q = caja(b); assert q, b; o.append(f'*ELEMENT, TYPE=MASS, ELSET=LIB{i}'); o += [f'{ne + j},{n}' for j, n in enumerate(q)]; ne += len(q)
+            o += [f'*MASS, ELSET=LIB{i}', f'{g / len(q) * 1e-6:.6e}']
     if modos: o += ['*STEP', '*FREQUENCY', str(modos + 6), '*NODE FILE', 'U', '*END STEP']
     else:
         o += ['*STEP', '*STATIC, SOLVER=SPOOLES', '*CLOAD']
@@ -181,7 +186,7 @@ if __name__ == '__main__':
             elif caso == 'carga':
                 # la turbina jala 2.5 N hacia abajo; apoyan la bola y las ruedas
                 f = r.centro('Soporte de turbina'); sal[caso] = correr(c, [bola, *rue], [((-99, 99, -99, 99, r.z1 + 5, r.z1 + 9, 'soporte'), (0, 0, -2.5))], H, 'succión de 2.5 N con el robot apoyado')
-            else: sal[caso] = [round(f, 1) for f in correr(c, [], [], H, 'modos', 8)]; print('modos (Hz):', sal[caso], flush=True)
+            else: sal[caso] = [round(f, 1) for f in correr(c, [], [], H, 'modos', 8, libre=lib)]; print('modos (Hz):', sal[caso], flush=True)
         elif caso == 'jaula':
             k = r.uno('Jaula de la turbina'); b = k.BoundingBox(); zj = b.zmin; cx, cy = k.Center().x, k.Center().y; w = cq.Workplane(obj=k)
             sal[caso] = correr([(f'jaula{i}', sol(w.intersect(B(q * 50 - 50, q * 50, -99, 99, 0, 99))), 'ABS', 1.05) for i, q in enumerate((0, 1))], [lambda x, y, z: abs(z - zj) < .01], [((-99, 99, -99, 99, b.zmax - .01, b.zmax + .01), (0, 20, -20))], 1.3, 'golpe de 20 N en la jaula')

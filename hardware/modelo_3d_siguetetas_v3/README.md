@@ -127,7 +127,7 @@ Golpes de 20 N con el robot suelto, y dedo de 30 N. Meta: factor de 2.
 | Dedo de 30 N en la rejilla | Soporte, capa por capa | 2.1 | Pasa, justo |
 
 - **Rigidez:** con la succión de la turbina, 2.5 N, nada se mueve más de 0.15 mm.
-- **Vibración** con el robot suelto: 38 Hz (la nariz se tuerce), 88 Hz y 104 Hz.
+- **Vibración:** 38, 88 y 104 Hz para la estructura sola, sin el peso de batería, turbina, tarjetas ni cables. Recalculando con todos los pesos.
 - En el cálculo del conjunto hay dos picos muy chicos bajo la meta: 0.65 en la orilla de la abrazadera derecha y 1.0 en el asiento de la rueda loca. Están justo donde el modelo supone las piezas pegadas. Engrosar la abrazadera no los cambió, lo que apunta a un efecto del modelo. Conviene romper una de prueba.
 - **No se revisó:** impacto real, soldaduras, tornillos, pegamento, cansancio ni calor. Son valores típicos de material, no medidos.
 
