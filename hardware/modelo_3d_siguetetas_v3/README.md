@@ -162,6 +162,11 @@ El programa pasó las pruebas de PC (8 de 8 robots). Estos ajustes son **solo pa
 4. Imprimir y romper una abrazadera y un núcleo.
 5. Medir inercia y par del motor, succión y corriente. Luego repetir la simulación.
 
+**Revisión de seguridad del diseño (hecha en papel, puede omitir riesgos).** Dos fallas pendientes de corregir en el modelo:
+
+- **El XT30, único corte de corriente, queda tapado por la alarma** en las pruebas. Build it ya indica sacarlo por la orilla de atrás; el modelo todavía lo dibuja sobre la batería.
+- **Nada impide que la turbina gire o suba en su asiento:** hay 0.2 a 0.4 mm de juego y solo 0.8 mm entre su motor y la reja de arriba. Build it ya pide quitar el juego y revisar 2 mm libres; falta subir la reja en el modelo, después de medir la turbina.
+
 **Seguridad:** la jaula, la rejilla, los fusibles, la alarma y el paro remoto se conservan. Nunca usar una batería 3S. Turbina al 30 % hasta medir corriente. Alguien con experiencia debe revisar el robot antes de encenderlo.
 
 ## Repetir los cálculos
